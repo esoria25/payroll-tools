@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiple Pay Schedules — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>Multiple Pay Schedules</h1>
+      <p class="article-subtitle-page">Concurrent Pay Groups</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support multiple concurrent pay schedules?</h2>
+        <p><strong>No.</strong> Square Payroll supports one active pay schedule at a time for the entire company. There is no concept of pay groups that would allow different employees to be paid on different frequencies simultaneously.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Multiple pay schedules (or pay groups) allow an employer to run different groups of employees on different pay frequencies at the same time — for example, hourly employees on a biweekly schedule and salaried employees on a semi-monthly schedule. This is a common need for businesses with mixed workforce types.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>One active pay schedule per employer.</strong> Square Payroll uses a single active pay schedule setting for the entire company. Supported frequencies are Weekly, Biweekly, Semi-monthly, and Monthly — but only one can be active at a time.</li>
+<li><strong>No pay group concept.</strong> There is no mechanism to assign different employees to different pay schedules or create employee groups with distinct pay frequencies.</li>
+<li><strong>Schedule changes apply to all employees.</strong> When the pay schedule is changed, it affects the entire company. There is no way to change the schedule for a subset of employees.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Choose the most common frequency.</strong> Set the pay schedule to the frequency that works for the majority of employees.</li>
+<li><strong>Use off-cycle runs for exceptions.</strong> Square Payroll supports off-cycle (bonus/supplemental) runs that can be used to pay employees outside the regular schedule when needed.</li>
+<li><strong>Consider the business impact.</strong> If the customer truly needs concurrent pay schedules, they may need to evaluate whether Square Payroll meets their needs or if a provider with pay group support would be more appropriate.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Changing the pay schedule frequency mid-year can create complexities with tax calculations and year-to-date tracking. Advise customers to consult with their accountant before making changes.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What pay schedule options does Square Payroll support?</summary>
+        <ul class="check-list"><li>Weekly</li><li>Biweekly</li><li>Semi-monthly</li><li>Monthly</li><li>Off-cycle runs (bonus, supplemental, regular off-cycle)</li><li>Contractor-only payment runs</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agricultural Employees — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #7b61ff15; color: #7b61ff">Tax & Structure</span>
+      <h1>Agricultural Employees</h1>
+      <p class="article-subtitle-page">Farm Labor, Form 943, and H-2A Workers</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support agricultural employers and farm workers?</h2>
+        <p><strong>No.</strong> Square Payroll does not support the special payroll tax rules for agricultural employers. The Form 943 (Employer's Annual Federal Tax Return for Agricultural Employees) indicator is hardcoded to false, and there is no mechanism for the special FICA thresholds, H-2A visa worker handling, or crew leader reporting that agricultural employers require.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Agricultural employers (farmers and ranchers who employ farm workers) are subject to special payroll tax rules under the IRS. Key differences include: filing Form 943 annually instead of Form 941 quarterly; special FICA thresholds ($150 cash wages per worker or $2,500 total farm payroll); exemption of H-2A temporary agricultural workers from federal income tax withholding and FICA; crew leader reporting requirements; and different deposit schedules. These rules are covered in IRS Publication 51 (now incorporated into Publication 15).</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>Form 943 is hardcoded to false.</strong> The W-3 form's 943 indicator always returns false. Square Payroll files Form 941 (quarterly) or Form 944 (annual) — it cannot file Form 943 for agricultural employers.</li>
+<li><strong>No agricultural FICA thresholds.</strong> Farm workers are subject to FICA only if paid $150+ in cash wages or if the employer's total farm payroll exceeds $2,500. Square Payroll applies standard FICA rules to all employees.</li>
+<li><strong>No H-2A worker support.</strong> H-2A temporary agricultural workers are exempt from FICA and federal income tax withholding (unless they request it). Square Payroll cannot exempt specific workers from all tax withholding.</li>
+<li><strong>No crew leader reporting.</strong> Agricultural employers using crew leaders have special reporting requirements. Square Payroll does not support this arrangement.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Use a farm-specific payroll service.</strong> Agricultural payroll has enough unique requirements that a specialized service (such as those offered by farm accounting firms) may be more appropriate.</li>
+<li><strong>Consult a tax advisor familiar with agricultural employment.</strong> The rules for farm labor are significantly different from standard employment. A tax professional can help ensure compliance.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Using Square Payroll for agricultural employees will result in incorrect tax filings (Form 941 instead of Form 943), potentially incorrect FICA calculations, and missing H-2A exemptions. Agricultural employers should not use Square Payroll without understanding these limitations.</div>
+      </div>
+      
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

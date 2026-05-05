@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPH Entry Process Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--navy:#1A1A2E;--navy-light:#2A2A4E;--teal:#0891B2;--teal-light:#22D3EE;--teal-dark:#0E7490;--indigo:#4F46E5;--indigo-light:#818CF8;--indigo-dark:#3730A3;--white:#FFFFFF;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-300:#CBD5E1;--gray-400:#94A3B8;--gray-500:#64748B;--gray-600:#475569;--gray-700:#334155;--orange:#F59E0B;--orange-light:#FEF3C7;--red:#EF4444;--red-light:#FEE2E2;--green:#10B981;--green-light:#D1FAE5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--gray-100);color:var(--navy);min-height:100vh}
+.header{background:linear-gradient(135deg,var(--indigo-dark) 0%,var(--indigo) 100%);color:var(--white);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo{width:36px;height:36px;background:var(--indigo-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.header h1{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.header-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:var(--white);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;transition:all 0.2s}
+.header-btn:hover{background:rgba(255,255,255,0.2)}
+.progress-bar-container{background:var(--indigo-dark);padding:0 24px 12px;display:none}
+.progress-bar-container.active{display:block}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.progress-label,.progress-count{font-size:12px;font-weight:500}
+.progress-label{color:var(--gray-400)}
+.progress-count{color:var(--indigo-light);font-weight:600}
+.progress-track{height:4px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--indigo),var(--indigo-light));border-radius:4px;transition:width 0.4s ease;width:0%}
+.main-content{max-width:800px;margin:0 auto;padding:24px}
+.card{background:var(--white);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);padding:28px;margin-bottom:20px;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.kpi-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:14px;text-align:center}
+.kpi-card .kpi-value{font-size:22px;font-weight:700;color:var(--indigo)}
+.kpi-card .kpi-label{font-size:11px;color:var(--gray-500);margin-top:4px;line-height:1.3}
+.welcome-title{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:8px;text-align:center}
+.welcome-desc{color:var(--gray-500);text-align:center;margin-bottom:28px;font-size:15px;line-height:1.5}
+.start-btn{display:block;width:100%;max-width:400px;margin:0 auto;padding:20px;border-radius:12px;border:2px solid var(--indigo);background:var(--white);cursor:pointer;transition:all 0.25s;text-align:center}
+.start-btn:hover{border-color:var(--indigo);background:rgba(79,70,229,0.05);box-shadow:0 4px 16px rgba(79,70,229,0.15);transform:translateY(-2px)}
+.start-btn .path-icon{font-size:32px;color:var(--indigo);margin-bottom:12px}
+.start-btn .path-title{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.start-btn .path-desc{font-size:13px;color:var(--gray-500);line-height:1.4}
+.step-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.step-number{width:36px;height:36px;background:var(--indigo);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.step-title{font-size:18px;font-weight:700;color:var(--navy)}
+.step-question{font-size:15px;color:var(--gray-600);line-height:1.5;margin-bottom:20px;padding:14px 16px;background:var(--gray-50);border-radius:8px;border-left:3px solid var(--indigo)}
+.step-note{font-size:13px;color:var(--gray-500);margin-bottom:16px;padding:10px 14px;background:var(--orange-light);border-radius:6px;border-left:3px solid var(--orange)}
+.action-buttons{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.btn{padding:10px 24px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.btn-yes{background:var(--orange);color:var(--white)}.btn-yes:hover{background:#D97706}.btn-yes.selected{background:#D97706;box-shadow:0 0 0 3px rgba(245,158,11,0.3)}
+.btn-no{background:var(--green);color:var(--white)}.btn-no:hover{background:#059669}.btn-no.selected{background:#059669;box-shadow:0 0 0 3px rgba(16,185,129,0.3)}
+.btn-primary{background:var(--indigo);color:var(--white)}.btn-primary:hover{background:var(--indigo-dark)}
+.btn-secondary{background:var(--gray-200);color:var(--gray-700)}.btn-secondary:hover{background:var(--gray-300)}
+.btn-outline{background:transparent;color:var(--indigo);border:2px solid var(--indigo)}.btn-outline:hover{background:rgba(79,70,229,0.05)}
+.btn-deepdive{background:#7C3AED;color:var(--white);font-size:13px;padding:8px 16px}.btn-deepdive:hover{background:#6D28D9}
+.flag-message{padding:12px 16px;background:var(--orange-light);border-radius:8px;border-left:3px solid var(--orange);font-size:13px;color:var(--gray-700);margin-bottom:12px;display:none}
+.flag-message.visible{display:block}
+.info-message{padding:12px 16px;background:#DBEAFE;border-radius:8px;border-left:3px solid #3B82F6;font-size:13px;color:#1E40AF;margin-bottom:12px;line-height:1.5}
+.notes-area{width:100%;min-height:70px;border:1px solid var(--gray-300);border-radius:8px;padding:10px 14px;font-size:13px;font-family:inherit;resize:vertical;display:none;margin-bottom:12px}
+.notes-area.visible{display:block}
+.notes-area:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,0.1)}
+.nav-buttons{display:flex;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--gray-200)}
+.summary-table{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px}
+.summary-table th{background:var(--indigo-dark);color:var(--white);padding:10px 14px;text-align:left;font-weight:600}
+.summary-table td{padding:10px 14px;border-bottom:1px solid var(--gray-200)}
+.summary-table tr:nth-child(even){background:var(--gray-50)}
+.summary-table tr.flagged{background:var(--orange-light)}
+.summary-table tr.flagged td:first-child{font-weight:600}
+.status-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.status-badge.flagged{background:var(--orange);color:var(--white)}
+.status-badge.clear{background:var(--green-light);color:#065F46}
+.status-badge.stop{background:var(--red);color:var(--white)}
+.checklist-section{margin:20px 0}
+.checklist-section h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:13px;color:var(--gray-700);cursor:pointer;user-select:none}
+.checklist-item input[type="checkbox"]{margin-top:2px;accent-color:var(--indigo);width:16px;height:16px;flex-shrink:0}
+.checklist-item.checked{color:var(--gray-400);text-decoration:line-through}
+.outreach-list{margin:16px 0}
+.outreach-item{padding:10px 14px;background:var(--red-light);border-radius:6px;margin-bottom:8px;font-size:13px;display:flex;align-items:flex-start;gap:8px}
+.outreach-item i{color:var(--red);margin-top:2px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s ease;z-index:200}
+.toast.show{transform:translateY(0);opacity:1}
+.saved-indicator{font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px}
+.saved-indicator i{color:var(--green)}
+.section-divider{text-align:center;color:var(--gray-400);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:8px 0 16px;position:relative}
+.section-divider::before,.section-divider::after{content:'';position:absolute;top:50%;width:30%;height:1px;background:var(--gray-300)}
+.section-divider::before{left:0}.section-divider::after{right:0}
+
+/* Deep Dive Modal */
+.dd-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:300;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s ease}
+.dd-modal{background:var(--white);border-radius:16px;width:90%;max-width:700px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:fadeIn 0.3s ease}
+.dd-header{background:linear-gradient(135deg,#7C3AED,#5B21B6);color:var(--white);padding:20px 24px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center}
+.dd-header h2{font-size:18px;font-weight:700}
+.dd-close{background:rgba(255,255,255,0.2);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.dd-close:hover{background:rgba(255,255,255,0.3)}
+.dd-body{padding:24px}
+.dd-step-indicator{display:flex;gap:6px;margin-bottom:20px}
+.dd-step-dot{width:8px;height:8px;border-radius:50%;background:var(--gray-300)}
+.dd-step-dot.active{background:#7C3AED;width:24px;border-radius:4px}
+.dd-step-dot.done{background:var(--green)}
+.dd-instruction{padding:14px 16px;background:var(--gray-50);border-radius:8px;border-left:3px solid #7C3AED;font-size:14px;line-height:1.6;color:var(--gray-700);margin-bottom:16px}
+.dd-options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.dd-option{padding:14px 16px;border:2px solid var(--gray-200);border-radius:10px;cursor:pointer;transition:all 0.2s;text-align:left;background:var(--white);font-size:14px;line-height:1.4}
+.dd-option:hover{border-color:#7C3AED;background:#F5F3FF}
+.dd-option.selected{border-color:#7C3AED;background:#F5F3FF;box-shadow:0 0 0 3px rgba(124,58,237,0.15)}
+.dd-option .dd-opt-title{font-weight:700;color:var(--navy);margin-bottom:4px}
+.dd-option .dd-opt-desc{font-size:12px;color:var(--gray-500)}
+.dd-result{padding:16px;border-radius:10px;margin:16px 0;font-size:14px;line-height:1.5}
+.dd-result.resolved{background:var(--green-light);border:1px solid var(--green);color:#065F46}
+.dd-result.escalate{background:var(--red-light);border:1px solid var(--red);color:#991B1B}
+.dd-result.info{background:#DBEAFE;border:1px solid #3B82F6;color:#1E40AF}
+.dd-actions{display:flex;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--gray-200)}
+.dd-notes{width:100%;min-height:60px;border:1px solid var(--gray-300);border-radius:8px;padding:10px 14px;font-size:13px;font-family:inherit;resize:vertical;margin-top:12px}
+.dd-notes:focus{outline:none;border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,0.1)}
+
+/* Stop Banner */
+.stop-banner{padding:16px;background:var(--red-light);border:2px solid var(--red);border-radius:10px;margin:16px 0}
+.stop-banner h4{color:#991B1B;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.stop-banner p,.stop-banner li{color:#991B1B;font-size:14px;line-height:1.6}
+.stop-banner ol,.stop-banner ul{margin:8px 0 0 20px}
+
+/* Totals Reminder Banner */
+.totals-banner{background:linear-gradient(135deg,#F59E0B 0%,#F97316 50%,#EF4444 100%);border-radius:12px;padding:20px 24px;margin-bottom:24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(245,158,11,0.3);animation:bannerPulse 3s ease-in-out infinite}
+.totals-banner::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.05) 10px,rgba(255,255,255,0.05) 20px);animation:stripeMove 20s linear infinite}
+@keyframes bannerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.01)}}
+@keyframes stripeMove{0%{transform:translate(0,0)}100%{transform:translate(28px,28px)}}
+.totals-banner .totals-emoji{font-size:36px;margin-bottom:6px;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.totals-banner .totals-text{font-size:22px;font-weight:800;color:white;text-transform:uppercase;letter-spacing:1.5px;text-shadow:0 2px 4px rgba(0,0,0,0.2)}
+.totals-banner .totals-sub{font-size:13px;color:rgba(255,255,255,0.9);margin-top:6px;font-weight:500}
+
+@media print{.header,.progress-bar-container,.nav-buttons,.action-buttons,.notes-area,.header-actions,.dd-overlay{display:none!important}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}body{background:white}}
+@media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.main-content{padding:16px}.dd-modal{width:95%;max-height:90vh}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <div class="header-logo"><i class="fas fa-file-invoice"></i></div>
+    <h1>PPH Entry Process Assistant</h1>
+  </div>
+  <div class="header-actions">
+    <span class="saved-indicator" id="savedIndicator"><i class="fas fa-check-circle"></i> Auto-saved</span>
+    <button class="header-btn" onclick="goHome()"><i class="fas fa-home"></i> Home</button>
+  </div>
+</div>
+<div class="progress-bar-container" id="progressContainer">
+  <div class="progress-info">
+    <span class="progress-label" id="progressLabel">Step 1 of 8</span>
+    <span class="progress-count" id="progressCount">0% complete</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="main-content" id="mainContent"></div>
+<div id="ddContainer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const SK='pph_entry_state_v2';
+let state=load()||defaults();
+function defaults(){return{started:false,currentStep:0,answers:{},notes:{},checklistState:{},showSummary:false,deepDiveData:{}}}
+function load(){try{var s=localStorage.getItem(SK);return s?JSON.parse(s):null}catch(e){return null}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(state))}catch(e){}}
+
+const entrySteps=[
+{id:'e1',name:'Review PPH & Triage Work',
+  question:'Review the PPH report and the Triage notes/labels. Are there any errors in the Triage work or the PPH data?',
+  flagMsg:'Errors found. Create a P-scoring using the P-Score workflow.',
+  hasDeepDive:'pscore',
+  subQuestion:{
+    id:'e1_outreach',
+    question:'Does the error require employer outreach?',
+    yesMsg:'This case needs to be <strong>passed back to Triage</strong> for employer outreach. Do not proceed with Entry.',
+    isStop:true
+  }},
+{id:'e2',name:'Draft POB Form',
+  question:'Transfer all pay dates from the PPH report to the POB form.<br><br><strong>Checklist:</strong><ul style="margin:8px 0 0 16px"><li>All pay dates transferred accurately</li><li>Employee data matches PPH</li><li>Wage amounts match PPH</li><li>Tax withholdings match PPH</li></ul><br>Have you completed the POB draft?',
+  flagMsg:'POB form is not yet complete. Finish drafting before proceeding.',
+  flagOnNo:true},
+{id:'e2b',name:'Verify Report Totals',
+  question:'Does the PPH report include <strong>totals</strong>?<br><br>If the report has totals, compare them against your POB to make sure everything matches. If the totals do not match, use the Deep Dive to determine the cause.',
+  flagMsg:'Report totals do not match the POB. Use the Deep Dive to determine the cause and take the appropriate action.',
+  hasDeepDive:'totals_mismatch',
+  subQuestion:{
+    id:'e2b_match',
+    question:'Do the report totals match the POB?',
+    showWhenYes:true,
+    noMsg:'Use the Deep Dive to determine why the totals do not match.',
+    flagOnSubNo:true
+  }},
+{id:'e3',name:'OOS Entry Check',
+  question:'While reviewing the case, did you discover an <strong>Out of Scope (OOS) Entry issue</strong>?',
+  flagMsg:'OOS Entry issue found. Use the BPO Questions workflow and tag the Entry OOS DRI.',
+  hasDeepDive:'oos',
+  subQuestion:{
+    id:'e3_keep',
+    question:'After escalating, has it been determined that you will keep the case and proceed?',
+    noMsg:'Case has been reassigned. Do not proceed with Entry.',
+    isStop:true,
+    stopOnNo:true
+  }},
+{id:'e4',name:'Review: SS/Med Withholdings',
+  question:'Review the data transfer. Are there any <strong>incorrect Social Security or Medicare withholdings</strong>?',
+  flagMsg:'Incorrect SS/Med withholdings found. You will need to save the POB, upload to the task, correct the withholdings, and save as a corrected POB.',
+  hasDeepDive:'ssmed_correct'},
+{id:'e5',name:'Review: State/Local Tax Withholdings',
+  question:'Review the data transfer. Are there any <strong>incorrect state or local tax withholdings</strong>?',
+  flagMsg:'Incorrect state/local tax withholdings found. You will need to save the POB, upload to the task, correct the withholdings, and save as a corrected POB.',
+  hasDeepDive:'statelocal_correct'},
+{id:'e6',name:'Review: YTD Typos',
+  question:'Review the data transfer. Are there any <strong>YTD (Year-to-Date) typos or discrepancies</strong>?',
+  flagMsg:'YTD discrepancies found. You will need to determine the cause. Use the Deep Dive for guidance.',
+  hasDeepDive:'ytd_typos'},
+{id:'e7',name:'Review: Benefit Activations',
+  question:'Are there employees with <strong>benefits that need to be activated</strong>?<br><br>Check: If a benefit is activated on the account but not for a specific employee, you will need to impersonate and add the benefit to that employee.',
+  flagMsg:'Benefit activations needed. Use the Deep Dive to walk through each employee/benefit.',
+  hasDeepDive:'benefit_activate'},
+];
+
+function isFlagged(c,a){
+  if(c.flagOnNo) return a==='no';
+  return a==='yes';
+}
+
+// ===== DEEP DIVE DEFINITIONS =====
+const deepDives={
+  pscore:{
+    title:'P-Score Workflow',
+    steps:[
+      {type:'instruction',text:'You found an error in the PPH or Triage work. You need to create a <strong>P-scoring</strong> to document the error.<br><br><strong>Steps to complete:</strong><ol style="margin:8px 0 0 20px"><li>Identify the specific error(s) found</li><li>Open the <strong>P-Score workflow</strong></li><li>Document the error type, severity, and details</li><li>Submit the P-scoring</li></ol><br>Once the P-scoring is created, you will determine whether the error requires employer outreach (handled on the next screen).'},
+      {type:'result',status:'info',
+        text:'<strong>P-Scoring Created</strong><br><br>You have documented the error via the P-Score workflow.<br><br><strong>Next:</strong> After completing this deep dive, you will be asked whether the error requires employer outreach. If it does, the case will need to go back to Triage.',
+        autoNote:'P-scoring created for error found during Entry review.'}
+    ]
+  },
+  oos:{
+    title:'OOS Entry Escalation',
+    steps:[
+      {type:'instruction',text:'You discovered an <strong>Out of Scope (OOS) Entry issue</strong>. This needs to be escalated before you can proceed.<br><br><strong>Steps to complete:</strong><ol style="margin:8px 0 0 20px"><li>Post in the <strong>#bpo-questions</strong> channel describing the OOS issue</li><li>Tag the <strong>Entry OOS DRI</strong> in your message</li><li>Include the case details and what makes this OOS</li><li>Wait for direction on whether you will keep the case or it will be reassigned</li></ol>'},
+      {type:'result',status:'info',
+        text:'<strong>OOS Escalation Sent</strong><br><br>You have escalated the OOS issue in #bpo-questions and tagged the Entry OOS DRI.<br><br><strong>Next:</strong> After completing this deep dive, you will be asked whether you are keeping the case. If the case is reassigned, you will stop here.',
+        autoNote:'OOS Entry issue escalated in #bpo-questions. Tagged Entry OOS DRI.'}
+    ]
+  },
+  totals_mismatch:{
+    title:'Totals Mismatch Investigation',
+    steps:[
+      {type:'instruction',text:'The report totals <strong>do not match</strong> the POB. You need to determine the cause of the discrepancy.<br><br><strong>Common causes:</strong><ul style="margin:8px 0 0 20px"><li><strong>Missing payroll history</strong> — We are missing pay dates or pay periods from the report</li><li><strong>Unsupported taxes</strong> — Certain taxes were not transferred because they are unsupported</li><li><strong>Benefit not activated</strong> — A benefit was not activated so the related amounts could not be transferred</li><li><strong>Missing employee</strong> — An employee was not added to the account by Triage</li><li><strong>Non-taxable wages in gross pay</strong> — The employer included non-taxable wages in the gross pay figures</li><li><strong>Transfer error</strong> — The information was transferred incorrectly by the agent</li></ul>'},
+      {type:'decision',question:'What appears to be the cause of the totals mismatch?',
+        options:[
+          {id:'missing_history',label:'Missing Payroll History',desc:'We are missing pay dates or pay periods that the report includes in its totals',next:'tm_missing'},
+          {id:'unsupported_tax',label:'Unsupported Taxes Not Transferred',desc:'Certain taxes were not transferred because they are unsupported situations/taxes',next:'tm_unsupported'},
+          {id:'benefit_not_active',label:'Benefit Not Activated',desc:'A benefit was not activated so the related amounts could not be transferred',next:'tm_benefit'},
+          {id:'missing_employee',label:'Employee Not Added by Triage',desc:'An employee on the report was not added to the account',next:'tm_employee'},
+          {id:'nontaxable_wages',label:'Non-Taxable Wages in Gross Pay',desc:'The employer included non-taxable wages in the gross pay figures',next:'tm_nontaxable'},
+          {id:'transfer_error',label:'Transfer Error by Agent',desc:'The information was transferred incorrectly',next:'tm_error'}
+        ]},
+      {id:'tm_missing',type:'result',status:'info',
+        text:'<strong>Totals Mismatch — Missing Payroll History:</strong><br><br>The report totals include pay dates or pay periods that were not provided in the detailed payroll history, causing the totals to be higher than what was transferred.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document which pay dates/periods appear to be missing</li><li>Include <strong>missing pay date comms</strong> in your employer outreach</li><li>Add AA comment documenting the missing history</li></ol>',
+        autoNote:'Totals mismatch: Missing payroll history. Including missing pay date comms in employer outreach.'},
+      {id:'tm_unsupported',type:'result',status:'info',
+        text:'<strong>Totals Mismatch — Unsupported Taxes Not Transferred:</strong><br><br>Certain taxes on the report were not transferred because they are unsupported situations or tax types in Square Payroll.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document which taxes were not transferred and why</li><li>Include in your employer outreach that <strong>these taxes were not transferred as they are unsupported</strong></li><li>Add AA comment documenting the unsupported taxes</li></ol>',
+        autoNote:'Totals mismatch: Unsupported taxes not transferred. Including unsupported tax comms in employer outreach.'},
+      {id:'tm_benefit',type:'result',status:'info',
+        text:'<strong>Totals Mismatch — Benefit Not Activated:</strong><br><br>A benefit listed on the report was not activated, so the related deduction amounts could not be transferred.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document which benefit was not activated and the affected amounts</li><li>Include <strong>benefit activation comms</strong> in your employer outreach</li><li>Add AA comment documenting the benefit gap</li></ol>',
+        autoNote:'Totals mismatch: Benefit not activated - could not transfer related amounts. Including benefit activation comms in employer outreach.'},
+      {id:'tm_employee',type:'result',status:'info',
+        text:'<strong>Totals Mismatch — Employee Not Added by Triage:</strong><br><br>An employee on the report was not added to the account by Triage, so their payroll data was not transferred.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li><strong>Add the missing employee</strong> to the account</li><li><strong>Draft a new POB</strong> that includes the added employee</li><li>Add AA comment documenting the missing employee and the corrective action</li></ol>',
+        autoNote:'Totals mismatch: Employee not added by Triage. Added employee and drafted new POB.'},
+      {id:'tm_nontaxable',type:'result',status:'info',
+        text:'<strong>Totals Mismatch — Non-Taxable Wages in Gross Pay:</strong><br><br>The employer included non-taxable wages in the gross pay figures on the report, causing the totals to appear higher than what should be transferred.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the non-taxable wage amounts</li><li>Include in your employer outreach that <strong>non-taxable wages were not transferred</strong> as part of the payroll history</li><li>Add AA comment documenting the finding</li></ol>',
+        autoNote:'Totals mismatch: Non-taxable wages included in gross pay. Including non-taxable wage comms in employer outreach.'},
+      {id:'tm_error',type:'result',status:'resolved',
+        text:'<strong>Totals Mismatch — Transfer Error:</strong><br><br>The information was transferred incorrectly. This is an agent error that needs to be corrected.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Review the transfer to identify <strong>where the error occurred</strong></li><li><strong>Correct the POB</strong> with the accurate information</li><li>Continue with the remaining Entry steps using the corrected POB</li></ol><br><strong>No employer outreach needed</strong> — this is an internal correction.',
+        autoNote:'Totals mismatch: Transfer error by agent. Corrected the POB.'}
+    ]
+  },
+  ssmed_correct:{
+    title:'Correct SS/Med Withholdings',
+    steps:[
+      {type:'instruction',text:'You found <strong>incorrect SS/Med withholdings</strong> in the data transfer. Follow these steps to correct them:<br><br><strong>Correction workflow:</strong><ol style="margin:8px 0 0 20px"><li><strong>Save</strong> the current POB form</li><li><strong>Upload</strong> the saved POB to the task (this preserves the original)</li><li><strong>Correct</strong> the SS/Med withholding amounts to match the PPH</li><li><strong>Save</strong> the corrected version as the new POB</li></ol><br><strong>Tip:</strong> Double-check each employee\'s SS and Medicare amounts against the PPH report before saving.'},
+      {type:'result',status:'info',
+        text:'<strong>SS/Med Withholdings Corrected</strong><br><br>You have saved the original POB, uploaded it, corrected the withholdings, and saved the corrected POB.<br><br><strong>Make sure you have:</strong><ul style="margin:8px 0 0 20px"><li>Original POB uploaded to the task</li><li>Corrected POB saved with accurate SS/Med amounts</li><li>Notes documenting which employees/amounts were corrected</li></ul>',
+        autoNote:'SS/Med withholdings corrected. Original POB uploaded, corrected POB saved.'}
+    ]
+  },
+  statelocal_correct:{
+    title:'Correct State/Local Tax Withholdings',
+    steps:[
+      {type:'instruction',text:'You found <strong>incorrect state or local tax withholdings</strong> in the data transfer. Follow these steps to correct them:<br><br><strong>Correction workflow:</strong><ol style="margin:8px 0 0 20px"><li><strong>Save</strong> the current POB form</li><li><strong>Upload</strong> the saved POB to the task (this preserves the original)</li><li><strong>Correct</strong> the state/local tax withholding amounts to match the PPH</li><li><strong>Save</strong> the corrected version as the new POB</li></ol><br><strong>Tip:</strong> Verify each state/local jurisdiction and amount against the PPH. Pay special attention to multi-state cases.'},
+      {type:'result',status:'info',
+        text:'<strong>State/Local Tax Withholdings Corrected</strong><br><br>You have saved the original POB, uploaded it, corrected the withholdings, and saved the corrected POB.<br><br><strong>Make sure you have:</strong><ul style="margin:8px 0 0 20px"><li>Original POB uploaded to the task</li><li>Corrected POB saved with accurate state/local amounts</li><li>Notes documenting which jurisdictions/amounts were corrected</li></ul>',
+        autoNote:'State/local tax withholdings corrected. Original POB uploaded, corrected POB saved.'}
+    ]
+  },
+  ytd_typos:{
+    title:'YTD Discrepancy Investigation',
+    steps:[
+      {type:'instruction',text:'You found <strong>YTD (Year-to-Date) typos or discrepancies</strong> in the data transfer. Before proceeding, you need to determine the cause.<br><br><strong>Common causes:</strong><ul style="margin:8px 0 0 20px"><li><strong>Missing pay dates</strong> — Employer did not include certain pay dates in the YTD totals</li><li><strong>Missing tips</strong> — Employer did not include tip income in the YTD</li><li><strong>Net Pay entered</strong> — Employer provided net pay instead of gross pay</li><li><strong>Other / Undetermined</strong> — Cannot determine the cause from available information</li></ul>'},
+      {type:'decision',question:'What appears to be the cause of the YTD discrepancy?',
+        options:[
+          {id:'missing_dates',label:'Missing Pay Dates',desc:'Employer did not include certain pay dates in the YTD totals',next:'ytd_dates'},
+          {id:'missing_tips',label:'Missing Tips',desc:'Employer did not include tip income in the YTD',next:'ytd_tips'},
+          {id:'net_pay',label:'Net Pay Entered',desc:'Employer provided net pay instead of gross pay',next:'ytd_net'},
+          {id:'undetermined',label:'Other / Undetermined',desc:'Cannot determine the cause from available information',next:'ytd_unknown'}
+        ]},
+      {id:'ytd_dates',type:'result',status:'resolved',
+        text:'<strong>YTD Discrepancy — Missing Pay Dates:</strong><br><br>The employer did not include certain pay dates in the YTD totals, causing a discrepancy between the sum of individual pay periods and the reported YTD.<br><br><strong>No employer outreach needed.</strong> Simply document the finding.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document which pay dates appear to be missing from the YTD</li><li>Note the discrepancy amounts and affected employees</li><li>Add AA comment documenting the finding</li></ol>',
+        autoNote:'YTD discrepancy: Missing pay dates in YTD totals. Documented in AA notes. No outreach needed.'},
+      {id:'ytd_tips',type:'result',status:'resolved',
+        text:'<strong>YTD Discrepancy — Missing Tips:</strong><br><br>The employer did not include tip income in the YTD totals.<br><br><strong>No employer outreach needed.</strong> Simply document the finding.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the tip amounts that appear to be excluded</li><li>Note which employees are affected</li><li>Add AA comment documenting the finding</li></ol>',
+        autoNote:'YTD discrepancy: Tips not included in YTD totals. Documented in AA notes. No outreach needed.'},
+      {id:'ytd_net',type:'result',status:'resolved',
+        text:'<strong>YTD Discrepancy — Net Pay Entered:</strong><br><br>The employer appears to have provided net pay instead of gross pay in the YTD.<br><br><strong>No employer outreach needed.</strong> Simply document the finding.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the discrepancy between gross and net amounts</li><li>Note which employees are affected</li><li>Add AA comment documenting the finding</li></ol>',
+        autoNote:'YTD discrepancy: Net pay entered instead of gross. Documented in AA notes. No outreach needed.'},
+      {id:'ytd_unknown',type:'result',status:'escalate',
+        text:'<strong>YTD Discrepancy — Undetermined Cause:</strong><br><br>You cannot determine the cause of the YTD discrepancy from the available information.<br><br><strong>⚠️ Employer outreach is required.</strong><br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Describe the specific YTD discrepancy (amounts, employees affected)</li><li>Ask the employer to explain why the YTD totals do not match the sum of individual pay periods</li><li>Request corrected YTD figures if applicable</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment documenting the undetermined YTD discrepancy</li><li>Flag for employer outreach</li></ol>',
+        autoNote:'YTD discrepancy: UNDETERMINED cause - employer outreach required.'}
+    ]
+  },
+  benefit_activate:{
+    title:'Benefit Activation Check',
+    multiPass:true,
+    steps:[
+      {type:'instruction',text:'Check each employee who has benefits listed on the PPH. For each one, verify whether the benefit is <strong>activated for that specific employee</strong> on the account.<br><br><strong>How to check:</strong><ol style="margin:8px 0 0 20px"><li>Identify the employee and benefit type from the PPH</li><li>Check if the benefit is activated on the <strong>account level</strong></li><li>Check if the benefit is activated for the <strong>specific employee</strong></li><li>If the benefit is on the account but NOT on the employee, you will need to impersonate and add it</li></ol>'},
+      {type:'decision',question:'For this employee/benefit, what is the activation status?',
+        options:[
+          {id:'both_active',label:'Benefit is active on account AND employee',desc:'No action needed — benefit is properly configured',next:'ba_ok'},
+          {id:'account_only',label:'Benefit is active on account but NOT on this employee',desc:'You need to impersonate and add the benefit to this employee',next:'ba_impersonate'},
+          {id:'neither',label:'Benefit is NOT active on the account at all',desc:'The benefit needs to be set up at the account level first',next:'ba_not_active'}
+        ]},
+      {id:'ba_ok',type:'result',status:'resolved',
+        text:'<strong>Benefit Already Active for Employee</strong><br><br>The benefit is properly configured at both the account and employee level. No action needed for this employee/benefit.<br><br><strong>Document:</strong><ul style="margin:8px 0 0 20px"><li>Employee name and benefit type verified</li></ul>',
+        autoNote:'Benefit activation verified - already active.'},
+      {id:'ba_impersonate',type:'result',status:'info',
+        text:'<strong>Benefit Needs to Be Added to Employee</strong><br><br>The benefit exists on the account but is <strong>not activated for this specific employee</strong>.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li><strong>Impersonate</strong> the employer account</li><li>Navigate to the employee\'s benefit settings</li><li><strong>Add the benefit</strong> to the employee</li><li>Verify the benefit details match the PPH (amounts, type)</li><li>Document the action in your notes</li></ol>',
+        autoNote:'Benefit added to employee via impersonation (was active on account but not employee).'},
+      {id:'ba_not_active',type:'result',status:'escalate',
+        text:'<strong>Benefit Not Active on Account</strong><br><br>The benefit listed on the PPH is <strong>not set up on the account at all</strong>. This may need employer action or additional configuration.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document that the benefit is not active on the account</li><li>Include this in your employer outreach — the benefit needs to be set up</li><li>Add AA comment noting the missing benefit configuration</li></ol>',
+        autoNote:'Benefit NOT active on account - needs setup. Flagged for employer outreach.'}
+    ]
+  }
+};
+
+// ===== DEEP DIVE ENGINE =====
+let ddState={active:false,flowId:null,stepIndex:0,selections:{},currentResultId:null};
+
+function openDeepDive(flowId){
+  ddState={active:true,flowId:flowId,stepIndex:0,selections:{},currentResultId:null,_instrTarget:null};
+  renderDeepDive();
+}
+function closeDeepDive(){
+  ddState.active=false;
+  document.getElementById('ddContainer').innerHTML='';
+}
+
+function renderDeepDive(){
+  if(!ddState.active)return;
+  const flow=deepDives[ddState.flowId];
+  if(!flow)return;
+  const steps=flow.steps;
+  const topSteps=steps.filter(function(s){return !s.id});
+
+  var currentStep;
+  if(ddState._instrTarget){
+    currentStep=steps.find(function(s){return s.id===ddState._instrTarget});
+    ddState._instrTarget=null;
+  } else if(ddState.currentResultId){
+    currentStep=steps.find(function(s){return s.id===ddState.currentResultId});
+  } else {
+    currentStep=topSteps[ddState.stepIndex];
+  }
+  if(!currentStep)return;
+
+  var dotsHtml=topSteps.map(function(_,i){
+    var cls='dd-step-dot';
+    if(i<ddState.stepIndex)cls+=' done';
+    else if(i===ddState.stepIndex&&!ddState.currentResultId)cls+=' active';
+    return '<div class="'+cls+'"></div>';
+  }).join('');
+
+  var bodyHtml='';
+  if(currentStep.type==='instruction'){
+    bodyHtml='<div class="dd-instruction">'+currentStep.text+'</div>';
+    if(currentStep.followUp){
+      bodyHtml+=renderDDDecision(currentStep.followUp);
+    } else {
+      bodyHtml+='<div class="dd-actions"><button class="btn btn-primary" onclick="window._app.ddNext()">Continue <i class="fas fa-arrow-right"></i></button></div>';
+    }
+  } else if(currentStep.type==='decision'){
+    bodyHtml+=renderDDDecision(currentStep);
+  } else if(currentStep.type==='result'){
+    var statusCls=currentStep.status;
+    var icon=statusCls==='resolved'?'fa-check-circle':statusCls==='escalate'?'fa-exclamation-triangle':'fa-info-circle';
+    var statusLabel=statusCls==='resolved'?'Issue Resolved':statusCls==='escalate'?'Escalation Required':'Action Needed';
+    bodyHtml+='<div class="dd-result '+statusCls+'"><strong><i class="fas '+icon+'"></i> '+statusLabel+'</strong></div>';
+    bodyHtml+='<div style="margin:16px 0;font-size:14px;line-height:1.6">'+currentStep.text+'</div>';
+    var isMultiPass=deepDives[ddState.flowId].multiPass;
+    var prevNotes=isMultiPass?'':(state.deepDiveData[ddState.flowId+'_notes']||'');
+    bodyHtml+='<textarea class="dd-notes" placeholder="Add any additional notes about this resolution..." id="ddNotes">'+prevNotes+'</textarea>';
+    window._app._pendingAutoNote=currentStep.autoNote||'';
+    bodyHtml+='<div class="dd-actions"><button class="btn btn-primary" onclick="window._app.ddComplete()"><i class="fas fa-check"></i> Complete & Return</button></div>';
+  }
+
+  document.getElementById('ddContainer').innerHTML=
+    '<div class="dd-overlay" onclick="if(event.target===this)window._app.closeDD()">'+
+      '<div class="dd-modal">'+
+        '<div class="dd-header"><h2><i class="fas fa-project-diagram" style="margin-right:8px"></i>'+flow.title+'</h2>'+
+        '<button class="dd-close" onclick="window._app.closeDD()"><i class="fas fa-times"></i></button></div>'+
+        '<div class="dd-body"><div class="dd-step-indicator">'+dotsHtml+'</div>'+bodyHtml+'</div>'+
+      '</div>'+
+    '</div>';
+}
+
+function renderDDDecision(step){
+  var html='<div class="dd-instruction">'+step.question+'</div><div class="dd-options">';
+  step.options.forEach(function(opt){
+    var sel=ddState.selections[ddState.stepIndex]===opt.id?'selected':'';
+    html+='<div class="dd-option '+sel+'" onclick="window._app.ddSelect(\''+opt.id+'\',\''+opt.next+'\')">'+
+      '<div class="dd-opt-title"><i class="fas fa-'+(sel?'check-circle':'circle')+'" style="margin-right:8px;color:'+(sel?'#7C3AED':'var(--gray-400)')+'"></i>'+opt.label+'</div>'+
+      (opt.desc?'<div class="dd-opt-desc" style="margin-left:28px">'+opt.desc+'</div>':'')+
+    '</div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+function ddSelect(optId,nextId){
+  ddState.selections[ddState.stepIndex]=optId;
+  var flow=deepDives[ddState.flowId];
+  var target=flow.steps.find(function(s){return s.id===nextId});
+  if(target&&target.type==='instruction'&&target.followUp){
+    ddState.stepIndex++;
+    ddState.currentResultId=null;
+    ddState._instrTarget=nextId;
+  } else if(target&&target.type==='decision'){
+    ddState.stepIndex++;
+    ddState.currentResultId=null;
+    ddState._instrTarget=nextId;
+  } else {
+    ddState.currentResultId=nextId;
+  }
+  renderDeepDive();
+}
+
+function ddNext(){
+  ddState.stepIndex++;
+  ddState.currentResultId=null;
+  renderDeepDive();
+}
+
+function ddComplete(){
+  var autoNote=window._app._pendingAutoNote||'';
+  var notesEl=document.getElementById('ddNotes');
+  var extraNotes=notesEl?notesEl.value:'';
+  var flow=deepDives[ddState.flowId];
+  var isMultiPass=flow&&flow.multiPass;
+  var fid=ddState.flowId;
+
+  if(isMultiPass){
+    var passCount=(state.deepDiveData[fid+'_passCount']||0)+1;
+    state.deepDiveData[fid+'_passCount']=passCount;
+    var autoArr=state.deepDiveData[fid+'_autoArr']||[];
+    autoArr.push(autoNote);
+    state.deepDiveData[fid+'_autoArr']=autoArr;
+    state.deepDiveData[fid+'_autoNote']=autoArr.join(' | ');
+    var notesArr=state.deepDiveData[fid+'_notesArr']||[];
+    if(extraNotes)notesArr.push('(Pass '+passCount+') '+extraNotes);
+    state.deepDiveData[fid+'_notesArr']=notesArr;
+    state.deepDiveData[fid+'_notes']=notesArr.join('\n');
+    state.deepDiveData[fid+'_completed']=true;
+    var check=entrySteps.find(function(c){return c.hasDeepDive===fid});
+    if(check){
+      var fullNote=state.deepDiveData[fid+'_autoNote'];
+      var allExtra=state.deepDiveData[fid+'_notes'];
+      if(allExtra)fullNote+='\nAdditional notes: '+allExtra;
+      state.notes[check.id]=fullNote;
+    }
+  } else {
+    state.deepDiveData[fid+'_notes']=extraNotes;
+    state.deepDiveData[fid+'_completed']=true;
+    state.deepDiveData[fid+'_autoNote']=autoNote;
+    var check=entrySteps.find(function(c){return c.hasDeepDive===fid});
+    if(check){
+      var fullNote=autoNote;
+      if(extraNotes)fullNote+='\nAdditional notes: '+extraNotes;
+      state.notes[check.id]=fullNote;
+    }
+  }
+  save();
+  closeDeepDive();
+  render();
+}
+
+// ===== MAIN RENDERING =====
+function render(){
+  var mc=document.getElementById('mainContent');
+  var pc=document.getElementById('progressContainer');
+  if(!state.started){
+    pc.classList.remove('active');
+    mc.innerHTML=renderHome();
+  } else if(state.showSummary){
+    pc.classList.remove('active');
+    mc.innerHTML=renderSummary();
+  } else {
+    pc.classList.add('active');
+    updateProgress(state.currentStep,entrySteps.length);
+    mc.innerHTML=renderStep(state.currentStep);
+  }
+  save();
+}
+
+function updateProgress(cur,tot){
+  var pct=Math.round((cur/tot)*100);
+  document.getElementById('progressLabel').textContent='Step '+(cur+1)+' of '+tot;
+  document.getElementById('progressCount').textContent=pct+'% complete';
+  document.getElementById('progressFill').style.width=pct+'%';
+}
+
+function renderHome(){
+  return '<div class="card">'+
+    '<div class="kpi-grid">'+
+      '<div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Touch cases ≤4 biz days</div></div>'+
+      '<div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Close cases &lt;10 biz days</div></div>'+
+      '<div class="kpi-card"><div class="kpi-value">95%</div><div class="kpi-label">Reply to responses &lt;2 biz days</div></div>'+
+    '</div>'+
+    '<div class="totals-banner">'+
+      '<div class="totals-emoji">🔢 👀 🔢</div>'+
+      '<div class="totals-text">Did you check TOTALS?</div>'+
+      '<div class="totals-sub">The #1 error we see — don\'t skip it!</div>'+
+    '</div>'+
+    '<div class="welcome-title">PPH Entry Process Assistant</div>'+
+    '<div class="welcome-desc">Walk through the Entry process for a PPH case. This tool guides you through reviewing triage work, drafting the POB, reviewing the data transfer, and completing close-out steps.</div>'+
+    '<div class="section-divider">Ready to begin?</div>'+
+    '<button class="start-btn" onclick="window._app.startReview()">'+
+      '<div class="path-icon"><i class="fas fa-file-invoice"></i></div>'+
+      '<div class="path-title">Start Entry Process</div>'+
+      '<div class="path-desc">8-step guided workflow: review, draft, verify, and close out</div>'+
+    '</button>'+
+  '</div>';
+}
+
+function renderStep(step){
+  var check=entrySteps[step];
+  var total=entrySteps.length;
+  var answer=state.answers[check.id]||null;
+  var notes=state.notes[check.id]||'';
+  var flagged=answer?isFlagged(check,answer):false;
+  var yesS=answer==='yes'?'selected':'';
+  var noS=answer==='no'?'selected':'';
+
+  // Sub-question state
+  var subAnswer=check.subQuestion?state.answers[check.subQuestion.id]||null:null;
+  var subYesS=subAnswer==='yes'?'selected':'';
+  var subNoS=subAnswer==='no'?'selected':'';
+
+  // For flagOnNo steps, flip the button colors
+  var buttonsHtml;
+  if(check.flagOnNo){
+    buttonsHtml='<div class="action-buttons">'+
+      '<button class="btn btn-no '+yesS+'" onclick="window._app.answer(\''+check.id+'\',\'yes\')"><i class="fas fa-check"></i> Yes — Completed</button>'+
+      '<button class="btn btn-yes '+noS+'" onclick="window._app.answer(\''+check.id+'\',\'no\')"><i class="fas fa-exclamation-triangle"></i> No — Not Yet</button>'+
+    '</div>';
+  } else {
+    buttonsHtml='<div class="action-buttons">'+
+      '<button class="btn btn-yes '+yesS+'" onclick="window._app.answer(\''+check.id+'\',\'yes\')"><i class="fas fa-exclamation-triangle"></i> Yes</button>'+
+      '<button class="btn btn-no '+noS+'" onclick="window._app.answer(\''+check.id+'\',\'no\')"><i class="fas fa-check"></i> No</button>'+
+    '</div>';
+  }
+
+  // Determine if deep dive should show
+  // For most steps: show when flagged. For showWhenYes sub-question steps: show when sub-answer is 'no'
+  var showDeepDive=false;
+  if(check.hasDeepDive){
+    if(check.subQuestion&&check.subQuestion.flagOnSubNo){
+      showDeepDive=answer==='yes'&&subAnswer==='no';
+    } else {
+      showDeepDive=flagged;
+    }
+  }
+
+  // Deep dive button
+  var deepDiveBtn='';
+  if(check.hasDeepDive&&showDeepDive){
+    var dd=deepDives[check.hasDeepDive];
+    var completed=state.deepDiveData[check.hasDeepDive+'_completed'];
+    var isMultiPass=dd&&dd.multiPass;
+    var passCount=state.deepDiveData[check.hasDeepDive+'_passCount']||0;
+    var ddLabel,ddStyle;
+    if(!completed){
+      ddLabel='<i class="fas fa-project-diagram"></i> Launch Deep Dive';
+      ddStyle='';
+    } else if(isMultiPass){
+      ddLabel='<i class="fas fa-check-circle"></i> '+passCount+' item(s) reviewed — Launch Again for More';
+      ddStyle='background:var(--green);';
+    } else {
+      ddLabel='<i class="fas fa-check-circle"></i> Deep Dive Complete — Review Again';
+      ddStyle='background:var(--green);';
+    }
+    deepDiveBtn='<div style="margin-bottom:12px"><button class="btn btn-deepdive" style="'+ddStyle+'" onclick="window._app.openDD(\''+check.hasDeepDive+'\')">'+ddLabel+'</button></div>';
+  }
+
+  // Sub-question logic
+  var subQuestionHtml='';
+  var isStoppedBySub=false;
+  var showSub=false;
+  if(check.subQuestion){
+    // Determine when to show the sub-question
+    if(check.subQuestion.showWhenYes) showSub=(answer==='yes');
+    else showSub=flagged;
+  }
+  if(check.subQuestion&&showSub){
+    var sq=check.subQuestion;
+    subQuestionHtml+='<div style="margin:16px 0;padding:16px;background:var(--gray-50);border-radius:10px;border:1px solid var(--gray-200)">';
+    subQuestionHtml+='<div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:12px"><i class="fas fa-question-circle" style="color:var(--indigo);margin-right:6px"></i>'+sq.question+'</div>';
+    subQuestionHtml+='<div class="action-buttons">';
+    if(sq.stopOnNo){
+      subQuestionHtml+='<button class="btn btn-no '+subYesS+'" onclick="window._app.answer(\''+sq.id+'\',\'yes\')"><i class="fas fa-check"></i> Yes — Proceed</button>';
+      subQuestionHtml+='<button class="btn btn-yes '+subNoS+'" onclick="window._app.answer(\''+sq.id+'\',\'no\')"><i class="fas fa-hand-paper"></i> No — Case Reassigned</button>';
+    } else if(sq.flagOnSubNo){
+      subQuestionHtml+='<button class="btn btn-no '+subYesS+'" onclick="window._app.answer(\''+sq.id+'\',\'yes\')"><i class="fas fa-check"></i> Yes — Totals Match</button>';
+      subQuestionHtml+='<button class="btn btn-yes '+subNoS+'" onclick="window._app.answer(\''+sq.id+'\',\'no\')"><i class="fas fa-exclamation-triangle"></i> No — Totals Don\'t Match</button>';
+    } else {
+      subQuestionHtml+='<button class="btn btn-yes '+subYesS+'" onclick="window._app.answer(\''+sq.id+'\',\'yes\')"><i class="fas fa-exclamation-triangle"></i> Yes</button>';
+      subQuestionHtml+='<button class="btn btn-no '+subNoS+'" onclick="window._app.answer(\''+sq.id+'\',\'no\')"><i class="fas fa-check"></i> No</button>';
+    }
+    subQuestionHtml+='</div>';
+
+    // Show flag message for sub-no
+    if(sq.flagOnSubNo&&subAnswer==='no'){
+      subQuestionHtml+='<div class="flag-message visible" style="display:block"><i class="fas fa-flag"></i> '+sq.noMsg+'</div>';
+    }
+
+    // Show stop message if applicable
+    if(sq.isStop&&subAnswer==='yes'&&!sq.stopOnNo){
+      isStoppedBySub=true;
+      subQuestionHtml+='<div class="stop-banner"><h4><i class="fas fa-hand-paper"></i> STOP — Pass Back to Triage</h4><p>'+sq.yesMsg+'</p></div>';
+    }
+    if(sq.stopOnNo&&subAnswer==='no'){
+      isStoppedBySub=true;
+      subQuestionHtml+='<div class="stop-banner"><h4><i class="fas fa-hand-paper"></i> STOP — Case Reassigned</h4><p>'+sq.noMsg+'</p></div>';
+    }
+    subQuestionHtml+='</div>';
+  }
+
+  // Notes area
+  var notesHtml='';
+  if(check.hasDeepDive&&deepDives[check.hasDeepDive].multiPass&&state.deepDiveData[check.hasDeepDive+'_completed']){
+    notesHtml='<div class="notes-area visible" style="display:block;background:var(--gray-50);white-space:pre-wrap;font-size:13px;color:var(--gray-700);min-height:70px;border:1px solid var(--gray-300);border-radius:8px;padding:10px 14px;margin-bottom:12px"><strong style="color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">📋 Accumulated Deep Dive Notes:</strong>\n'+notes.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>';
+  } else {
+    notesHtml='<textarea class="notes-area '+(flagged||answer?'visible':'')+'" id="notes_'+check.id+'" placeholder="Add notes..." oninput="window._app.updateNotes(\''+check.id+'\',this.value)">'+notes+'</textarea>';
+  }
+
+  var html='<div class="step-header"><div class="step-number">'+(step+1)+'</div><div class="step-title">'+check.name+'</div></div>'+
+    '<div class="step-question">'+check.question+'</div>'+
+    buttonsHtml+
+    '<div class="flag-message '+((flagged&&!(check.subQuestion&&check.subQuestion.flagOnSubNo))?'visible':'')+'"><i class="fas fa-flag"></i> '+check.flagMsg+'</div>'+
+    deepDiveBtn+
+    subQuestionHtml+
+    notesHtml;
+
+  // Navigation — block if stopped by sub-question
+  var canBack=step>0;
+  var canNext=answer!=null&&!isStoppedBySub;
+  // If sub-question is visible and unanswered, block next
+  if(check.subQuestion&&showSub&&subAnswer==null) canNext=false;
+  var isLast=step===total-1;
+  html+='<div class="nav-buttons">'+
+    '<button class="btn btn-secondary" '+(canBack?'':'disabled style="opacity:0.4"')+' onclick="window._app.prevStep()"><i class="fas fa-arrow-left"></i> Back</button>'+
+    '<button class="btn btn-primary" '+(canNext?'':'disabled style="opacity:0.4"')+' onclick="window._app.nextStep()">'+(isLast?'<i class="fas fa-clipboard-list"></i> View Summary':'Next <i class="fas fa-arrow-right"></i>')+'</button>'+
+  '</div>';
+  return '<div class="card">'+html+'</div>';
+}
+
+function renderSummary(){
+  var rows='',flaggedItems=[];
+  entrySteps.forEach(function(c){
+    var ans=state.answers[c.id];
+    var flagged=ans?isFlagged(c,ans):false;
+    var note=state.notes[c.id]||'';
+    var rc=flagged?'flagged':'';
+    var sb;
+    if(ans==null) sb='<span class="status-badge" style="background:#E2E8F0;color:#64748B">Skipped</span>';
+    else if(flagged) sb='<span class="status-badge flagged"><i class="fas fa-flag"></i> Flagged</span>';
+    else sb='<span class="status-badge clear"><i class="fas fa-check"></i> Clear</span>';
+
+    // Check for stop conditions
+    var stopped=false;
+    if(c.subQuestion&&flagged){
+      var subAns=state.answers[c.subQuestion.id];
+      if(c.subQuestion.isStop&&subAns==='yes') stopped=true;
+      if(c.subQuestion.stopOnNo&&subAns==='no') stopped=true;
+    }
+    if(stopped) sb='<span class="status-badge stop"><i class="fas fa-hand-paper"></i> Stopped</span>';
+
+    var ddBadge='';
+    if(c.hasDeepDive&&state.deepDiveData[c.hasDeepDive+'_completed']){
+      var ddFlow=deepDives[c.hasDeepDive];
+      var pc=state.deepDiveData[c.hasDeepDive+'_passCount']||0;
+      if(ddFlow&&ddFlow.multiPass&&pc>0){
+        ddBadge=' <span style="background:#7C3AED;color:white;padding:1px 6px;border-radius:4px;font-size:10px">Deep Dive ✓ ('+pc+' item'+(pc>1?'s':'')+' reviewed)</span>';
+      } else {
+        ddBadge=' <span style="background:#7C3AED;color:white;padding:1px 6px;border-radius:4px;font-size:10px">Deep Dive ✓</span>';
+      }
+    }
+    rows+='<tr class="'+rc+'"><td>'+c.name+ddBadge+'</td><td>'+sb+'</td><td>'+(note?note.replace(/\n/g,'<br>'):'—')+'</td></tr>';
+    if(flagged&&!stopped) flaggedItems.push({name:c.name,msg:c.flagMsg,note:note});
+  });
+
+  var outreach='';
+  if(flaggedItems.length>0){
+    outreach='<div class="checklist-section"><h3><i class="fas fa-phone" style="color:var(--red)"></i> Items Requiring Action / Outreach</h3><div class="outreach-list">';
+    flaggedItems.forEach(function(f){
+      outreach+='<div class="outreach-item"><i class="fas fa-exclamation-circle"></i><div><strong>'+f.name+'</strong>: '+f.msg+(f.note?'<br><em>Notes: '+f.note.replace(/\n/g,'<br>')+'</em>':'')+'</div></div>';
+    });
+    outreach+='</div></div>';
+  }
+
+  var closeoutItems=[
+    'POB form finalized (corrected if applicable)',
+    'POB uploaded to the task',
+    'Employer outreach sent for flagged items',
+    'AA task notes updated',
+    'All applicable labels added',
+    'Case added to POB Audit List'
+  ];
+  var checklistHtml='';
+  closeoutItems.forEach(function(item,i){
+    var key='entry_closeout_'+i;
+    var checked=state.checklistState[key]||false;
+    checklistHtml+='<label class="checklist-item '+(checked?'checked':'')+'"><input type="checkbox" '+(checked?'checked':'')+' onchange="window._app.toggleChecklist(\''+key+'\',this.checked)"><span>'+item+'</span></label>';
+  });
+
+  return '<div class="card">'+
+    '<h2 style="margin-bottom:4px;color:var(--navy)"><i class="fas fa-clipboard-check" style="color:var(--indigo)"></i> Entry Process Summary</h2>'+
+    '<p style="color:var(--gray-500);font-size:13px;margin-bottom:20px">'+flaggedItems.length+' item(s) flagged out of '+entrySteps.length+' steps</p>'+
+    '<table class="summary-table"><thead><tr><th>Step</th><th>Status</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    outreach+
+    '<div class="checklist-section"><h3><i class="fas fa-tasks" style="color:var(--indigo)"></i> Close-Out Checklist</h3>'+checklistHtml+'</div>'+
+    '<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">'+
+      '<button class="btn btn-primary" onclick="window._app.copySummary()"><i class="fas fa-copy"></i> Copy Summary</button>'+
+      '<button class="btn btn-outline" onclick="window._app.startNew()"><i class="fas fa-redo"></i> Start New Entry</button>'+
+      '<button class="btn btn-secondary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>'+
+    '</div>'+
+  '</div>';
+}
+
+// ===== ACTIONS =====
+function startReview(){state=defaults();state.started=true;render()}
+function answer(id,v){state.answers[id]=v;render()}
+function updateNotes(id,v){state.notes[id]=v;save()}
+function nextStep(){
+  if(state.currentStep<entrySteps.length-1)state.currentStep++;
+  else state.showSummary=true;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevStep(){
+  if(state.currentStep>0)state.currentStep--;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleChecklist(k,v){state.checklistState[k]=v;save();render()}
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
+
+function copySummary(){
+  var text='=== PPH ENTRY PROCESS SUMMARY ===\nGenerated: '+new Date().toLocaleString()+'\n\n';
+  entrySteps.forEach(function(c){
+    var ans=state.answers[c.id];
+    var flagged=ans?isFlagged(c,ans):false;
+    var note=state.notes[c.id]||'';
+    text+=(flagged?'🚩':'✅')+' '+c.name+': '+(ans?ans.toUpperCase():'SKIPPED')+(flagged?' [FLAGGED]':'')+(note?'\n   Notes: '+note:'')+'\n';
+    if(c.hasDeepDive&&state.deepDiveData[c.hasDeepDive+'_completed']){
+      text+='   Deep Dive: '+(state.deepDiveData[c.hasDeepDive+'_autoNote']||'Completed')+'\n';
+    }
+  });
+  var fl=entrySteps.filter(function(c){var a=state.answers[c.id];return a?isFlagged(c,a):false});
+  if(fl.length>0){
+    text+='\n--- ITEMS REQUIRING ACTION / OUTREACH ---\n';
+    fl.forEach(function(c){text+='• '+c.name+': '+c.flagMsg+'\n'});
+  }
+  try{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('✅ Summary copied!')}catch(e){showToast('❌ Copy failed')}
+}
+
+function startNew(){if(confirm('Start a new entry? This will clear all progress.')){state=defaults();localStorage.removeItem(SK);render()}}
+
+window.goHome=function(){
+  if(state.started&&!state.showSummary){if(!confirm('Return home? Progress is auto-saved.'))return}
+  state.started=false;state.currentStep=0;state.showSummary=false;render();
+};
+
+window._app={startReview:startReview,answer:answer,updateNotes:updateNotes,nextStep:nextStep,prevStep:prevStep,toggleChecklist:toggleChecklist,copySummary:copySummary,startNew:startNew,openDD:openDeepDive,closeDD:closeDeepDive,ddSelect:ddSelect,ddNext:ddNext,ddComplete:ddComplete,_pendingAutoNote:''};
+
+render();
+})();
+</script>
+</body>
+</html>

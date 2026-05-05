@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nonqualified Deferred Compensation — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #00a85a15; color: #00a85a">Compensation</span>
+      <h1>Nonqualified Deferred Compensation</h1>
+      <p class="article-subtitle-page">Section 409A Plans</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support nonqualified deferred compensation plans?</h2>
+        <p><strong>No.</strong> Square Payroll does not support nonqualified deferred compensation (NQDC) plans governed by IRC Section 409A.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Nonqualified deferred compensation plans allow employees (typically executives and key employees) to defer a portion of their compensation to a future date. Unlike qualified plans (401k, 403b), NQDC plans are not subject to ERISA contribution limits but must comply with Section 409A rules regarding timing of deferrals and distributions. NQDC amounts are reported on W-2 Box 11 and Box 12 using Codes Y (deferrals) and Z (income from plans failing to satisfy 409A).</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No NQDC benefit type.</strong> Square Payroll's benefit types do not include any form of nonqualified deferred compensation.</li>
+<li><strong>W-2 Box 11 defaults to zero.</strong> Both Box 11 fields (nonqualified 457 and non-457 plans) default to zero in the W-2 filing format.</li>
+<li><strong>W-2 Box 12 Codes Y and Z unsupported.</strong> Both codes are explicitly listed as unsupported in the W-2 calculator.</li>
+<li><strong>Complex deferral and distribution tracking.</strong> NQDC plans require tracking of deferral elections, vesting schedules, distribution triggers, and 409A compliance — none of which exist in Square Payroll.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Use a dedicated NQDC administrator.</strong> Third-party administrators specializing in executive compensation can manage plan setup, deferral tracking, and compliance.</li>
+<li><strong>Coordinate with a tax advisor for W-2 reporting.</strong> Box 11 and Codes Y/Z will need to be added manually or via corrected W-2s.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Section 409A violations can result in severe tax penalties for employees (20% additional tax plus interest). Do not attempt to track NQDC plans informally through Square Payroll.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What deferred compensation plans does Square Payroll support?</summary>
+        <ul class="check-list"><li>457(b) Deferred Compensation Plan (governmental)</li><li>Roth 457(b) Deferred Compensation Plan</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

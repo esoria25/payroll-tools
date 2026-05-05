@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEP IRA — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #006aff15; color: #006aff">Benefits & Health</span>
+      <h1>SEP IRA</h1>
+      <p class="article-subtitle-page">Simplified Employee Pension</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support SEP IRA contributions?</h2>
+        <p><strong>No.</strong> At this time, Square Payroll does not support Simplified Employee Pension (SEP) IRA contributions as a benefit type.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>A SEP IRA is a retirement plan that allows employers — particularly small businesses and self-employed individuals — to make tax-deductible contributions to their employees' (and their own) retirement accounts. Only the employer contributes to a SEP IRA; employees do not make elective deferrals. SEP IRAs are popular with small businesses because they are easy to set up, have higher contribution limits than traditional IRAs, and have flexible annual contribution requirements. Employer contributions are reported on W-2 Box 12 using Code F and trigger the Retirement Plan checkbox in Box 13.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No SEP IRA benefit type.</strong> Square Payroll's 14 supported benefit types include SIMPLE IRA, 401(k), 403(b), and others — but SEP IRA is not among them. There is no way to set up or track SEP IRA contributions.</li>
+<li><strong>W-2 reporting (Box 12, Code F).</strong> SEP IRA contributions must be reported in W-2 Box 12 using Code F. Square Payroll does not calculate or populate Code F — it defaults to zero in the W-2 filing format.</li>
+<li><strong>Retirement Plan Box 13 gap.</strong> The W-2 Retirement Plan checkbox (Box 13) logic does not account for SEP IRA contributions. An employee with a SEP IRA would not have this box checked, which is incorrect per IRS rules.</li>
+<li><strong>No employer-only contribution model.</strong> SEP IRAs are unique in that only the employer contributes — there are no employee elective deferrals. Square Payroll's benefit system is designed around employee deductions with optional employer matching, not employer-only contributions.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Track SEP IRA contributions externally.</strong> The customer should work with their financial institution or retirement plan administrator to manage SEP IRA contributions outside of payroll.</li>
+<li><strong>Do not use existing retirement benefit types.</strong> Do not advise customers to set up SEP IRA contributions using the SIMPLE IRA or 401(k) benefit types — these have different tax treatment, contribution limits, and W-2 reporting codes.</li>
+<li><strong>Coordinate W-2 reporting with a tax advisor.</strong> Since Square Payroll won't report Code F or check the Retirement Plan box for SEP contributions, the customer will need to work with their accountant for year-end corrections.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Do not use Square Payroll's SIMPLE IRA or other retirement benefit types as a substitute for SEP IRA. They have different IRS contribution limits, reporting codes, and eligibility rules.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What retirement plans does Square Payroll support?</summary>
+        <ul class="check-list"><li>401(k) and Roth 401(k)</li><li>403(b) and Roth 403(b)</li><li>457(b) and Roth 457(b)</li><li>SIMPLE IRA</li><li>Roth IRA</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

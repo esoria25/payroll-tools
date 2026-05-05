@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPO Tax Filings Tasks & SOPs</title>
+  <style>
+    :root {
+      --block-black: #1a1a2e;
+      --block-dark: #16213e;
+      --block-blue: #0f3460;
+      --block-accent: #e94560;
+      --block-light: #f0f4f8;
+      --block-white: #ffffff;
+      --block-green: #2ecc71;
+      --block-yellow: #f39c12;
+      --block-orange: #e67e22;
+      --block-purple: #9b59b6;
+      --block-teal: #1abc9c;
+      --shadow: 0 4px 6px rgba(0,0,0,0.07);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--block-light);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--block-black) 0%, var(--block-blue) 100%);
+      color: white;
+      padding: 2rem 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .header p {
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .nav-tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      transition: all 0.2s;
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+    }
+
+    .nav-tab:hover { background: rgba(255,255,255,0.2); color: white; }
+    .nav-tab.active { background: var(--block-light); color: var(--block-black); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Stats bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .stat-card .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--block-blue);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.8rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Task cards */
+    .task-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--block-blue);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .task-card.weekly { border-left-color: var(--block-accent); }
+    .task-card.biweekly { border-left-color: var(--block-orange); }
+    .task-card.monthly { border-left-color: var(--block-yellow); }
+    .task-card.quarterly { border-left-color: var(--block-teal); }
+    .task-card.annual { border-left-color: var(--block-purple); }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .task-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--block-black);
+    }
+
+    .task-badge {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-weekly { background: #fde8ec; color: var(--block-accent); }
+    .badge-biweekly { background: #fef3e2; color: var(--block-orange); }
+    .badge-monthly { background: #fef9e7; color: #d4a017; }
+    .badge-quarterly { background: #e8f8f5; color: #16a085; }
+    .badge-annual { background: #f4ecf7; color: var(--block-purple); }
+
+    .task-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .meta-item {
+      font-size: 0.85rem;
+    }
+
+    .meta-label {
+      font-weight: 600;
+      color: #666;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-value { color: #333; margin-top: 0.15rem; }
+
+    .sop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--block-blue);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      background: #e8f0fe;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .sop-link:hover { background: #d0e2fc; }
+
+    .task-code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: #666;
+      background: #f5f5f5;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 0.25rem;
+    }
+
+    /* Calendar */
+    .calendar-container {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .calendar-header h2 { font-size: 1.3rem; color: var(--block-black); }
+
+    .calendar-nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .calendar-nav button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .calendar-nav button:hover { background: var(--block-light); border-color: var(--block-blue); }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .calendar-day-header {
+      background: var(--block-dark);
+      color: white;
+      padding: 0.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .calendar-day {
+      background: white;
+      min-height: 100px;
+      padding: 0.4rem;
+      position: relative;
+    }
+
+    .calendar-day.other-month { background: #fafafa; }
+    .calendar-day.today { background: #fffde7; }
+
+    .day-number {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 0.25rem;
+    }
+
+    .calendar-day.today .day-number { color: var(--block-accent); font-weight: 800; }
+
+    .cal-event {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.35rem;
+      border-radius: 3px;
+      margin-bottom: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .cal-event.weekly { background: #fde8ec; color: var(--block-accent); }
+    .cal-event.biweekly { background: #fef3e2; color: var(--block-orange); }
+    .cal-event.monthly { background: #fef9e7; color: #d4a017; }
+    .cal-event.quarterly { background: #e8f8f5; color: #16a085; }
+    .cal-event.annual { background: #f4ecf7; color: var(--block-purple); }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Source docs */
+    .source-docs {
+      margin-top: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .source-docs h3 { margin-bottom: 0.75rem; color: var(--block-black); }
+
+    .source-link {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--block-blue);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .source-link:hover { color: var(--block-accent); }
+
+    /* Tooltip */
+    .tooltip {
+      display: none;
+      position: fixed;
+      background: var(--block-black);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      max-width: 300px;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tooltip.show { display: block; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.3rem; }
+      .calendar-day { min-height: 70px; }
+      .cal-event { font-size: 0.55rem; }
+      .task-meta { grid-template-columns: 1fr; }
+    }
+
+    /* Timeline view */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--block-accent), var(--block-teal), var(--block-purple));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.6rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--block-blue);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--block-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-content {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 0.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-content h4 { color: var(--block-black); margin-bottom: 0.25rem; }
+    .timeline-content p { font-size: 0.85rem; color: #666; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.9rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--block-blue);
+      background: var(--block-blue);
+      color: white;
+    }
+
+    .updated-stamp {
+      font-size: 0.75rem;
+      opacity: 0.6;
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📋 BPO Tax Filings Tasks & SOPs</h1>
+  <p>Comprehensive reference for all BPO-owned tax filing tasks, standard operating procedures, and due dates</p>
+  <p class="updated-stamp">Last updated: April 21, 2026 · Source: 2026 Q1 Tax Filings & Payments Tracker + Transferable BPO Tasks</p>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('tasks')">📝 All Tasks</button>
+    <button class="nav-tab" onclick="switchTab('calendar')">📅 Calendar</button>
+    <button class="nav-tab" onclick="switchTab('timeline')">⏱ Timeline</button>
+    <button class="nav-tab" onclick="switchTab('sources')">📚 Source Docs</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TASKS TAB -->
+  <div id="tab-tasks" class="tab-content active">
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Active BPO Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Unique SOPs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Cadence Types</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Tax DRIs</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+      <button class="filter-btn" onclick="filterTasks('weekly')">Weekly</button>
+      <button class="filter-btn" onclick="filterTasks('biweekly')">Biweekly</button>
+      <button class="filter-btn" onclick="filterTasks('monthly')">Monthly</button>
+      <button class="filter-btn" onclick="filterTasks('quarterly')">Quarterly</button>
+      <button class="filter-btn" onclick="filterTasks('annual')">Annual</button>
+    </div>
+
+    <div id="task-list">
+
+      <!-- Task 1: SC WH ACH Registration -->
+      <div class="task-card weekly" data-cadence="weekly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">SC WH ACH Registration / Payment Prefile</div>
+            <div class="task-code">PAY_SOUTH_CAROLINA_WITHHOLDING_TAX</div>
+          </div>
+          <span class="task-badge badge-weekly">Weekly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Beverly Tucker</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">Every Thursday (weekly recurring)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~3 hrs/quarter (15 min review each)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/1gRTWjzReQmo_PjHypyPdhV9phOqztu9E3wWLtd0ar54/edit#heading=h.utyx0s9x8hb4" target="_blank">📄 Register for SC WH ACH</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 2: TX UI Number/Rate Verification -->
+      <div class="task-card biweekly" data-cadence="biweekly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">TX UI Number / Rate Verification (Ongoing)</div>
+            <div class="task-code">FILE_AND_PAY_TEXAS_UNEMPLOYMENT_TAX</div>
+          </div>
+          <span class="task-badge badge-biweekly">Biweekly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Beverly Tucker</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">End of each biweekly cycle; heavier emphasis before filings months</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~4 hrs/month (3.5 hrs per list/rate pull)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/18XxE7ezMTLpVOpTihGRQoej0JomlFC4b6uJJHur3_2s/edit#heading=h.haja6jbx3bmd" target="_blank">📄 TX Number/Rate Verification</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 3: MT UI POA Upload -->
+      <div class="task-card monthly" data-cadence="monthly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">Montana UI POA Upload / Prefile</div>
+            <div class="task-code">FILE_AND_PAY_MONTANA_UNEMPLOYMENT_TAX</div>
+          </div>
+          <span class="task-badge badge-monthly">Monthly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Beverly Tucker</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">4th week of each month; final pass before Q filing generation</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~1 hr/month (15 min reviewing)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/1txt8NDz-XjTh2vd6Qzh3ifIFjDEALpJLDiVzmb-4kxw/edit?usp=sharing" target="_blank">📄 SOP: Montana UI POA Upload</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 4: MN UI TPA Prefile -->
+      <div class="task-card quarterly" data-cadence="quarterly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">MN UI TPA Prefile</div>
+            <div class="task-code">FILE_AND_PAY_MINNESOTA_QUARTERLY_UI_REPORT</div>
+          </div>
+          <span class="task-badge badge-quarterly">Quarterly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Janam Patel</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">2× per quarter (mid-quarter + end of quarter) in the month before filings kickoff</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~2.5 hrs/quarter</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/14uEfYkOkdFsAby6uOvyGP0Cexyb_z50WsaEWChUFqNQ" target="_blank">📄 MN UI TPA + WH Enrollment SOP</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 5: MN WH Enrollments -->
+      <div class="task-card quarterly" data-cadence="quarterly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">MN WH Enrollments</div>
+            <div class="task-code">FILE_MINNESOTA_QUARTERLY_WITHHOLDING_REPORT</div>
+          </div>
+          <span class="task-badge badge-quarterly">Quarterly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Janam Patel</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">2× per quarter (mid-quarter + end of quarter) in the month before filings kickoff</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~2.5 hrs/quarter (shared with MN UI TPA)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/14uEfYkOkdFsAby6uOvyGP0Cexyb_z50WsaEWChUFqNQ" target="_blank">📄 MN UI TPA + WH Enrollment SOP</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 6: NM UI TPA Prefile -->
+      <div class="task-card quarterly" data-cadence="quarterly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">NM UI TPA Prefile (BPO Pass)</div>
+            <div class="task-code">FILE_AND_PAY_NEW_MEXICO_UNEMPLOYMENT_TAX (TPA Check)</div>
+          </div>
+          <span class="task-badge badge-quarterly">Quarterly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Janam Patel</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">Last week of each quarter; DRI does 2nd pass after quarter ends. ~20th of filings month deadline.</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~1.5 hrs/quarter (15 min review)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/1dCAHtkurO1zI83UCzQ1rhMYjFH2fvrH_aoLWKtg0VCs/edit?tab=t.0" target="_blank">📄 SOP: New Mexico UI TPA Prefile [2024]</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 7: HI UI TPA / Rate Lookup -->
+      <div class="task-card quarterly" data-cadence="quarterly">
+        <div class="task-header">
+          <div>
+            <div class="task-title">HI UI TPA & Rate Lookup Prefile</div>
+            <div class="task-code">FILE_AND_PAY_HAWAII_UNEMPLOYMENT_TAX_V2019</div>
+          </div>
+          <span class="task-badge badge-quarterly">Quarterly</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Janam Patel</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">Month before filing kickoff; completed by first week of filings month</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~6 hrs/quarter (1 hr review)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/1WtkX8My3Kn1QEgo4h1zoCoBfITYzaTf3FIHbXXnBrDQ/edit?tab=t.0#heading=h.xeyftpfw98e2" target="_blank">📄 HI UI TPA/Rate Lookup SOP</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 8: TX UI Annual Rate Check -->
+      <div class="task-card annual" data-cadence="annual">
+        <div class="task-header">
+          <div>
+            <div class="task-title">TX UI Annual Rate Check</div>
+            <div class="task-code">FILE_AND_PAY_TEXAS_UNEMPLOYMENT_TAX — Year End Rate Check</div>
+          </div>
+          <span class="task-badge badge-annual">Annual (Q1)</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Beverly Tucker</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">Q1 only — 2nd week of Feb through early April; target completion by ~April 3–4 (before Q1 filings kickoff)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~90 hrs/annual (2.5 hrs per list/rate pull)</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/11l5AxX8HcK6_vTkF2dxSY9MojiUjC7q5ISbHWslCKCY/edit?tab=t.0#heading=h.x60myrez1glj" target="_blank">📄 SOP: Texas UI Rate Check Process</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 9: AK UI Rate Updates (Q1) -->
+      <div class="task-card annual" data-cadence="annual">
+        <div class="task-header">
+          <div>
+            <div class="task-title">AK UI Rate Updates (Q1 Pass)</div>
+            <div class="task-code">Verifying AK UI Rates (Q1)</div>
+          </div>
+          <span class="task-badge badge-annual">Annual (Q1)</span>
+        </div>
+        <div class="task-meta">
+          <div class="meta-item">
+            <div class="meta-label">Tax DRI</div>
+            <div class="meta-value">Kasey Parke</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Due Date / Cadence</div>
+            <div class="meta-value">Q1 only — 2nd week of Feb through early April; target completion by ~April 3–4</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Est. Effort</div>
+            <div class="meta-value">~16 hrs/annual</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">SOP Document</div>
+            <div class="meta-value">
+              <a class="sop-link" href="https://docs.google.com/document/d/1uvrjhH6fqn33VImRzY66_cxlKDnxPl349-66u_4rxwM/edit?usp=sharing" target="_blank">📄 UI Rate Update Instructions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CALENDAR TAB -->
+  <div id="tab-calendar" class="tab-content">
+    <div class="calendar-container">
+      <div class="calendar-header">
+        <h2 id="calendar-title">April 2026</h2>
+        <div class="calendar-nav">
+          <button onclick="changeMonth(-1)">◀ Prev</button>
+          <button onclick="goToday()">Today</button>
+          <button onclick="changeMonth(1)">Next ▶</button>
+        </div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#fde8ec;border:2px solid #e94560"></div> Weekly (SC WH ACH)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#fef3e2;border:2px solid #e67e22"></div> Biweekly (TX UI Verify)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#fef9e7;border:2px solid #d4a017"></div> Monthly (MT UI POA)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e8f8f5;border:2px solid #16a085"></div> Quarterly (MN/NM/HI)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f4ecf7;border:2px solid #9b59b6"></div> Annual Q1 (TX/AK Rate)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE TAB -->
+  <div id="tab-timeline" class="tab-content">
+    <h2 style="margin-bottom:1rem;color:var(--block-black)">📅 Quarterly Task Timeline (Typical Quarter)</h2>
+    <p style="margin-bottom:1.5rem;color:#666;font-size:0.9rem">This timeline shows when each BPO task typically falls within a quarter cycle. Actual dates shift per quarter — check the <a href="https://docs.google.com/spreadsheets/d/1y5sjGOaLVMZdg_C7oDi1BiiVqM6fEFV6Crs_5B5CZLw" target="_blank">Transferable BPO Tasks</a> sheet for exact dates.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Ongoing — Every Thursday</div>
+        <div class="timeline-content">
+          <h4>🔴 SC WH ACH Registration</h4>
+          <p>Weekly recurring. Register new sellers for SC WH ACH payments every Thursday.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Ongoing — Every 2 Weeks</div>
+        <div class="timeline-content">
+          <h4>🟠 TX UI Number/Rate Verification</h4>
+          <p>Biweekly recurring. Verify new TX employer numbers and rates at the end of each biweekly cycle.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">4th Week of Each Month</div>
+        <div class="timeline-content">
+          <h4>🟡 Montana UI POA Upload</h4>
+          <p>Monthly. Upload POA documents for new Montana UI employers during the 4th week of each month.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Mid-Quarter (Month 2, ~15th)</div>
+        <div class="timeline-content">
+          <h4>🟢 MN UI TPA + WH Enrollments — 1st Pass</h4>
+          <p>First of two quarterly passes. Check for new MN employers needing TPA access and WH enrollment.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">End of Quarter (Last Week of Month 3)</div>
+        <div class="timeline-content">
+          <h4>🟢 MN UI TPA + WH Enrollments — 2nd Pass</h4>
+          <p>Second quarterly pass. Final check before filings kickoff.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Last Week of Quarter</div>
+        <div class="timeline-content">
+          <h4>🟢 NM UI TPA Prefile — BPO Pass</h4>
+          <p>BPO first pass in the last week of the quarter. Tax DRI does 2nd pass after quarter ends.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Month Before Filing Kickoff</div>
+        <div class="timeline-content">
+          <h4>🟢 HI UI TPA & Rate Lookup</h4>
+          <p>Run during the month before filing kickoff. Completed by the first week of the filings month.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Q1 Only — 2nd Week of Feb → Early April</div>
+        <div class="timeline-content">
+          <h4>🟣 TX UI Annual Rate Check</h4>
+          <p>Annual task (Q1 only). Update new rates for all active sellers. ~90 hrs effort. Target completion by April 3–4.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Q1 Only — 2nd Week of Feb → Early April</div>
+        <div class="timeline-content">
+          <h4>🟣 AK UI Rate Updates (Q1)</h4>
+          <p>Annual task (Q1 only). Verify AK UI rates for all active sellers. ~16 hrs effort. Target completion by April 3–4.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCES TAB -->
+  <div id="tab-sources" class="tab-content">
+    <div class="source-docs">
+      <h3>📊 Primary Source Trackers</h3>
+      <a class="source-link" href="https://docs.google.com/spreadsheets/d/1y5sjGOaLVMZdg_C7oDi1BiiVqM6fEFV6Crs_5B5CZLw" target="_blank">📋 Transferable BPO Tasks (Master BPO task list + cadences/SOP names)</a>
+      <a class="source-link" href="https://docs.google.com/spreadsheets/d/1QdGUV8NEb18NBVrUI5oLhWmTQWef-OmJLvlqH4aYCIg" target="_blank">📋 2026 Q1 Tax Filings and Payments (Current ownership + SOP links)</a>
+    </div>
+
+    <div class="source-docs" style="margin-top:1rem">
+      <h3>📄 SOP Documents</h3>
+      <a class="source-link" href="https://docs.google.com/document/d/1gRTWjzReQmo_PjHypyPdhV9phOqztu9E3wWLtd0ar54/edit#heading=h.utyx0s9x8hb4" target="_blank">Register for SC WH ACH — PAY_SOUTH_CAROLINA_WITHHOLDING_TAX</a>
+      <a class="source-link" href="https://docs.google.com/document/d/18XxE7ezMTLpVOpTihGRQoej0JomlFC4b6uJJHur3_2s/edit#heading=h.haja6jbx3bmd" target="_blank">TX Number/Rate Verification — FILE_AND_PAY_TEXAS_UNEMPLOYMENT_TAX</a>
+      <a class="source-link" href="https://docs.google.com/document/d/1txt8NDz-XjTh2vd6Qzh3ifIFjDEALpJLDiVzmb-4kxw/edit?usp=sharing" target="_blank">SOP: Montana UI POA Upload — FILE_AND_PAY_MONTANA_UNEMPLOYMENT_TAX</a>
+      <a class="source-link" href="https://docs.google.com/document/d/14uEfYkOkdFsAby6uOvyGP0Cexyb_z50WsaEWChUFqNQ" target="_blank">MN UI TPA + WH Enrollment SOP — MN UI TPA & WH Reports</a>
+      <a class="source-link" href="https://docs.google.com/document/d/1dCAHtkurO1zI83UCzQ1rhMYjFH2fvrH_aoLWKtg0VCs/edit?tab=t.0" target="_blank">SOP: New Mexico UI TPA Prefile [2024] — NM UI TPA Check</a>
+      <a class="source-link" href="https://docs.google.com/document/d/1WtkX8My3Kn1QEgo4h1zoCoBfITYzaTf3FIHbXXnBrDQ/edit?tab=t.0#heading=h.xeyftpfw98e2" target="_blank">HI UI TPA/Rate Lookup SOP — FILE_AND_PAY_HAWAII_UNEMPLOYMENT_TAX_V2019</a>
+      <a class="source-link" href="https://docs.google.com/document/d/11l5AxX8HcK6_vTkF2dxSY9MojiUjC7q5ISbHWslCKCY/edit?tab=t.0#heading=h.x60myrez1glj" target="_blank">SOP: Texas UI Rate Check Process — TX UI Annual Rate Check</a>
+      <a class="source-link" href="https://docs.google.com/document/d/1uvrjhH6fqn33VImRzY66_cxlKDnxPl349-66u_4rxwM/edit?usp=sharing" target="_blank">UI Rate Update Instructions — AK UI Rate Updates</a>
+    </div>
+
+    <div class="source-docs" style="margin-top:1rem">
+      <h3>💬 Slack Channels</h3>
+      <a class="source-link" href="https://sq-block.slack.com/archives/C081J0058Q7" target="_blank">#payroll-ops-bpo-filings — Primary channel for BPO filing task updates</a>
+      <a class="source-link" href="https://sq-block.slack.com/archives/C04LJDJH6AD" target="_blank">#payroll-ops-bpo — General BPO operations channel</a>
+    </div>
+
+    <div class="source-docs" style="margin-top:1rem">
+      <h3>ℹ️ Note: Tasks Taken Back by Filings Team (as of Q2 2025)</h3>
+      <p style="font-size:0.9rem;color:#666;line-height:1.7">
+        The following tasks were previously BPO-owned but have been transferred back to the Filings team:
+        NC UI Update Rates, CO UI Update Rates, NE UI Rates, OK UI Bulk Rate Update, IL UI Prefile Rate Exchange,
+        NM UI Bulk Rate Update (UI Rates), OH UI Bulk Rate Update, MA UI Rate Update, AK UI Rates (Q2–Q4),
+        MD UI Rates, MI UI Rates, DC UI Rates, FL UI Rates.
+        See the <a href="https://docs.google.com/spreadsheets/d/1y5sjGOaLVMZdg_C7oDi1BiiVqM6fEFV6Crs_5B5CZLw" target="_blank">Transferable BPO Tasks</a> sheet for full details.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// Tab switching
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  event.target.classList.add('active');
+  if (tabName === 'calendar') renderCalendar();
+}
+
+// Filter tasks
+function filterTasks(cadence) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.task-card').forEach(card => {
+    if (cadence === 'all' || card.dataset.cadence === cadence) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Calendar
+let currentMonth = 3; // April (0-indexed)
+let currentYear = 2026;
+
+const tasks = [
+  { name: 'SC WH ACH', cadence: 'weekly', dayOfWeek: 4, css: 'weekly' }, // Thursday
+  { name: 'TX UI Verify', cadence: 'biweekly', startDay: 2, css: 'biweekly' }, // every other Mon
+  { name: 'MT UI POA', cadence: 'monthly', weekOfMonth: 4, css: 'monthly' }, // 4th week
+  { name: 'MN UI TPA 1st', cadence: 'quarterly', months: [1,4,7,10], day: 15, css: 'quarterly' },
+  { name: 'MN UI TPA 2nd', cadence: 'quarterly', months: [2,5,8,11], day: 28, css: 'quarterly' },
+  { name: 'MN WH Enroll', cadence: 'quarterly', months: [2,5,8,11], day: 28, css: 'quarterly' },
+  { name: 'NM UI TPA', cadence: 'quarterly', months: [2,5,8,11], day: 25, css: 'quarterly' },
+  { name: 'HI UI TPA/Rate', cadence: 'quarterly', months: [2,5,8,11], day: 15, css: 'quarterly' },
+  { name: 'TX UI Rate Chk', cadence: 'annual', months: [1,2], day: 0, css: 'annual' }, // Feb-Mar
+  { name: 'AK UI Rates', cadence: 'annual', months: [1,2], day: 0, css: 'annual' },
+];
+
+function getEventsForDay(year, month, day) {
+  const date = new Date(year, month, day);
+  const dow = date.getDay();
+  const events = [];
+
+  // Weekly: SC WH ACH every Thursday
+  if (dow === 4) {
+    events.push({ name: 'SC WH ACH', css: 'weekly' });
+  }
+
+  // Biweekly: TX UI Verify (every other Monday-ish, approximate as 1st and 3rd Monday area)
+  if (dow === 1 && (day <= 7 || (day > 14 && day <= 21))) {
+    events.push({ name: 'TX UI Verify', css: 'biweekly' });
+  }
+
+  // Monthly: MT UI POA (4th week, ~22-28)
+  if (day >= 22 && day <= 28 && dow === 2) { // Tuesday of 4th week
+    events.push({ name: 'MT UI POA', css: 'monthly' });
+  }
+
+  // Quarterly tasks (months before filings: Mar, Jun, Sep, Dec)
+  const qMonths = [2, 5, 8, 11]; // 0-indexed
+  if (qMonths.includes(month)) {
+    if (day === 15) {
+      events.push({ name: 'MN TPA 1st Pass', css: 'quarterly' });
+      events.push({ name: 'HI UI TPA/Rate', css: 'quarterly' });
+    }
+    if (day === 25) {
+      events.push({ name: 'NM UI TPA', css: 'quarterly' });
+    }
+    if (day === 28) {
+      events.push({ name: 'MN TPA 2nd Pass', css: 'quarterly' });
+      events.push({ name: 'MN WH Enroll', css: 'quarterly' });
+    }
+  }
+
+  // Annual Q1: TX/AK rate checks (Feb-Mar)
+  if (year === 2026 || year === 2027) {
+    if (month === 1 && day === 9) { // 2nd week of Feb
+      events.push({ name: 'TX Rate Chk Start', css: 'annual' });
+      events.push({ name: 'AK Rates Start', css: 'annual' });
+    }
+    if (month === 3 && day === 3) { // April 3 deadline
+      events.push({ name: 'TX Rate Chk Due', css: 'annual' });
+      events.push({ name: 'AK Rates Due', css: 'annual' });
+    }
+  }
+
+  return events;
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendar-grid');
+  const title = document.getElementById('calendar-title');
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  title.textContent = monthNames[currentMonth] + ' ' + currentYear;
+
+  let html = '';
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  dayNames.forEach(d => { html += `<div class="calendar-day-header">${d}</div>`; });
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const daysInPrevMonth = new Date(currentYear, currentMonth, 0).getDate();
+
+  const today = new Date();
+  const todayStr = today.getFullYear() + '-' + today.getMonth() + '-' + today.getDate();
+
+  // Previous month days
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const d = daysInPrevMonth - i;
+    html += `<div class="calendar-day other-month"><div class="day-number">${d}</div></div>`;
+  }
+
+  // Current month days
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = currentYear + '-' + currentMonth + '-' + d;
+    const isToday = dateStr === todayStr;
+    const events = getEventsForDay(currentYear, currentMonth, d);
+    html += `<div class="calendar-day${isToday ? ' today' : ''}">`;
+    html += `<div class="day-number">${d}</div>`;
+    events.forEach(ev => {
+      html += `<div class="cal-event ${ev.css}" title="${ev.name}">${ev.name}</div>`;
+    });
+    html += '</div>';
+  }
+
+  // Next month days
+  const totalCells = firstDay + daysInMonth;
+  const remaining = (7 - (totalCells % 7)) % 7;
+  for (let d = 1; d <= remaining; d++) {
+    html += `<div class="calendar-day other-month"><div class="day-number">${d}</div></div>`;
+  }
+
+  grid.innerHTML = html;
+}
+
+function changeMonth(delta) {
+  currentMonth += delta;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  renderCalendar();
+}
+
+function goToday() {
+  currentMonth = 3; // April 2026
+  currentYear = 2026;
+  renderCalendar();
+}
+
+// Initialize calendar on load
+document.addEventListener('DOMContentLoaded', () => {
+  renderCalendar();
+});
+</script>
+
+</body>
+</html>

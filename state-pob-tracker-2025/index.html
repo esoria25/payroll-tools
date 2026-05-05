@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll Ops Hub — Consolidated Dashboard</title>
+<style>
+  :root {
+    --bg: #f0f2f8;
+    --card: #ffffff;
+    --border: #dfe3ee;
+    --text: #1e1e2e;
+    --muted: #6b7280;
+    --accent: #6366f1;
+    --accent-light: #4f46e5;
+    --green: #16a34a;
+    --green-bg: rgba(22,163,74,.1);
+    --yellow: #b45309;
+    --yellow-bg: rgba(180,83,9,.08);
+    --blue: #2563eb;
+    --blue-bg: rgba(37,99,235,.08);
+    --orange: #c2410c;
+    --orange-bg: rgba(194,65,12,.08);
+    --red: #dc2626;
+    --red-bg: rgba(220,38,38,.08);
+    --purple: #7c3aed;
+    --purple-bg: rgba(124,58,237,.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+  /* ===== HEADER ===== */
+  .header { background:linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding:32px 36px 28px; color:#fff; }
+  .header h1 { font-size:26px; font-weight:800; letter-spacing:-.5px; }
+  .header p { color:rgba(255,255,255,.75); font-size:14px; margin-top:6px; }
+  .header a { color:rgba(255,255,255,.9); text-decoration:none; border-bottom:1px dashed rgba(255,255,255,.4); }
+  .header a:hover { border-bottom-color:#fff; }
+  .header-links { display:flex; gap:16px; margin-top:10px; flex-wrap:wrap; }
+
+  /* ===== TABS ===== */
+  .tab-bar { display:flex; gap:0; padding:0 36px; background:var(--card); border-bottom:1px solid var(--border); overflow-x:auto; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .tab { padding:14px 22px; font-size:13px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2.5px solid transparent; transition:all .2s; white-space:nowrap; }
+  .tab:hover { color:var(--text); }
+  .tab.active { color:var(--accent-light); border-bottom-color:var(--accent); }
+
+  .sheet-section { display:none; }
+  .sheet-section.active { display:block; }
+
+  /* ===== CONTROLS ===== */
+  .controls { display:flex; gap:12px; padding:20px 36px; flex-wrap:wrap; align-items:center; }
+  .search-box { flex:1; min-width:200px; max-width:380px; padding:10px 14px 10px 38px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:14px; outline:none; transition:border .2s; box-shadow:0 1px 2px rgba(0,0,0,.04); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239ca3af' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:12px center; }
+  .search-box:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(99,102,241,.12); }
+  .search-box::placeholder { color:var(--muted); }
+
+  .filter-btn { padding:8px 18px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:13px; cursor:pointer; transition:all .2s; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .filter-btn:hover { border-color:var(--accent); color:var(--text); }
+  .filter-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(99,102,241,.25); }
+
+  /* ===== STATS ===== */
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; padding:20px 36px 8px; }
+  .stat-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  .stat-card .label { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; font-weight:700; }
+  .stat-card .value { font-size:30px; font-weight:800; margin-top:4px; }
+  .stat-card .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  /* ===== TABLE ===== */
+  .table-wrap { padding:0 36px 36px; overflow-x:auto; }
+  table { width:100%; border-collapse:separate; border-spacing:0; margin-top:14px; font-size:13px; background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.05); border:1px solid var(--border); }
+  thead th { position:sticky; top:0; background:var(--card); padding:12px 16px; text-align:left; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); border-bottom:2px solid var(--border); cursor:pointer; user-select:none; white-space:nowrap; }
+  thead th:hover { color:var(--text); }
+  thead th .sort-icon { margin-left:4px; opacity:.4; }
+  thead th.sorted .sort-icon { opacity:1; color:var(--accent-light); }
+  tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+  tbody tr:last-child { border-bottom:none; }
+  tbody tr:hover { background:rgba(99,102,241,.04); }
+  tbody td { padding:11px 16px; vertical-align:middle; border-bottom:1px solid var(--border); }
+  tbody tr:last-child td { border-bottom:none; }
+
+  /* ===== BADGES ===== */
+  .badge { display:inline-block; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .badge-green { background:var(--green-bg); color:var(--green); }
+  .badge-yellow { background:var(--yellow-bg); color:var(--yellow); }
+  .badge-blue { background:var(--blue-bg); color:var(--blue); }
+  .badge-orange { background:var(--orange-bg); color:var(--orange); }
+  .badge-red { background:var(--red-bg); color:var(--red); }
+  .badge-purple { background:var(--purple-bg); color:var(--purple); }
+
+  .grouping { display:inline-block; padding:4px 12px; border-radius:8px; font-size:11px; font-weight:600; background:rgba(99,102,241,.08); color:var(--accent-light); }
+
+  .link-icon { color:var(--accent-light); text-decoration:none; font-weight:600; }
+  .link-icon:hover { text-decoration:underline; }
+
+  .note-tag { font-size:11px; color:var(--orange); background:var(--orange-bg); padding:3px 10px; border-radius:6px; font-weight:500; }
+
+  .dri-name { font-weight:500; }
+
+  .empty-state { text-align:center; padding:60px 20px; color:var(--muted); }
+
+  /* ===== INFO GRID ===== */
+  .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; padding:20px 36px; }
+  .info-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+  .info-card h3 { font-size:15px; font-weight:700; margin-bottom:14px; color:var(--accent-light); }
+  .info-card ul { list-style:none; }
+  .info-card li { padding:5px 0; font-size:13px; color:var(--text); }
+  .info-card li::before { content:"•"; color:var(--accent); margin-right:8px; font-weight:bold; }
+
+  /* ===== TOOLS CARDS ===== */
+  .tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; padding:20px 36px 36px; }
+  .tool-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:0 2px 8px rgba(0,0,0,.04); transition:all .2s; position:relative; overflow:hidden; }
+  .tool-card:hover { box-shadow:0 4px 16px rgba(99,102,241,.1); border-color:var(--accent); transform:translateY(-2px); }
+  .tool-card .tool-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:14px; }
+  .tool-card h3 { font-size:16px; font-weight:700; margin-bottom:6px; }
+  .tool-card p { font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:14px; }
+  .tool-card .tool-status { display:inline-block; margin-bottom:12px; }
+  .tool-card .tool-link { display:inline-flex; align-items:center; gap:6px; color:var(--accent-light); font-size:13px; font-weight:600; text-decoration:none; padding:8px 16px; border-radius:8px; background:rgba(99,102,241,.06); transition:all .15s; }
+  .tool-card .tool-link:hover { background:rgba(99,102,241,.12); }
+
+  /* ===== INSTRUCTIONS ===== */
+  .instructions-wrap { padding:20px 36px 36px; }
+  .instructions-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px 32px; box-shadow:0 1px 4px rgba(0,0,0,.04); max-width:800px; }
+  .instructions-card h2 { font-size:18px; font-weight:700; margin-bottom:16px; color:var(--accent-light); }
+  .instructions-card ol { padding-left:20px; }
+  .instructions-card li { padding:6px 0; font-size:14px; line-height:1.6; }
+  .instructions-card .sub-list { padding-left:20px; margin-top:4px; }
+  .instructions-card .sub-list li { font-size:13px; color:var(--muted); padding:3px 0; }
+
+  @media(max-width:768px) {
+    .controls, .stats, .table-wrap, .info-grid, .header, .tab-bar, .tools-grid, .instructions-wrap { padding-left:16px; padding-right:16px; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .tools-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📋 Payroll Operations Hub</h1>
+  <p>Consolidated dashboard — Tools, POB Tracker, State Info & Reference Data</p>
+  <div class="header-links">
+    <a href="https://docs.google.com/spreadsheets/d/1ucUMkIncxL6zpkpFeWC3hv6GHJnBmjvrVIEkBPWbrnE/edit?gid=0#gid=0" target="_blank">📄 Tools Tracker Sheet ↗</a>
+    <a href="https://docs.google.com/spreadsheets/d/1i_M9yp7l5j_5qJvFCKUdxDwK60Jg0W09Q90E_QAVlAY/edit?gid=1849183679" target="_blank">📊 POB Tracker Sheet ↗</a>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active" data-tab="tools">🛠 Tools Overview</div>
+  <div class="tab" data-tab="tracker">📋 2025 POB Tracker</div>
+  <div class="tab" data-tab="2024">📁 2024 Compiled</div>
+  <div class="tab" data-tab="info">🏛 State Info</div>
+  <div class="tab" data-tab="rates">💰 Fixed Rates</div>
+  <div class="tab" data-tab="deadlines">📅 Early Deadlines</div>
+  <div class="tab" data-tab="instructions">📝 Instructions</div>
+</div>
+
+<!-- ===== TOOLS OVERVIEW TAB ===== -->
+<div class="sheet-section active" id="tab-tools">
+  <div class="stats" id="tools-stats"></div>
+  <div class="tools-grid" id="tools-grid"></div>
+</div>
+
+<!-- ===== 2025 TRACKER TAB ===== -->
+<div class="sheet-section" id="tab-tracker">
+  <div class="stats" id="stats-row"></div>
+  <div class="controls">
+    <input class="search-box" id="search" type="text" placeholder="Search states, notes…">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Monthly">Monthly</button>
+    <button class="filter-btn" data-filter="Quarterly">Quarterly</button>
+  </div>
+  <div class="table-wrap">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th data-col="state">State <span class="sort-icon">↕</span></th>
+          <th data-col="grouping">Grouping <span class="sort-icon">↕</span></th>
+          <th data-col="updateDate">Updated <span class="sort-icon">↕</span></th>
+          <th data-col="reviewDate">Reviewed <span class="sort-icon">↕</span></th>
+          <th data-col="finalDate">Finalized <span class="sort-icon">↕</span></th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="main-tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty" style="display:none">
+      <p>No matching states found</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2024 TAB ===== -->
+<div class="sheet-section" id="tab-2024">
+  <div class="controls">
+    <input class="search-box" id="search-2024" type="text" placeholder="Search 2024 data…">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>State</th><th>Grouping</th><th>Update DRI</th><th>Status</th><th>Date Updated</th><th>Review DRI</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-2024"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== STATE INFO TAB ===== -->
+<div class="sheet-section" id="tab-info">
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>🕐 States Requiring Hours</h3>
+      <ul id="hours-list"></ul>
+    </div>
+    <div class="info-card">
+      <h3>⚠️ Local Tax Awareness (Missing EE)</h3>
+      <ul id="local-tax-list"></ul>
+    </div>
+    <div class="info-card">
+      <h3>🏷️ States with Occupational Codes</h3>
+      <ul id="occ-list"></ul>
+    </div>
+    <div class="info-card">
+      <h3>🏦 State Retirement Benefits</h3>
+      <ul>
+        <li><a class="link-icon" href="https://docs.google.com/spreadsheets/d/1Gwy_R3ywFevm5kQrHuRTNGY5LmfrDcvJkS3AC6HJHG4/edit#gid=0" target="_blank">State Sponsored Retirement Plans ↗</a></li>
+        <li>Delaware EARNS — state-mandated retirement program for DE employers who do not offer a qualified retirement plan and have more than five employees</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h3>⏰ Overtime Wages</h3>
+      <ul>
+        <li><strong>Alabama</strong> — Requires OT Wages (est. 7.24.23)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FIXED RATES TAB ===== -->
+<div class="sheet-section" id="tab-rates">
+  <div class="table-wrap" style="padding-top:20px;">
+    <table>
+      <thead>
+        <tr><th>State</th><th>Tax Type</th><th>Form</th><th>Fixed Rate (2021)</th></tr>
+      </thead>
+      <tbody id="tbody-rates"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== EARLY DEADLINES TAB ===== -->
+<div class="sheet-section" id="tab-deadlines">
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>📅 States with Early Deadlines</h3>
+      <ul id="deadline-list"></ul>
+    </div>
+    <div class="info-card">
+      <h3>🔴 Priority Monthly Filings</h3>
+      <ul id="priority-list"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== INSTRUCTIONS TAB ===== -->
+<div class="sheet-section" id="tab-instructions">
+  <div class="instructions-wrap">
+    <div class="instructions-card">
+      <h2>📝 POB Smart Task — Update Instructions</h2>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Toggl: Ops Process Documentation and Reporting</p>
+      <ol>
+        <li><strong>Review Process</strong>
+          <ul class="sub-list">
+            <li>Check for your assigned states</li>
+            <li>Locate the states assigned to you in Column E of the 2025 Tracker tab</li>
+          </ul>
+        </li>
+        <li><strong>Update Required Information</strong> — <span style="color:var(--red);font-weight:600;">DO NOT DELETE PREVIOUS YEARS INFO</span> — Reference Alabama as an example
+          <ul class="sub-list">
+            <li><strong>Wage Base</strong> — Confirm and adjust the wage base as needed</li>
+            <li><strong>State-Specific UI or Rates for 2025</strong> — Verify and update any state-specific Unemployment Insurance (UI) rates or other related information</li>
+          </ul>
+        </li>
+        <li><strong>Source Validation</strong>
+          <ul class="sub-list">
+            <li>Use reliable sources: Bloomberg Tax, IRS, Official State Websites</li>
+            <li>Add the link to your source website if you are making any changes</li>
+          </ul>
+        </li>
+        <li><strong>Ready for Review DRI</strong>
+          <ul class="sub-list">
+            <li>Once updates are complete: Change the status to "Needs Review" for the Review Info DRI</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== TOOLS DATA =====
+const tools = [
+  {
+    name: "PTV Task Filings",
+    purpose: "PTV Task Filings Task",
+    dri: "Rebecca / Esther",
+    status: "Not Started",
+    link: "https://blockcell.sqprod.co/sites/bpo-tax-filings/",
+    icon: "📑",
+    color: "var(--red-bg)"
+  },
+  {
+    name: "Triage Review",
+    purpose: "Review checklist for Triage team to ensure all outreach items are addressed.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "https://blockcell.sqprod.co/sites/pph-triage-review/",
+    icon: "✅",
+    color: "var(--green-bg)"
+  },
+  {
+    name: "Entry Review",
+    purpose: "Review checklist for Entry team to ensure all outreach items are addressed.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "https://blockcell.sqprod.co/sites/pph-entry-process/",
+    icon: "📝",
+    color: "var(--green-bg)"
+  },
+  {
+    name: "Ops Day Planner",
+    purpose: "Planner to schedule calls and daily KTLO tasks.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "https://docs.google.com/document/d/1TSwuHlPkqV46rpZv1-wJPUzAhMNyehYaEqKXWA0DK9s/edit?tab=t.0",
+    icon: "📅",
+    color: "var(--blue-bg)"
+  },
+  {
+    name: "Payroll Unsupported",
+    purpose: "Resource to utilize when encountering unsupported payroll items, with talking points to discuss with employers.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "https://blockcell.sqprod.co/sites/payroll-unsupported-features/",
+    icon: "🚫",
+    color: "var(--orange-bg)"
+  },
+  {
+    name: "Daily Case Sync Automation",
+    purpose: "Add triage/Entry cases to each team member's personal tracker.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "https://docs.google.com/document/d/1TltuY1PZyQQ_q1ndjWmgiEUISqB0t2UdpVgl0KZizQ0/edit?tab=t.0",
+    icon: "🔄",
+    color: "var(--purple-bg)"
+  },
+  {
+    name: "State Filing Forms Summary",
+    purpose: "Overview of tax filing forms by state.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "https://blockcell.sqprod.co/sites/state-tax-filing-forms/",
+    icon: "🗂️",
+    color: "var(--blue-bg)"
+  },
+  {
+    name: "POB Smart Task",
+    purpose: "Summary of each state's rates and requirements.",
+    dri: "Rebecca / Esther",
+    status: "Completed",
+    link: "#",
+    icon: "📋",
+    color: "var(--accent)",
+    isCurrent: true
+  }
+];
+
+// ===== 2025 DATA =====
+const data2025 = [
+  {state:"Alabama",link:"https://docs.google.com/document/d/1Lsym1RSdGbLZ905IJLamcnMPaEBTbTz4aN7rU4AhgaY/edit",grouping:"Monthly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires OT Wages"},
+  {state:"Alaska",link:"https://docs.google.com/document/d/1anqSNndgCLOvwhXV1T8nFC6LV039HChVz7-DsRboScQ/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Arizona",link:"https://docs.google.com/document/d/1r2-0MBhlJdlwmpVe4W5abUN3rNZ7eZAC3-GM3R4Fy4s/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Arkansas",link:"https://docs.google.com/document/d/1yFIzYz7Hew9TXcjS-LClkNZaEB96LewzmXAUHimZxSM/edit",grouping:"Monthly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"California",link:"https://docs.google.com/document/d/1aZH6CraiIvDSgZCitYOmyeeku_tvGwQcjH2Qd0YFKrI/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Colorado",link:"https://docs.google.com/document/d/1zHmvrTBygpjCOKJMlCZ7Qs0wcPAU15P1hBbznLNnuho/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Connecticut",link:"https://docs.google.com/document/d/1G99iLWJJNMTLf9YmSB3WZEBAVEnwqKN5bAucjA4cRcA/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Delaware",link:"https://docs.google.com/document/d/1AdmXZzRGXLnaaxSzKOsQMnCK7DDyhjIs4-A_etv44cw/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"District of Columbia",link:"https://docs.google.com/document/d/1BGGWuipEUnDa-zJESiPbDomMgFXEP-9Jg6txSG1Heq4/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"Florida",link:"https://docs.google.com/document/d/13vCeLz1llgZMduMhywwgkheiPoxYmbKT4z5gl5et8uA/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Georgia",link:"https://docs.google.com/document/d/1dUgniSxmFKePvXs4zhBwn1ATdFWOO7CDP5Sj024enhk/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Hawaii",link:"https://docs.google.com/document/d/1Xqv33OIkWDg1I-lBhMlEX1ODeVaArBIEhTRPSvSnJ9s/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Idaho",link:"https://docs.google.com/document/d/13fhNZUUWk5j3whD4YFcbPRqAq-YxKknidbAKbrOxRrc/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Unable to confirm if the link is working sites unreachable."},
+  {state:"Illinois",link:"https://docs.google.com/document/d/1-46YbjeaHMjjKKBH--Vc67--3EeKxIeqFXx1W5HQRNg/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Indiana",link:"https://docs.google.com/document/d/1KwZyMbq6TCXt0Zbh88Myo5tsIyN5EvZszw8l7OEdHAI/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Iowa",link:"https://docs.google.com/document/d/1hlIqeXLtq_1EW2RpCoLpQnDMWP83R5G9xbNZhCILQHA/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Kansas",link:"https://docs.google.com/document/d/1Cg4NjbtMDHM4n50nEzRvQw21ehGB4cKX79bR4n2_XUs/edit",grouping:"Monthly or Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Kentucky",link:"https://docs.google.com/document/d/1FW0Dr2TPwR27RRvxG2tTdv6CouHn-Bo28NAc-tn3vMk/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Louisiana",link:"https://docs.google.com/document/d/17J_RdtoyKlS22o1kKUfebj7zFvOd_DVog7a5NuBjW8M/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Maine",link:"https://docs.google.com/document/d/1uqcC2-0EQAcWWHA_YefFE8FEI32gvD7Je-4nloe-d_M/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Maryland",link:"https://docs.google.com/document/d/11WqrQbJ1j0IpncZlFeYTP8NTp0H7LU91oLzsEafOS0M/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Massachusetts",link:"https://docs.google.com/document/d/1HepG9Y9ejjdhSu_qBdNNQ1Ju8Xj8TYWbVwrHBaWW5pw/edit",grouping:"Quarterly or Monthly*",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires Hours"},
+  {state:"Michigan",link:"https://docs.google.com/document/d/1Xj5gxQMB2jHMKX5gpMUqLMENY3vW6JefK9B3V9N_kmU/edit",grouping:"Monthly or Quarterly*",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Minnesota",link:"https://docs.google.com/document/d/1Jic0wxtfsqaSil2iYpHIyxSflINLDRfAeXptrRTgK60/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires Hours"},
+  {state:"Mississippi",link:"https://docs.google.com/document/d/1zt7edzIlH5AWwFn7wPYNQg6-PR5WqJpiFZGljxnzsks/edit",grouping:"Quarterly or Monthly*",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Missouri",link:"https://docs.google.com/document/d/1nCJ5bT0D7luDNAB9tgiypKsCDUWmrty-d6cwFZVltEQ/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Montana",link:"https://docs.google.com/document/d/1tcbB_e7h11lSchgG48YFN9qqOGoZZrJogTxeH6AburE/edit",grouping:"Pay date",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Nebraska",link:"https://docs.google.com/document/d/1bI04deI2yKVxQV7-_IyvUm__LxtR9mszWzQldky00sw/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Nevada",link:"https://docs.google.com/document/d/1lD1gzQTZNaWPZUNJ-IY74MhnBgr2VOnCUCvHLV_QW74/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"New Hampshire",link:"https://docs.google.com/document/d/1CO8YpHBl2Ef4JsXZtoCPOYjL-BEnyQOTDY3MUsifqHM/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"New Jersey",link:"https://docs.google.com/document/d/178DVzf4mNCT5IKFBmamskWue7WzkNTJa0W4zkJeNc5A/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"New Mexico",link:"https://docs.google.com/document/d/1Ciiz78N32E-xo6msq2aJesLnCFYD8eVkKWznVYRXrLk/edit",grouping:"Monthly or Quarterly*",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"New York",link:"https://docs.google.com/document/d/1MT9GPgyv6rlmi-UhDEMSzFlr_OVMFs46F7dKLs-nOJE/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"North Carolina",link:"https://docs.google.com/document/d/1x7N4AJC3e5UuW0xNtvTfHi6TWD2DjxBRAQbiJfJ94bA/edit",grouping:"Monthly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"North Dakota",link:"https://docs.google.com/document/d/1lBXctPpJ-zkwNO28C6cdRj9sunHcQ0r_JrMTsmjDIBs/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Ohio",link:"https://docs.google.com/document/d/1v0LdmMNkTBwZhi_PmVEOCi4PRrbSIoii3pQY0zST03k/edit",grouping:"Monthly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Oklahoma",link:"https://docs.google.com/document/d/1_Pn9HH8giXP3BlLHuKEq0btaaFH0yusM1Yx0RhZ5qdU/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Oregon",link:"https://docs.google.com/document/d/1vJbAoRsmTFkSnr7scujSjyCaIa7htcpPPqyhNXgWPXI/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"Pennsylvania",link:"https://docs.google.com/document/d/18ejyIxAi4PJUIttZTvIUTCfBdH3p_OSLoHcSLOdSdWY/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Rhode Island",link:"https://docs.google.com/document/d/1y83SVIaJPmdL3nVmC_qGUcAeV72_C0YIGN3soQ4irPY/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"South Carolina",link:"https://docs.google.com/document/d/1FbIEZSjxrN8tZNzqkPn89EGCoQnZd2X80nsjDYndnuk/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"South Dakota",link:"https://docs.google.com/document/d/12dy4kFqZgMvmDu7LTCwdD4keG1dIlGC_W-VQFLx1tD0/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Tennessee",link:"https://docs.google.com/document/d/13Uk_4aH9bzi9p69QD4Xh_jwVQx9NZDo7lzjI_p5k3NE/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Texas",link:"https://docs.google.com/document/d/165UZCzR9n9TRUVo1TQmiVb7FiDUsRgCzVXHv_3bDUsU/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Utah",link:"https://docs.google.com/document/d/1bC2H3OJx2IvF4dfHb08DVWD5LjnVd6CSOK3ng9tS_DU/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Vermont",link:"https://docs.google.com/document/d/10_X_R06aiXG9DY7lWbJl3AaVV4flmpENmG-A7mz3oHc/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"Virginia",link:"https://docs.google.com/document/d/1UXHrR1ylkboKvpJzAfL5WoqDjMENAN9_pk2sxmd6NB4/edit",grouping:"Monthly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Washington",link:"https://docs.google.com/document/d/1dKvRbaQl0nteGYG3N8uRxT0a-Ky5197k0dG1DNzrGj8/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:"Requires hours"},
+  {state:"West Virginia",link:"https://docs.google.com/document/d/1YKzEc0rl7jntTKomVBM1Wp9YwP1Tn6ZDH1jJGHuDOyw/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Wisconsin",link:"https://docs.google.com/document/d/1FD0QMitEAu6l-hOw6Uu1RsqzzlZirWKodqTz2DYt-Mo/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""},
+  {state:"Wyoming",link:"https://docs.google.com/document/d/12vijcpwpPdSwhXiLl9aFsX_lBkqqDVBeb1634aGcmgE/edit",grouping:"Quarterly",updateDate:"Completed",reviewDate:"",finalDate:"",notes:""}
+];
+
+const data2024 = [
+  {state:"Alabama",grouping:"Monthly",updateDri:"Rebecca",status:"Completed",date:"4/10/24",reviewDri:"Pria",notes:"Requires OT Wages"},
+  {state:"Alaska",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/10/24",reviewDri:"Rebecca",notes:""},
+  {state:"Arizona",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/11/24",reviewDri:"Esther",notes:""},
+  {state:"Arkansas",grouping:"Monthly",updateDri:"Rebecca",status:"Completed",date:"4/10/24",reviewDri:"Pria",notes:""},
+  {state:"California",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/10/24",reviewDri:"Rebecca",notes:""},
+  {state:"Colorado",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/11/24",reviewDri:"Esther",notes:""},
+  {state:"Connecticut",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/10/24",reviewDri:"Pria",notes:""},
+  {state:"Delaware",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/15/24",reviewDri:"Rebecca",notes:""},
+  {state:"District of Columbia",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/11/24",reviewDri:"Esther",notes:"Requires hours"},
+  {state:"Florida",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/10/24",reviewDri:"Pria",notes:""},
+  {state:"Georgia",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/15/24",reviewDri:"Rebecca",notes:""},
+  {state:"Hawaii",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/12/24",reviewDri:"Esther",notes:""},
+  {state:"Idaho",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/10/24",reviewDri:"Pria",notes:""},
+  {state:"Illinois",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/15/24",reviewDri:"Rebecca",notes:""},
+  {state:"Indiana",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/12/24",reviewDri:"Esther",notes:""},
+  {state:"Iowa",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/11/24",reviewDri:"Pria",notes:""},
+  {state:"Kansas",grouping:"Monthly or Quarterly",updateDri:"Esther",status:"Completed",date:"4/15/24",reviewDri:"Rebecca",notes:""},
+  {state:"Kentucky",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/12/24",reviewDri:"Esther",notes:""},
+  {state:"Louisiana",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/11/24",reviewDri:"Pria",notes:""},
+  {state:"Maine",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/15/24",reviewDri:"Rebecca",notes:""},
+  {state:"Maryland",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/12/24",reviewDri:"Esther",notes:""},
+  {state:"Massachusetts",grouping:"Quarterly or Monthly*",updateDri:"Rebecca",status:"Completed",date:"4/11/24",reviewDri:"Pria",notes:""},
+  {state:"Michigan",grouping:"Monthly or Quarterly*",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Minnesota",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/12/24",reviewDri:"Esther",notes:"Requires Hours"},
+  {state:"Mississippi",grouping:"Quarterly or Monthly*",updateDri:"Rebecca",status:"Completed",date:"4/11/24",reviewDri:"Pria",notes:""},
+  {state:"Missouri",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Montana",grouping:"Pay date",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:""},
+  {state:"Nebraska",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/11/24",reviewDri:"Pria",notes:""},
+  {state:"Nevada",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"New Hampshire",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:""},
+  {state:"New Jersey",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:""},
+  {state:"New Mexico",grouping:"Monthly or Quarterly*",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"New York",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:""},
+  {state:"North Carolina",grouping:"Monthly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:""},
+  {state:"North Dakota",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Ohio",grouping:"Monthly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:""},
+  {state:"Oklahoma",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Oregon",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:"Requires hours"},
+  {state:"Pennsylvania",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Rhode Island",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:"Requires hours"},
+  {state:"South Carolina",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:"Requires hours"},
+  {state:"South Dakota",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:""},
+  {state:"Tennessee",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Texas",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:""},
+  {state:"Utah",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:""},
+  {state:"Vermont",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:"Requires hours"},
+  {state:"Virginia",grouping:"Monthly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:""},
+  {state:"Washington",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:"Requires hours"},
+  {state:"West Virginia",grouping:"Quarterly",updateDri:"Esther",status:"Completed",date:"4/16/24",reviewDri:"Rebecca",notes:""},
+  {state:"Wisconsin",grouping:"Quarterly",updateDri:"Pria",status:"Completed",date:"4/22/24",reviewDri:"Esther",notes:""},
+  {state:"Wyoming",grouping:"Quarterly",updateDri:"Rebecca",status:"Completed",date:"4/18/24",reviewDri:"Pria",notes:""}
+];
+
+const fixedRates = [
+  {state:"CA",type:"SDI",form:"DE-9",rate:"1.20%"},
+  {state:"NY",type:"PFL",form:"",rate:"0.511%"},
+  {state:"MA",type:"PFML",form:"",rate:"0.378%"},
+  {state:"WA",type:"PFML",form:"",rate:"0.25332%"},
+  {state:"NJ",type:"SUI",form:"",rate:"0.425%"},
+  {state:"NJ",type:"SDI",form:"",rate:"0.26%"},
+  {state:"NJ",type:"FLI",form:"",rate:"0.16%"},
+  {state:"AK",type:"SUI",form:"",rate:"0.50%"},
+  {state:"CT",type:"FLI",form:"",rate:"0.50%"},
+  {state:"UT",type:"SIT",form:"",rate:"4.95%"},
+  {state:"DE",type:"Wilmington City Tax",form:"",rate:"1.25%"},
+  {state:"RI",type:"SDI",form:"",rate:"1.30%"},
+  {state:"OR",type:"Transit Tax/Eugene",form:"",rate:"0.1%/0.21%"},
+  {state:"KY",type:"OLF",form:"",rate:"Varies"},
+  {state:"KY",type:"OLTS",form:"",rate:"Varies"},
+  {state:"MN",type:"Local Tax",form:"",rate:"Varies"}
+];
+
+const hoursStates = ["District of Columbia","Massachusetts","Minnesota","Oregon","Rhode Island","Vermont","Washington","South Carolina (est. Q1'24)"];
+const localTaxStates = ["Indiana","Ohio"];
+const occCodeStates = ["Alaska","Washington","South Carolina","Wyoming"];
+const earlyDeadlineStates = ["Alabama","Arizona","Arkansas","Colorado","Delaware","Hawaii","Illinois","Indiana","Idaho","Iowa","Kansas","Kentucky","Louisiana","Maryland","Massachusetts","Michigan","Mississippi","Missouri","New Mexico","North Carolina","Ohio","Oklahoma","Pennsylvania","Virginia","West Virginia"];
+const priorityMonthly = ["Alabama","Arkansas","Colorado","Indiana","Idaho","Iowa","Kansas","Kentucky","Massachusetts","Michigan","Mississippi","Missouri","New Mexico","North Carolina","Ohio","Virginia"];
+
+// ===== RENDER TOOLS TAB =====
+function renderTools() {
+  const completed = tools.filter(t=>t.status==="Completed").length;
+  const total = tools.length;
+  document.getElementById("tools-stats").innerHTML = `
+    <div class="stat-card"><div class="label">Total Tools</div><div class="value">${total}</div><div class="sub">Built & tracked</div></div>
+    <div class="stat-card"><div class="label">Completed</div><div class="value" style="color:var(--green)">${completed}</div><div class="sub">${Math.round(completed/total*100)}% done</div></div>
+    <div class="stat-card"><div class="label">In Progress</div><div class="value" style="color:var(--yellow)">${total-completed}</div><div class="sub">Remaining</div></div>
+  `;
+
+  document.getElementById("tools-grid").innerHTML = tools.map(t => `
+    <div class="tool-card">
+      <div class="tool-icon" style="background:${t.color}">${t.icon}</div>
+      <h3>${t.name}</h3>
+      <p>${t.purpose}</p>
+      <div class="tool-status">${t.status==="Completed" ? '<span class="badge badge-green">Completed</span>' : '<span class="badge badge-yellow">Not Started</span>'}</div>
+      <br>
+      ${t.isCurrent ? '<span style="font-size:12px;color:var(--accent-light);font-weight:600;">📍 You are here — this dashboard</span>' : `<a class="tool-link" href="${t.link}" target="_blank">Open Tool ↗</a>`}
+    </div>
+  `).join("");
+}
+
+// ===== RENDER STATS =====
+function renderStats(filtered) {
+  const total = filtered.length;
+  const monthly = filtered.filter(d=>d.grouping.toLowerCase().includes("monthly")).length;
+  const quarterly = filtered.filter(d=>d.grouping.toLowerCase().includes("quarterly")).length;
+  const withNotes = filtered.filter(d=>d.notes).length;
+
+  document.getElementById("stats-row").innerHTML = `
+    <div class="stat-card"><div class="label">Total States</div><div class="value">${total}</div><div class="sub">Tracked jurisdictions</div></div>
+    <div class="stat-card"><div class="label">Monthly</div><div class="value" style="color:var(--blue)">${monthly}</div><div class="sub">Monthly filings</div></div>
+    <div class="stat-card"><div class="label">Quarterly</div><div class="value" style="color:var(--accent-light)">${quarterly}</div><div class="sub">Quarterly filings</div></div>
+    <div class="stat-card"><div class="label">With Notes</div><div class="value" style="color:var(--orange)">${withNotes}</div><div class="sub">Special attention</div></div>
+  `;
+}
+
+function statusBadge(s) {
+  if (s==="Needs Review") return `<span class="badge badge-yellow">Needs Review</span>`;
+  if (s==="Completed") return `<span class="badge badge-green">Completed</span>`;
+  return `<span class="badge badge-blue">${s}</span>`;
+}
+
+// ===== RENDER 2025 TABLE =====
+let sortCol = null, sortAsc = true;
+
+function renderTable(filtered) {
+  const tbody = document.getElementById("main-tbody");
+  const empty = document.getElementById("empty");
+  if (!filtered.length) { tbody.innerHTML=""; empty.style.display="block"; return; }
+  empty.style.display="none";
+
+  if (sortCol) {
+    filtered.sort((a,b) => {
+      const va = (a[sortCol]||"").toLowerCase();
+      const vb = (b[sortCol]||"").toLowerCase();
+      return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    });
+  }
+
+  tbody.innerHTML = filtered.map(d => `<tr>
+    <td><a class="link-icon" href="${d.link}" target="_blank">${d.state} ↗</a></td>
+    <td><span class="grouping">${d.grouping}</span></td>
+    <td>${d.updateDate}</td>
+    <td>${d.reviewDate||"—"}</td>
+    <td>${d.finalDate||"—"}</td>
+    <td>${d.notes ? `<span class="note-tag">${d.notes}</span>` : "—"}</td>
+  </tr>`).join("");
+}
+
+function getFiltered() {
+  const q = document.getElementById("search").value.toLowerCase();
+  const activeFilter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
+  return data2025.filter(d => {
+    const matchSearch = !q || Object.values(d).some(v => String(v).toLowerCase().includes(q));
+    let matchFilter = true;
+    if (activeFilter === "Monthly") matchFilter = d.grouping.toLowerCase().includes("monthly");
+    else if (activeFilter === "Quarterly") matchFilter = d.grouping.toLowerCase().includes("quarterly");
+    return matchSearch && matchFilter;
+  });
+}
+
+function refresh() {
+  const f = getFiltered();
+  renderStats(f);
+  renderTable(f);
+}
+
+// Search
+document.getElementById("search").addEventListener("input", refresh);
+
+// Filters
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    refresh();
+  });
+});
+
+// Sort
+document.querySelectorAll("#main-table thead th[data-col]").forEach(th => {
+  th.addEventListener("click", () => {
+    const col = th.dataset.col;
+    if (sortCol === col) sortAsc = !sortAsc;
+    else { sortCol = col; sortAsc = true; }
+    document.querySelectorAll("#main-table thead th").forEach(t=>t.classList.remove("sorted"));
+    th.classList.add("sorted");
+    th.querySelector(".sort-icon").textContent = sortAsc ? "↑" : "↓";
+    refresh();
+  });
+});
+
+// ===== RENDER 2024 TABLE =====
+function render2024(q="") {
+  const filtered = data2024.filter(d => !q || Object.values(d).some(v=>String(v).toLowerCase().includes(q)));
+  document.getElementById("tbody-2024").innerHTML = filtered.map(d => `<tr>
+    <td style="font-weight:500">${d.state}</td>
+    <td><span class="grouping">${d.grouping}</span></td>
+    <td class="dri-name">${d.updateDri}</td>
+    <td>${statusBadge(d.status)}</td>
+    <td>${d.date}</td>
+    <td class="dri-name">${d.reviewDri}</td>
+    <td>${d.notes ? `<span class="note-tag">${d.notes}</span>` : "—"}</td>
+  </tr>`).join("");
+}
+document.getElementById("search-2024").addEventListener("input", e => render2024(e.target.value.toLowerCase()));
+
+// ===== RENDER INFO TAB =====
+document.getElementById("hours-list").innerHTML = hoursStates.map(s=>`<li>${s}</li>`).join("");
+document.getElementById("local-tax-list").innerHTML = localTaxStates.map(s=>`<li>${s}</li>`).join("") + `<li style="color:var(--muted);font-style:italic">*If no local taxes appear in prior payroll, good to transfer</li>`;
+document.getElementById("occ-list").innerHTML = occCodeStates.map(s=>`<li>${s}</li>`).join("") + `<li style="color:var(--muted);font-style:italic">and more…?</li>`;
+
+// ===== RENDER RATES TAB =====
+document.getElementById("tbody-rates").innerHTML = fixedRates.map(r => `<tr>
+  <td style="font-weight:600">${r.state}</td>
+  <td>${r.type}</td>
+  <td>${r.form||"—"}</td>
+  <td style="font-weight:600;color:var(--accent-light)">${r.rate}</td>
+</tr>`).join("");
+
+// ===== RENDER DEADLINES TAB =====
+document.getElementById("deadline-list").innerHTML = earlyDeadlineStates.map(s=>`<li>${s}</li>`).join("");
+document.getElementById("priority-list").innerHTML = priorityMonthly.map(s=>`<li style="font-weight:600">${s}</li>`).join("");
+
+// ===== TAB SWITCHING =====
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".sheet-section").forEach(s=>s.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("tab-"+tab.dataset.tab).classList.add("active");
+  });
+});
+
+// Init
+renderTools();
+refresh();
+render2024();
+</script>
+</body>
+</html>

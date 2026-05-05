@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Third-Party Sick Pay — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>Third-Party Sick Pay</h1>
+      <p class="article-subtitle-page">W-2 Box 13</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support third-party sick pay reporting?</h2>
+        <p><strong>No.</strong> Square Payroll does not support third-party sick pay. The Third-party sick pay checkbox on W-2 Box 13 is always unchecked, and there is no integration with short-term disability or sick pay insurance providers.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Third-party sick pay refers to payments made to employees by a third party (typically a disability insurance provider) when the employee is unable to work due to illness or injury. These payments have specific tax reporting requirements: the third-party payer or the employer must report the payments on the employee's W-2 with the "Third-party sick pay" box checked in Box 13. The tax treatment depends on whether the employee paid premiums with pre-tax or post-tax dollars.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>Hardcoded to false.</strong> The W-2 calculator always returns false for the third-party sick pay checkbox. There is no mechanism to enable it.</li>
+<li><strong>No third-party payer integration.</strong> Square Payroll does not integrate with disability insurance providers or accept sick pay data from third parties for inclusion in payroll.</li>
+<li><strong>Complex tax treatment.</strong> Third-party sick pay has nuanced tax rules depending on who paid the premiums and when the payments are made. Square Payroll does not accommodate these variations.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>The third-party payer may issue a separate W-2.</strong> In many cases, the insurance company (third-party payer) issues its own W-2 for the sick pay amounts.</li>
+<li><strong>Coordinate with the insurance provider.</strong> Determine whether the employer or the insurance company is responsible for W-2 reporting of the sick pay.</li>
+<li><strong>Consult a tax advisor.</strong> Third-party sick pay reporting is complex. A tax professional can help determine the correct reporting approach.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> If an employee receives third-party sick pay, the employer should not attempt to include those payments in Square Payroll as regular wages. The tax treatment may differ significantly from regular compensation.</div>
+      </div>
+      
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

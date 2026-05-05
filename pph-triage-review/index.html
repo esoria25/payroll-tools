@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPH Triage Review Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--navy:#1A1A2E;--navy-light:#2A2A4E;--teal:#0891B2;--teal-light:#22D3EE;--teal-dark:#0E7490;--white:#FFFFFF;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-300:#CBD5E1;--gray-400:#94A3B8;--gray-500:#64748B;--gray-600:#475569;--gray-700:#334155;--orange:#F59E0B;--orange-light:#FEF3C7;--red:#EF4444;--red-light:#FEE2E2;--green:#10B981;--green-light:#D1FAE5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--gray-100);color:var(--navy);min-height:100vh}
+.header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:var(--white);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo{width:36px;height:36px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.header h1{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.header-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:var(--white);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;transition:all 0.2s}
+.header-btn:hover{background:rgba(255,255,255,0.2)}
+.progress-bar-container{background:var(--navy);padding:0 24px 12px;display:none}
+.progress-bar-container.active{display:block}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.progress-label,.progress-count{font-size:12px;font-weight:500}
+.progress-label{color:var(--gray-400)}
+.progress-count{color:var(--teal-light);font-weight:600}
+.progress-track{height:4px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:4px;transition:width 0.4s ease;width:0%}
+.main-content{max-width:800px;margin:0 auto;padding:24px}
+.card{background:var(--white);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);padding:28px;margin-bottom:20px;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.kpi-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:8px;padding:14px;text-align:center}
+.kpi-card .kpi-value{font-size:22px;font-weight:700;color:var(--teal)}
+.kpi-card .kpi-label{font-size:11px;color:var(--gray-500);margin-top:4px;line-height:1.3}
+.welcome-title{font-size:26px;font-weight:700;color:var(--navy);margin-bottom:8px;text-align:center}
+.welcome-desc{color:var(--gray-500);text-align:center;margin-bottom:28px;font-size:15px;line-height:1.5}
+.start-btn{display:block;width:100%;max-width:400px;margin:0 auto;padding:20px;border-radius:12px;border:2px solid var(--teal);background:var(--white);cursor:pointer;transition:all 0.25s;text-align:center}
+.start-btn:hover{border-color:var(--teal);background:rgba(8,145,178,0.05);box-shadow:0 4px 16px rgba(8,145,178,0.15);transform:translateY(-2px)}
+.start-btn .path-icon{font-size:32px;color:var(--teal);margin-bottom:12px}
+.start-btn .path-title{font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.start-btn .path-desc{font-size:13px;color:var(--gray-500);line-height:1.4}
+.step-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.step-number{width:36px;height:36px;background:var(--teal);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.step-title{font-size:18px;font-weight:700;color:var(--navy)}
+.step-question{font-size:15px;color:var(--gray-600);line-height:1.5;margin-bottom:20px;padding:14px 16px;background:var(--gray-50);border-radius:8px;border-left:3px solid var(--teal)}
+.step-note{font-size:13px;color:var(--gray-500);margin-bottom:16px;padding:10px 14px;background:var(--orange-light);border-radius:6px;border-left:3px solid var(--orange)}
+.step-note.irrelevant{background:var(--gray-100);border-left-color:var(--gray-400)}
+.action-buttons{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.btn{padding:10px 24px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px}
+.btn-yes{background:var(--orange);color:var(--white)}.btn-yes:hover{background:#D97706}.btn-yes.selected{background:#D97706;box-shadow:0 0 0 3px rgba(245,158,11,0.3)}
+.btn-no{background:var(--green);color:var(--white)}.btn-no:hover{background:#059669}.btn-no.selected{background:#059669;box-shadow:0 0 0 3px rgba(16,185,129,0.3)}
+.btn-primary{background:var(--teal);color:var(--white)}.btn-primary:hover{background:var(--teal-dark)}
+.btn-secondary{background:var(--gray-200);color:var(--gray-700)}.btn-secondary:hover{background:var(--gray-300)}
+.btn-outline{background:transparent;color:var(--teal);border:2px solid var(--teal)}.btn-outline:hover{background:rgba(8,145,178,0.05)}
+.btn-deepdive{background:#7C3AED;color:var(--white);font-size:13px;padding:8px 16px}.btn-deepdive:hover{background:#6D28D9}
+.flag-message{padding:12px 16px;background:var(--orange-light);border-radius:8px;border-left:3px solid var(--orange);font-size:13px;color:var(--gray-700);margin-bottom:12px;display:none}
+.flag-message.visible{display:block}
+.notes-area{width:100%;min-height:70px;border:1px solid var(--gray-300);border-radius:8px;padding:10px 14px;font-size:13px;font-family:inherit;resize:vertical;display:none;margin-bottom:12px}
+.notes-area.visible{display:block}
+.notes-area:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,145,178,0.1)}
+.nav-buttons{display:flex;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--gray-200)}
+.summary-table{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px}
+.summary-table th{background:var(--navy);color:var(--white);padding:10px 14px;text-align:left;font-weight:600}
+.summary-table td{padding:10px 14px;border-bottom:1px solid var(--gray-200)}
+.summary-table tr:nth-child(even){background:var(--gray-50)}
+.summary-table tr.flagged{background:var(--orange-light)}
+.summary-table tr.flagged td:first-child{font-weight:600}
+.status-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.status-badge.flagged{background:var(--orange);color:var(--white)}
+.status-badge.clear{background:var(--green-light);color:#065F46}
+.checklist-section{margin:20px 0}
+.checklist-section h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:13px;color:var(--gray-700);cursor:pointer;user-select:none}
+.checklist-item input[type="checkbox"]{margin-top:2px;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
+.checklist-item.checked{color:var(--gray-400);text-decoration:line-through}
+.outreach-list{margin:16px 0}
+.outreach-item{padding:10px 14px;background:var(--red-light);border-radius:6px;margin-bottom:8px;font-size:13px;display:flex;align-items:flex-start;gap:8px}
+.outreach-item i{color:var(--red);margin-top:2px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s ease;z-index:200}
+.toast.show{transform:translateY(0);opacity:1}
+.saved-indicator{font-size:11px;color:var(--gray-400);display:flex;align-items:center;gap:4px}
+.saved-indicator i{color:var(--green)}
+.section-divider{text-align:center;color:var(--gray-400);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin:8px 0 16px;position:relative}
+.section-divider::before,.section-divider::after{content:'';position:absolute;top:50%;width:30%;height:1px;background:var(--gray-300)}
+.section-divider::before{left:0}.section-divider::after{right:0}
+
+/* Deep Dive Modal */
+.dd-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:300;display:flex;align-items:center;justify-content:center;animation:fadeIn 0.2s ease}
+.dd-modal{background:var(--white);border-radius:16px;width:90%;max-width:700px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:fadeIn 0.3s ease}
+.dd-header{background:linear-gradient(135deg,#7C3AED,#5B21B6);color:var(--white);padding:20px 24px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center}
+.dd-header h2{font-size:18px;font-weight:700}
+.dd-header .wip-badge{background:rgba(255,255,255,0.2);padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-left:8px}
+.dd-close{background:rgba(255,255,255,0.2);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.dd-close:hover{background:rgba(255,255,255,0.3)}
+.dd-body{padding:24px}
+.dd-step-indicator{display:flex;gap:6px;margin-bottom:20px}
+.dd-step-dot{width:8px;height:8px;border-radius:50%;background:var(--gray-300)}
+.dd-step-dot.active{background:#7C3AED;width:24px;border-radius:4px}
+.dd-step-dot.done{background:var(--green)}
+.dd-instruction{padding:14px 16px;background:var(--gray-50);border-radius:8px;border-left:3px solid #7C3AED;font-size:14px;line-height:1.6;color:var(--gray-700);margin-bottom:16px}
+.dd-options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.dd-option{padding:14px 16px;border:2px solid var(--gray-200);border-radius:10px;cursor:pointer;transition:all 0.2s;text-align:left;background:var(--white);font-size:14px;line-height:1.4}
+.dd-option:hover{border-color:#7C3AED;background:#F5F3FF}
+.dd-option.selected{border-color:#7C3AED;background:#F5F3FF;box-shadow:0 0 0 3px rgba(124,58,237,0.15)}
+.dd-option .dd-opt-title{font-weight:700;color:var(--navy);margin-bottom:4px}
+.dd-option .dd-opt-desc{font-size:12px;color:var(--gray-500)}
+.dd-result{padding:16px;border-radius:10px;margin:16px 0;font-size:14px;line-height:1.5}
+.dd-result.resolved{background:var(--green-light);border:1px solid var(--green);color:#065F46}
+.dd-result.escalate{background:var(--red-light);border:1px solid var(--red);color:#991B1B}
+.dd-result.info{background:#DBEAFE;border:1px solid #3B82F6;color:#1E40AF}
+.dd-actions{display:flex;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--gray-200)}
+.dd-notes{width:100%;min-height:60px;border:1px solid var(--gray-300);border-radius:8px;padding:10px 14px;font-size:13px;font-family:inherit;resize:vertical;margin-top:12px}
+.dd-notes:focus{outline:none;border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,0.1)}
+
+@media print{.header,.progress-bar-container,.nav-buttons,.action-buttons,.notes-area,.header-actions,.dd-overlay{display:none!important}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}body{background:white}}
+@media(max-width:640px){.kpi-grid{grid-template-columns:1fr}.main-content{padding:16px}.dd-modal{width:95%;max-height:90vh}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <div class="header-logo"><i class="fas fa-clipboard-check"></i></div>
+    <h1>PPH Triage Review Assistant</h1>
+  </div>
+  <div class="header-actions">
+    <span class="saved-indicator" id="savedIndicator"><i class="fas fa-check-circle"></i> Auto-saved</span>
+    <button class="header-btn" onclick="goHome()"><i class="fas fa-home"></i> Home</button>
+  </div>
+</div>
+<div class="progress-bar-container" id="progressContainer">
+  <div class="progress-info">
+    <span class="progress-label" id="progressLabel">Step 1 of 7</span>
+    <span class="progress-count" id="progressCount">0% complete</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="main-content" id="mainContent"></div>
+<div id="ddContainer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const SK='pph_triage_state_v6';
+let state=load()||defaults();
+function defaults(){return{started:false,currentStep:0,answers:{},notes:{},checklistState:{},showSummary:false,deepDiveData:{}}}
+function load(){try{var s=localStorage.getItem(SK);return s?JSON.parse(s):null}catch(e){return null}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(state))}catch(e){}}
+
+const triageChecks=[
+{id:'t0',name:'Report Type Validation',question:'Before reviewing the PPH, confirm the report is usable. Check all three:<ol style="margin:8px 0 0 16px"><li><strong>Does the report include pay dates?</strong></li><li><strong>Is the data separated by employee?</strong></li><li><strong>Are the taxes and deductions separated by type?</strong> (e.g., Federal, State, SS, Med listed individually — not lumped together)</li></ol><br>If <strong>any</strong> of these are missing, the report is not the correct type.',flagMsg:'The report is not usable for PPH transfer. You will need to reach out to the employer and request a report that includes pay dates, is separated by employee, and has taxes/deductions broken out by type.',isGate:true},
+{id:'t1',name:'1099 Contractor Pay',question:'Looking at the PPH report, do you see any 1099 contractor payments listed?',flagMsg:'You will need to reach out to the employer to confirm whether contractor pay should be included in the transfer.'},
+{id:'t2',name:'$0 SS/Med Pay',question:'Looking at the PPH report, are there any employees showing $0 for Social Security or Medicare withholdings?',flagMsg:'You will need to determine the reason for the $0 SS/Med before this can be transferred. Use the Deep Dive to identify what to ask the employer.',hasDeepDive:'ss_med'},
+{id:'t3',name:'Pay Cadence',question:'Looking at the PPH report, is the pay cadence unusual or unclear (e.g., irregular, mixed frequencies)?',flagMsg:'You will need to reach out to the employer to confirm their pay schedule before transferring.'},
+{id:'t4',name:'Multi-State Tax Withholdings',question:'Looking at the PPH report, do you see tax withholdings across multiple states?',flagMsg:'You will need to check AA and potentially reach out to the employer to clarify the multi-state situation. Use the Deep Dive for guidance.',hasDeepDive:'multi_state'},
+{id:'t5',name:'Switching SQ Payroll Account',question:'Based on the case information, is this employer switching from one Square Payroll account to another (Switching SQ)?',flagMsg:'You will need to verify the EIN matches between the PPH and the new Square Payroll account. Use the Deep Dive for next steps.',hasDeepDive:'switching_sq'},
+{id:'t6',name:'Concurrent Payroll',question:'Looking at the PPH report, are there pay dates that overlap with or fall after the Square First W-2 Run date?',flagMsg:'Concurrent payroll detected. You will need to determine the scenario type to know what options to present to the employer. Use the Deep Dive for guidance.',hasDeepDive:'concurrent'},
+{id:'t7',name:'Deductions / Benefits',question:'Looking at the PPH report, do you see any deductions or benefits listed (health insurance, retirement, S-125 cafeteria plan, garnishments, etc.)?',flagMsg:'You will need to identify the benefit/deduction type to determine what information to request from the employer. Use the Deep Dive for guidance.',hasDeepDive:'benefits'}
+];
+
+function isFlagged(c,a){if(c.isGate)return a==='no';return a==='yes'}
+
+// ===== DEEP DIVE DEFINITIONS =====
+const deepDives={
+  benefits:{
+    title:'Benefits / Other Deductions',
+    multiPass:true,
+    steps:[
+      {type:'instruction',text:'Identify the <strong>deduction or benefit type</strong> found in the PPH. Review the line items carefully — common types include:<ul style="margin:8px 0 0 20px"><li><strong>Retirement</strong> (401k, IRA, Simple IRA, etc.)</li><li><strong>S-125 / Section 125 Cafeteria Plan</strong> (pre-tax health, dental, vision, FSA, HSA, dependent care)</li><li><strong>Health / Medical Insurance</strong> (employer-sponsored plans)</li><li><strong>Garnishments</strong> (child support, tax levies, wage garnishments)</li><li><strong>Other post-tax deductions</strong> (union dues, loan repayments, etc.)</li></ul>'},
+      {type:'decision',question:'What type of deduction or benefit is present in the PPH?',
+        options:[
+          {id:'retirement',label:'Retirement Benefit (401k, IRA, etc.)',desc:'Pre-tax retirement contributions found in the PPH',next:'ben_retirement'},
+          {id:'s125',label:'S-125 / Section 125 Cafeteria Plan',desc:'Pre-tax benefits: health, dental, vision, FSA, HSA, dependent care',next:'ben_s125'},
+          {id:'health',label:'Health / Medical Insurance (non-S125)',desc:'Employer-sponsored health plan deductions not under a cafeteria plan',next:'ben_health'},
+          {id:'garnishment',label:'Garnishments',desc:'Child support, tax levies, wage garnishments, or other court-ordered deductions',next:'ben_garnishment'},
+          {id:'posttax',label:'Other Post-Tax Deductions',desc:'Union dues, loan repayments, or other miscellaneous post-tax items',next:'ben_posttax'}
+        ]},
+      {id:'ben_retirement',type:'decision',question:'Has the retirement benefit already been activated for the affected employee(s)?',
+        options:[
+          {id:'not_active',label:'No - Retirement benefit has NOT been activated yet',next:'ben_ret_activate'},
+          {id:'active',label:'Yes - Retirement benefit is already active',next:'ben_ret_active'}
+        ]},
+      {id:'ben_ret_activate',type:'result',status:'info',
+        text:'<strong>Retirement Benefit - Not Yet Activated:</strong><br><br>You found retirement contributions on the PPH, but the benefit has not been activated in the system yet.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Note that the benefit needs to be <strong>activated</strong> for the affected EE(s)</li><li>Note the <strong>PPH contribution amounts</strong> and frequency for accurate transfer</li><li>Add AA comment documenting the benefit activation needed</li></ol><br><strong>If you need more detail, include in your outreach:</strong><ul style="margin:8px 0 0 20px"><li>Request retirement plan details from the employer</li></ul>',
+        autoNote:'Benefits: Retirement benefit not yet activated - needs activation. Noted PPH contributions.'},
+      {id:'ben_ret_active',type:'result',status:'resolved',
+        text:'<strong>Retirement Benefit - Already Active:</strong><br><br>The retirement benefit is already set up in the system.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Verify that the PPH contribution amounts align with what is configured in the system</li><li>Note any discrepancies for Entry</li><li>Add AA comment</li></ol>',
+        autoNote:'Benefits: Retirement benefit already active - verified contributions match PPH.'},
+      {id:'ben_s125',type:'instruction',text:'<strong>S-125 / Section 125 Cafeteria Plan detected.</strong><br><br>To determine if this is a <strong>pre-tax or post-tax</strong> benefit, check the <strong>SS/Med withholdings</strong>:<ul style="margin:8px 0 0 20px"><li>If SS/Med wages are <strong>lower</strong> than gross wages by roughly the S-125 deduction amount, the benefit is likely <strong>pre-tax</strong> (reduces taxable wages for SS/Med)</li><li>If SS/Med wages are <strong>equal to or close to</strong> gross wages, the benefit may be <strong>post-tax</strong></li></ul><br>Compare the gross wages, SS/Med wages, and the S-125 deduction amounts to make this determination.',
+        followUp:{type:'decision',question:'Based on the SS/Med withholding check, is the S-125 benefit pre-tax or post-tax?',
+          options:[
+            {id:'pretax',label:'Pre-Tax (SS/Med wages are reduced)',desc:'SS/Med wages are lower than gross wages, confirming pre-tax treatment',next:'ben_s125_pretax'},
+            {id:'posttax',label:'Post-Tax (SS/Med wages are NOT reduced)',desc:'SS/Med wages equal gross wages, indicating post-tax treatment',next:'ben_s125_posttax'},
+            {id:'unclear',label:'Unclear - Cannot determine from PPH',desc:'The numbers are ambiguous or the report does not provide enough detail',next:'ben_s125_unclear'}
+          ]}},
+      {id:'ben_s125_pretax',type:'result',status:'info',
+        text:'<strong>S-125 Cafeteria Plan - Appears Pre-Tax:</strong><br><br>SS/Med wages are reduced, indicating this is likely a <strong>pre-tax Section 125</strong> benefit.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Identify which specific S-125 benefits are present (health, dental, vision, FSA, HSA, dependent care)</li><li>Note the <strong>pre-tax deduction amounts</strong> per EE for accurate transfer</li><li>Determine if these benefits need to be <strong>activated or configured</strong> in the system</li><li>Add AA comment documenting S-125 benefits found as pre-tax</li></ol><br><strong>If you need more detail, include in your outreach:</strong><ul style="margin:8px 0 0 20px"><li>Request benefit plan details from the employer</li></ul>',
+        autoNote:'Benefits: S-125 Cafeteria Plan (appears pre-tax based on SS/Med check) - noted deduction amounts.'},
+      {id:'ben_s125_posttax',type:'result',status:'info',
+        text:'<strong>S-125 Cafeteria Plan - Appears Post-Tax:</strong><br><br>SS/Med wages are NOT reduced, indicating this benefit is being treated as <strong>post-tax</strong> despite being labeled S-125. The plan may not be properly set up as a cafeteria plan.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer to confirm whether their Section 125 plan is pre-tax or post-tax</li><li>Note that SS/Med wages do not appear to be reduced by the S-125 deduction</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document that the S-125 appears post-tax based on SS/Med analysis</li><li>Note deduction amounts per EE</li><li>Add AA comment</li></ol>',
+        autoNote:'Benefits: S-125 appears post-tax (SS/Med wages not reduced) - need to ask employer to clarify plan structure.'},
+      {id:'ben_s125_unclear',type:'result',status:'info',
+        text:'<strong>S-125 - Unable to Determine Tax Treatment:</strong><br><br>Cannot determine from the PPH whether the S-125 benefit is pre-tax or post-tax.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer whether their Section 125 plan is pre-tax or post-tax</li><li>Request benefit plan documentation if available</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment noting the S-125 was found but tax treatment is unclear</li></ol>',
+        autoNote:'Benefits: S-125 tax treatment unclear from PPH - need to ask employer for clarification.'},
+      {id:'ben_health',type:'result',status:'info',
+        text:'<strong>Health / Medical Insurance (Non-S125):</strong><br><br>You found employer-sponsored health plan deductions that are <strong>not</strong> part of a Section 125 cafeteria plan. These may be pre-tax or post-tax depending on the plan structure.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Try to determine if the deduction is <strong>pre-tax or post-tax</strong> from the report</li><li>Note the deduction amounts for accurate transfer</li><li>Check if the benefit needs to be activated in the system</li><li>Add AA comment</li></ol><br><strong>If you cannot determine the tax treatment, include in your outreach:</strong><ul style="margin:8px 0 0 20px"><li>Ask the employer whether the health plan deductions are pre-tax or post-tax</li><li>Request plan details if needed</li></ul>',
+        autoNote:'Benefits: Health/Medical insurance (non-S125) found - need to determine tax treatment.'},
+      {id:'ben_garnishment',type:'result',status:'info',
+        text:'<strong>Garnishments:</strong><br><br>You found garnishments on the PPH report. Garnishments (child support, tax levies, wage garnishments) are <strong>post-tax deductions</strong> that are court-ordered or government-mandated.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the garnishment type(s) and amounts found on the report</li><li>Note which EE(s) have active garnishments</li><li>Note that these will need to be configured during Entry</li><li>Add AA comment documenting garnishments found</li></ol>',
+        autoNote:'Benefits: Garnishments found on report - documented types, amounts, and affected EEs.'},
+      {id:'ben_posttax',type:'result',status:'resolved',
+        text:'<strong>Other Post-Tax Deductions:</strong><br><br>You found post-tax deductions on the PPH report such as union dues, loan repayments, or other miscellaneous items.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the deduction type(s) and amounts</li><li>Note that SOPR (Statement of Prior Reporting) may need to be sent</li><li>Add AA comment documenting the deduction type and amounts</li></ol><br><strong>If you need more detail, include in your outreach:</strong><ul style="margin:8px 0 0 20px"><li>Ask the employer for additional information about the deductions</li></ul>',
+        autoNote:'Benefits: Post-tax deductions found on report - documented for transfer.'}
+    ]
+  },
+  ss_med:{
+    title:'$0 SS/Med Investigation',
+    steps:[
+      {type:'instruction',text:'You found <strong>$0 SS/Med withholdings</strong> on the PPH report. Before reaching out to the employer, review the report to see if you can determine the likely reason.<br><br><strong>Common reasons for $0 SS/Med:</strong><ul style="margin:8px 0 0 20px"><li><strong>Owner\'s Draw</strong> - Look for line items labeled "owner draw," "distribution," or similar</li><li><strong>1099 Contractor</strong> - Look for contractor-related labels or separate contractor sections</li><li><strong>EE Exempt</strong> - Some employees (e.g., certain government, religious workers) may be exempt</li><li><strong>SS/Med Not Yet Withheld</strong> - Employer may not have started withholding yet</li></ul><br>Select the scenario that best matches what you see on the report. If you cannot tell from the report alone, you will need to include this in your outreach to the employer.'},
+      {type:'decision',question:'Based on your review of the PPH report, what appears to be the reason for the $0 SS/Med?',
+        options:[
+          {id:'owners_draw',label:"Appears to be Owner's Draw",desc:'Report shows line items suggesting owner draws or distributions',next:'ss_owners'},
+          {id:'contractor',label:'Appears to be 1099 Contractor',desc:'Report shows contractor-related pay that should not have SS/Med',next:'ss_1099'},
+          {id:'exempt',label:'EE may be Exempt from SS/Med',desc:'Report suggests the employee may have a valid exemption',next:'ss_exempt'},
+          {id:'not_withheld',label:'SS/Med does not appear to have been withheld',desc:'Wages are present but SS/Med was simply not withheld - no obvious exemption reason',next:'ss_notwithheld'},
+          {id:'unknown',label:'Cannot determine from the report',desc:'The report does not provide enough information to identify the reason',next:'ss_unknown'}
+        ]},
+      {id:'ss_owners',type:'result',status:'info',
+        text:'<strong>Likely Owner\'s Draw:</strong> Based on your review, this appears to be an owner\'s draw. Owner\'s draw is <strong>not a form of W-2 EE wage</strong> and will not be transferred.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer to <strong>confirm this is an owner\'s draw</strong></li><li>Explain that owner\'s draw information will not be transferred as part of the PPH</li></ol><br><strong>Once confirmed, you will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment explaining the owner\'s draw finding</li><li>Apply the <strong>"Owner\'s Draw"</strong> label</li></ol>',
+        autoNote:'$0 SS/Med: Appears to be Owner\'s Draw - need to confirm with employer. Will not be transferred if confirmed.'},
+      {id:'ss_1099',type:'result',status:'info',
+        text:'<strong>Likely 1099 Contractor:</strong> Based on your review, this appears to be 1099 contractor pay. 1099 contractor information is <strong>not a form of W-2 EE wage</strong> and will not be transferred.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer to <strong>confirm this is 1099 contractor pay</strong></li><li>Explain that 1099 contractor info will not be transferred</li><li>Include <strong>off-cycle instructions</strong> for handling 1099 contractor pay separately</li></ol><br><strong>Once confirmed, you will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment</li><li>Apply the <strong>"Contractor Pay"</strong> label</li></ol>',
+        autoNote:'$0 SS/Med: Appears to be 1099 Contractor - need to confirm with employer. Include off-cycle instructions in outreach.'},
+      {id:'ss_exempt',type:'result',status:'escalate',
+        text:'<strong>Possible EE SS/Med Exemption:</strong> Based on your review, the employee may be exempt from SS/Med. EE exemptions need to be reconciled against the EE profile in Payroll, but the PPH must still be reconciled.<br><br><strong>⚠️ STOP: Escalate in the #bpo-questions channel ASAP before contacting the employer.</strong><br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Escalate in the <strong>#bpo-questions</strong> channel for guidance on how to handle</li><li>Add AA comment noting the possible exemption</li><li>Apply the <strong>"Fed/State Exempt"</strong> label</li></ol>',
+        autoNote:'$0 SS/Med: Possible EE exemption - ESCALATE in #bpo-questions before outreach.'},
+      {id:'ss_notwithheld',type:'result',status:'info',
+        text:'<strong>SS/Med Appears Not Yet Withheld:</strong> Based on your review, it looks like SS/Med taxes were simply not withheld by the previous payroll provider.<br><br><strong>What to include in your outreach — present the employer with two options:</strong><ol style="margin:8px 0 0 20px"><li><strong>Option 1:</strong> The employer calculates and remits the taxes on their own, then provides an updated PPH with SS/Med info</li><li><strong>Option 2:</strong> You send the employer <strong>W-2 off-cycle instructions</strong> so they can file corrected W-2s</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Include both options in your outreach communication</li><li>Add AA comment documenting the finding</li><li>Reference the <strong>Triage Templates doc</strong> for outreach language</li></ol>',
+        autoNote:'$0 SS/Med: SS/Med not withheld - need to present employer with two options (calculate own taxes OR W-2 off-cycle instructions).'},
+      {id:'ss_unknown',type:'result',status:'info',
+        text:'<strong>Cannot Determine Reason from Report:</strong> The PPH does not provide enough information to identify why SS/Med is $0.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer to explain why SS/Med withholdings are showing as $0 for the affected employee(s)</li><li>List the specific employee(s) and pay periods where $0 SS/Med was found</li><li>Reference the <strong>Triage Templates doc</strong> for Initial Outreach language</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment documenting the $0 SS/Med finding</li><li>Wait for employer response to determine next steps</li></ol>',
+        autoNote:'$0 SS/Med: Cannot determine reason from report - need to ask employer for clarification.'}
+    ]
+  },
+  multi_state:{
+    title:'Multi-State Taxes',
+    isWIP:true,
+    steps:[
+      {type:'instruction',text:'You found <strong>tax withholdings for multiple states</strong> on the PPH report. Before reaching out to the employer, first check AA to compare.<br><br><strong>How to check in AA:</strong><ol style="margin:8px 0 0 20px"><li>Navigate to the <strong>ER Overview page</strong> in AA</li><li>Press <strong>Cmd+F</strong> and search for <strong>"tax jurisdictions"</strong></li><li>List out all states shown in the PPH</li><li>List out all tax jurisdictions shown in AA</li><li>Compare the two lists</li></ol><br><strong>Key terms:</strong><ul style="margin:8px 0 0 20px"><li><strong>MTJ (Multi-Tax Jurisdiction)</strong> - Employer has actual work locations in multiple states</li><li><strong>CW (Courtesy Withholding)</strong> - Employer withholds taxes for states where EEs live but the employer has no work location there</li><li><strong>Unsupported Tax</strong> - A state/local tax jurisdiction that Square Payroll does not currently support</li></ul>'},
+      {type:'decision',question:'After comparing the PPH states against the tax jurisdictions in AA, what did you find?',
+        options:[
+          {id:'no_match',label:'PPH has states NOT listed in AA',desc:'The PPH shows state tax withholdings for states that do not appear as tax jurisdictions in AA',next:'ms_no_match'},
+          {id:'match',label:'All PPH states are listed in AA',desc:'Every state in the PPH is also listed as a tax jurisdiction in AA',next:'ms_match'},
+          {id:'aa_extra',label:'AA has states NOT in the PPH',desc:'AA shows tax jurisdictions that do not appear in the PPH at all',next:'ms_aa_extra'}
+        ]},
+      {id:'ms_no_match',type:'result',status:'info',
+        text:'<strong>PPH Has States Not in AA:</strong><br><br>The PPH shows state tax withholdings for states that are <strong>not listed as tax jurisdictions in AA</strong>. This could mean:<ul style="margin:8px 0 0 20px"><li><strong>MTJ</strong> - The employer has actual work locations in those additional states</li><li><strong>Courtesy Withholding</strong> - The employer is withholding taxes for states where EEs live but has no work location there</li></ul><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>List the states found in the PPH that are NOT in AA</li><li>Ask the employer: <em>"Do you have work locations in [list states]? Or are these courtesy withholdings for out-of-state employees?"</em></li><li>Reference the <strong>"Multi-State" Initial Outreach</strong> template for language</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment documenting the state mismatch (list PPH states vs AA states)</li><li>Apply <strong>"Multi-State"</strong> label</li><li>Wait for employer response to determine if this is MTJ or CW</li></ol><br><strong>Possible outcomes after outreach:</strong><ul style="margin:8px 0 0 20px"><li>If <strong>MTJ</strong>: Check for unsupported tax jurisdictions, send "MTJ Withholding" comms, add to MTJ Tracker</li><li>If <strong>CW</strong>: Send "Courtesy Withholding" comms, apply "Courtesy Withholding" label</li><li>If <strong>unclear or unsupported tax</strong>: Escalate in the <strong>#bpo-questions</strong> channel</li></ul>',
+        autoNote:'Multi-State: PPH has states not in AA - need to outreach employer to determine if MTJ or Courtesy Withholding.'},
+      {id:'ms_match',type:'result',status:'info',
+        text:'<strong>PPH States Match AA — But Multiple States Present:</strong><br><br>All states in the PPH are listed in AA, but there are <strong>multiple states</strong>. You need to determine whether this is <strong>MTJ</strong> or <strong>Courtesy Withholding (CW)</strong>.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>List all the states found in the PPH</li><li>Ask the employer: <em>"Do you have work locations in all of these states? Or are some of these courtesy withholdings for out-of-state employees?"</em></li><li>Reference the <strong>"Multi-State" Initial Outreach</strong> template for language</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Add AA comment documenting the multi-state finding</li><li>Apply <strong>"Multi-State"</strong> label</li><li>Wait for employer response to determine if MTJ or CW</li></ol><br><strong>Possible outcomes after outreach:</strong><ul style="margin:8px 0 0 20px"><li>If <strong>MTJ</strong>: Check for unsupported tax jurisdictions, send "MTJ Withholding" comms, ensure EE work locations match, add to MTJ Tracker</li><li>If <strong>CW</strong>: Send "Courtesy Withholding" comms, apply "Courtesy Withholding" label</li><li>If <strong>unclear or unsupported tax</strong>: Escalate in the <strong>#bpo-questions</strong> channel</li></ul>',
+        autoNote:'Multi-State: PPH states match AA but multiple states present - need to outreach employer to determine if MTJ or CW.'},
+      {id:'ms_aa_extra',type:'result',status:'info',
+        text:'<strong>AA Has Extra States Not in PPH:</strong><br><br>AA shows tax jurisdictions that are <strong>not present in the PPH</strong>. This could mean:<ul style="margin:8px 0 0 20px"><li>The employer recently expanded to new states (after the PPH period)</li><li>There may be an AA configuration issue</li><li>EEs in those states had no wages during the PPH period</li></ul><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document which states are in AA but not in PPH</li><li>Note this discrepancy for Entry - it may not require outreach but should be verified</li><li>Add AA comment</li></ol>',
+        autoNote:'Multi-State: AA has extra states not in PPH - documented discrepancy for Entry review.'}
+    ]
+  },
+  switching_sq:{
+    title:'Switching SQ Payroll Account',
+    steps:[
+      {type:'instruction',text:'This employer is <strong>switching from one Square Payroll account to another</strong>.<br><br>The first thing to check is the <strong>EIN (Employer Identification Number)</strong>. Compare the EIN on the PPH report against the EIN on the <strong>new</strong> Square Payroll account to make sure they match.'},
+      {type:'decision',question:'Looking at the PPH report and the new Square Payroll account, does the EIN match?',
+        options:[
+          {id:'ein_match',label:'Yes - EIN matches',desc:'The EIN on the PPH matches the new Square Payroll account',next:'sw_ein_ok'},
+          {id:'ein_no_match',label:'No - EIN does NOT match',desc:'The EIN on the PPH is different from the new Square Payroll account',next:'sw_ein_mismatch'}
+        ]},
+      {id:'sw_ein_ok',type:'result',status:'resolved',
+        text:'<strong>EIN Verified - Matches:</strong><br><br>The EIN on the PPH matches the new Square Payroll account.<br><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the EIN verification in AA comments</li><li><strong>Flag this case to the Switching Square DRI</strong></li><li>Note this is a Switching SQ case for Entry</li><li>Apply appropriate labels</li><li>Continue with remaining triage checks</li></ol>',
+        autoNote:'Switching SQ: EIN verified - matches new account. Flagged to Switching SQ DRI. Documented for Entry.'},
+      {id:'sw_ein_mismatch',type:'result',status:'escalate',
+        text:'<strong>EIN Mismatch Detected:</strong><br><br>The EIN on the PPH does <strong>NOT</strong> match the EIN on the new Square Payroll account.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer to confirm the correct EIN</li><li>Explain that the transfer cannot proceed until the EIN is verified</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the EIN mismatch in AA comments</li><li><strong>Flag this case to the Switching Square DRI</strong></li><li>Do NOT proceed with transfer until EIN is confirmed</li></ol>',
+        autoNote:'Switching SQ: EIN MISMATCH - need to ask employer to confirm correct EIN. Flagged to Switching SQ DRI. Transfer on hold.'}
+    ]
+  },
+  concurrent:{
+    title:'Concurrent Payroll (RFR)',
+    steps:[
+      {type:'instruction',text:'You found <strong>pay dates on the PPH that overlap with or fall after the Square First W-2 Run (SFR)</strong>. This is a concurrent payroll situation.<br><br>Compare the pay dates on the PPH report against the SFR date to determine which scenario applies. The scenario will determine what options you need to present to the employer in your outreach.'},
+      {type:'decision',question:'Based on the PPH pay dates relative to the Square First W-2 Run, which scenario do you see?',
+        options:[
+          {id:'within',label:'Within Quarter',desc:'PPH has a pay date AFTER the SFR, but within the same quarter',next:'cc_within'},
+          {id:'prior',label:'Prior Years',desc:'PPH has a pay date AFTER the SFR, and the SFR occurred in a PREVIOUS year',next:'cc_prior'},
+          {id:'after',label:'After Quarter',desc:'PPH has a pay date in the FOLLOWING quarter from the first run',next:'cc_after'},
+          {id:'late',label:'Late in Quarter',desc:'PPH has a pay date that falls late or at the end of the quarter',next:'cc_late'},
+          {id:'cannot_determine',label:'Cannot Determine from Report',desc:'The report does not provide enough information to identify the scenario',next:'cc_stop'}
+        ]},
+      {id:'cc_within',type:'result',status:'info',
+        text:'<strong>Concurrent Payroll - Within Quarter:</strong><br><br>The PPH has a pay date after the Square First W-2 Run but within the same quarter.<br><br><strong>What this means:</strong> The pay date will need to be adjusted to <strong>before</strong> the Square first run date for the transfer.<br><br><em>Example: PPH pay date is 3/30/24 but first W-2 run was 3/25/24 - the 3/30 pay date would be transferred as 3/24/24.</em><br><br><div class="dd-result escalate" style="margin:8px 0">⚠️ Any potential penalties due to misreporting will be the <strong>employer\'s responsibility</strong>.</div><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the date adjustment needed in AA comments</li><li>Leave detailed notes for the Entry team about the date adjustment</li></ol>',
+        autoNote:'Concurrent Payroll (Within Quarter): Pay date needs adjustment before SFR. Penalties = ER responsibility. Documented for Entry.'},
+      {id:'cc_prior',type:'result',status:'info',
+        text:'<strong>Concurrent Payroll - Prior Years:</strong><br><br>The PPH has a pay date after the SFR, and the SFR occurred in a previous year.<br><br><strong>What to include in your outreach — present the employer with two options:</strong><ul style="margin:8px 0 0 20px"><li><strong>Option A:</strong> Choose NOT to transfer the payroll information for that period</li><li><strong>Option B:</strong> Schedule off-cycle payments to capture the previous payroll history</li></ul><br><div class="dd-result info" style="margin:8px 0">ℹ️ If Option B: The employer will need to link their bank account, create employee profiles, and set up direct deposit.</div><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Include both options in your outreach to the employer</li><li>Document the concurrent payroll finding in AA comments</li><li>Leave detailed notes for the Entry team</li></ol>',
+        autoNote:'Concurrent Payroll (Prior Years): Need to present employer with options (don\'t transfer OR schedule off-cycle).'},
+      {id:'cc_after',type:'result',status:'info',
+        text:'<strong>Concurrent Payroll - After Quarter:</strong><br><br>The PPH has a pay date in the following quarter from the first run.<br><br><strong>What to include in your outreach — present the employer with two options:</strong><ul style="margin:8px 0 0 20px"><li><strong>Option A:</strong> Schedule off-cycle payments to capture the applicable quarter payroll</li><li><strong>Option B:</strong> Close down the current Square Payroll account and create a new account</li></ul><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Include both options in your outreach to the employer</li><li>Document the concurrent payroll finding in AA comments</li><li>Leave detailed notes for the Entry team</li></ol>',
+        autoNote:'Concurrent Payroll (After Quarter): Need to present employer with options (off-cycle OR new account).'},
+      {id:'cc_late',type:'result',status:'info',
+        text:'<strong>Concurrent Payroll - Late in Quarter:</strong><br><br>The PPH has a pay date that falls late or at the end of the quarter.<br><br><strong>Before reaching out:</strong> Check if the employer has a <strong>2-day or 4-day ACH timing</strong> for off-cycle runs. This will affect which options are available.<br><br><div class="dd-result escalate" style="margin:8px 0">⚠️ Any potential penalties due to misreporting will be the <strong>employer\'s responsibility</strong>.</div><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Check the ACH timing (2-day vs 4-day) before crafting your outreach</li><li>Present the employer with the appropriate options based on ACH timing</li><li>Document the concurrent payroll finding in AA comments</li><li>Leave detailed notes for the Entry team</li></ol>',
+        autoNote:'Concurrent Payroll (Late in Quarter): Need to check ACH timing and present employer with options. Penalties = ER responsibility.'},
+      {id:'cc_stop',type:'result',status:'info',
+        text:'<strong>Cannot Determine Scenario from Report:</strong><br><br>The PPH report does not provide enough information to determine the exact concurrent payroll scenario.<br><br><strong>What to include in your outreach:</strong><ol style="margin:8px 0 0 20px"><li>Ask the employer to clarify the pay dates and when they started running payroll on Square</li><li>Request any additional documentation that shows the overlap period</li></ol><br><strong>You will need to:</strong><ol style="margin:8px 0 0 20px"><li>Document the concurrent payroll finding in AA comments</li><li>Note that the scenario could not be determined from the report alone</li></ol>',
+        autoNote:'Concurrent Payroll: Cannot determine scenario from report - need to ask employer for clarification on pay dates.'}
+    ]
+  }
+};
+
+// ===== DEEP DIVE ENGINE =====
+let ddState={active:false,flowId:null,stepIndex:0,selections:{},currentResultId:null};
+
+function openDeepDive(flowId){
+  ddState={active:true,flowId:flowId,stepIndex:0,selections:{},currentResultId:null,_instrTarget:null};
+  renderDeepDive();
+}
+function closeDeepDive(){
+  ddState.active=false;
+  document.getElementById('ddContainer').innerHTML='';
+}
+
+function renderDeepDive(){
+  if(!ddState.active)return;
+  const flow=deepDives[ddState.flowId];
+  if(!flow)return;
+  const steps=flow.steps;
+  const topSteps=steps.filter(s=>!s.id);
+
+  let currentStep;
+  if(ddState._instrTarget){
+    currentStep=steps.find(s=>s.id===ddState._instrTarget);
+    ddState._instrTarget=null;
+  } else if(ddState.currentResultId){
+    currentStep=steps.find(s=>s.id===ddState.currentResultId);
+  } else {
+    currentStep=topSteps[ddState.stepIndex];
+  }
+  if(!currentStep)return;
+
+  let dotsHtml=topSteps.map((_,i)=>{
+    let cls='dd-step-dot';
+    if(i<ddState.stepIndex)cls+=' done';
+    else if(i===ddState.stepIndex&&!ddState.currentResultId)cls+=' active';
+    return '<div class="'+cls+'"></div>';
+  }).join('');
+
+  let bodyHtml='';
+  if(currentStep.type==='instruction'){
+    bodyHtml='<div class="dd-instruction">'+currentStep.text+'</div>';
+    if(currentStep.followUp){
+      bodyHtml+=renderDDDecision(currentStep.followUp);
+    } else {
+      bodyHtml+='<div class="dd-actions"><button class="btn btn-primary" onclick="window._app.ddNext()">Continue <i class="fas fa-arrow-right"></i></button></div>';
+    }
+  } else if(currentStep.type==='decision'){
+    bodyHtml+=renderDDDecision(currentStep);
+  } else if(currentStep.type==='result'){
+    const statusCls=currentStep.status;
+    const icon=statusCls==='resolved'?'fa-check-circle':statusCls==='escalate'?'fa-exclamation-triangle':'fa-info-circle';
+    const statusLabel=statusCls==='resolved'?'Issue Resolved':statusCls==='escalate'?'Escalation Required':'Action Needed';
+    bodyHtml+='<div class="dd-result '+statusCls+'"><strong><i class="fas '+icon+'"></i> '+statusLabel+'</strong></div>';
+    bodyHtml+='<div style="margin:16px 0;font-size:14px;line-height:1.6">'+currentStep.text+'</div>';
+    const isMultiPass=deepDives[ddState.flowId].multiPass;
+    const prevNotes=isMultiPass?'':( state.deepDiveData[ddState.flowId+'_notes']||'');
+    bodyHtml+='<textarea class="dd-notes" placeholder="Add any additional notes about this resolution..." id="ddNotes">'+prevNotes+'</textarea>';
+    window._app._pendingAutoNote=currentStep.autoNote||'';
+    bodyHtml+='<div class="dd-actions"><button class="btn btn-primary" onclick="window._app.ddComplete()"><i class="fas fa-check"></i> Complete & Return to Triage</button></div>';
+  }
+
+  const wipBadge=flow.isWIP?'<span class="wip-badge">WIP</span>':'';
+  document.getElementById('ddContainer').innerHTML=
+    '<div class="dd-overlay" onclick="if(event.target===this)window._app.closeDD()">'+
+      '<div class="dd-modal">'+
+        '<div class="dd-header"><h2><i class="fas fa-project-diagram" style="margin-right:8px"></i>'+flow.title+wipBadge+'</h2>'+
+        '<button class="dd-close" onclick="window._app.closeDD()"><i class="fas fa-times"></i></button></div>'+
+        '<div class="dd-body"><div class="dd-step-indicator">'+dotsHtml+'</div>'+bodyHtml+'</div>'+
+      '</div>'+
+    '</div>';
+}
+
+function renderDDDecision(step){
+  let html='<div class="dd-instruction">'+step.question+'</div><div class="dd-options">';
+  step.options.forEach(function(opt){
+    const sel=ddState.selections[ddState.stepIndex]===opt.id?'selected':'';
+    html+='<div class="dd-option '+sel+'" onclick="window._app.ddSelect(\''+opt.id+'\',\''+opt.next+'\')">'+
+      '<div class="dd-opt-title"><i class="fas fa-'+(sel?'check-circle':'circle')+'" style="margin-right:8px;color:'+(sel?'#7C3AED':'var(--gray-400)')+'"></i>'+opt.label+'</div>'+
+      (opt.desc?'<div class="dd-opt-desc" style="margin-left:28px">'+opt.desc+'</div>':'')+
+    '</div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+function ddSelect(optId,nextId){
+  ddState.selections[ddState.stepIndex]=optId;
+  const flow=deepDives[ddState.flowId];
+  const target=flow.steps.find(function(s){return s.id===nextId});
+  if(target&&target.type==='instruction'&&target.followUp){
+    ddState.stepIndex++;
+    ddState.currentResultId=null;
+    ddState._instrTarget=nextId;
+  } else if(target&&target.type==='decision'){
+    ddState.stepIndex++;
+    ddState.currentResultId=null;
+    ddState._instrTarget=nextId;
+  } else {
+    ddState.currentResultId=nextId;
+  }
+  renderDeepDive();
+}
+
+function ddNext(){
+  ddState.stepIndex++;
+  ddState.currentResultId=null;
+  renderDeepDive();
+}
+
+function ddComplete(){
+  var autoNote=window._app._pendingAutoNote||'';
+  const notesEl=document.getElementById('ddNotes');
+  const extraNotes=notesEl?notesEl.value:'';
+  const flow=deepDives[ddState.flowId];
+  const isMultiPass=flow&&flow.multiPass;
+  const fid=ddState.flowId;
+
+  if(isMultiPass){
+    // Append mode: stack notes from each pass using arrays
+    var passCount=(state.deepDiveData[fid+'_passCount']||0)+1;
+    state.deepDiveData[fid+'_passCount']=passCount;
+
+    // Stack auto-notes in an array
+    var autoArr=state.deepDiveData[fid+'_autoArr']||[];
+    autoArr.push(autoNote);
+    state.deepDiveData[fid+'_autoArr']=autoArr;
+    state.deepDiveData[fid+'_autoNote']=autoArr.join(' | ');
+
+    // Stack extra notes in an array
+    var notesArr=state.deepDiveData[fid+'_notesArr']||[];
+    if(extraNotes)notesArr.push('(Pass '+passCount+') '+extraNotes);
+    state.deepDiveData[fid+'_notesArr']=notesArr;
+    state.deepDiveData[fid+'_notes']=notesArr.join('\n');
+
+    state.deepDiveData[fid+'_completed']=true;
+
+    // Build combined note for the triage step
+    var check=triageChecks.find(function(c){return c.hasDeepDive===fid});
+    if(check){
+      var fullNote=state.deepDiveData[fid+'_autoNote'];
+      var allExtra=state.deepDiveData[fid+'_notes'];
+      if(allExtra)fullNote+='\nAdditional notes: '+allExtra;
+      state.notes[check.id]=fullNote;
+    }
+  } else {
+    state.deepDiveData[fid+'_notes']=extraNotes;
+    state.deepDiveData[fid+'_completed']=true;
+    state.deepDiveData[fid+'_autoNote']=autoNote;
+    var check=triageChecks.find(function(c){return c.hasDeepDive===fid});
+    if(check){
+      var fullNote=autoNote;
+      if(extraNotes)fullNote+='\nAdditional notes: '+extraNotes;
+      state.notes[check.id]=fullNote;
+    }
+  }
+  save();
+  closeDeepDive();
+  render();
+}
+
+// ===== MAIN RENDERING =====
+function render(){
+  const mc=document.getElementById('mainContent');
+  const pc=document.getElementById('progressContainer');
+  if(!state.started){
+    pc.classList.remove('active');
+    mc.innerHTML=renderHome();
+  } else if(state.showSummary){
+    pc.classList.remove('active');
+    mc.innerHTML=renderSummary();
+  } else {
+    pc.classList.add('active');
+    updateProgress(state.currentStep,triageChecks.length);
+    mc.innerHTML=renderStep(state.currentStep);
+  }
+  save();
+}
+
+function updateProgress(cur,tot){
+  const pct=Math.round((cur/tot)*100);
+  document.getElementById('progressLabel').textContent='Step '+(cur+1)+' of '+tot;
+  document.getElementById('progressCount').textContent=pct+'% complete';
+  document.getElementById('progressFill').style.width=pct+'%';
+}
+
+function renderHome(){
+  return '<div class="card">'+
+    '<div class="kpi-grid">'+
+      '<div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Touch cases ≤4 biz days</div></div>'+
+      '<div class="kpi-card"><div class="kpi-value">85%</div><div class="kpi-label">Close cases &lt;10 biz days</div></div>'+
+      '<div class="kpi-card"><div class="kpi-value">95%</div><div class="kpi-label">Reply to responses &lt;2 biz days</div></div>'+
+    '</div>'+
+    '<div class="welcome-title">PPH Triage Review Assistant</div>'+
+    '<div class="welcome-desc">Perform a first-pass review of a Previous Payroll History file. This tool will help you identify complexities and determine what items you will need to reach out to the employer about before the payroll history can be transferred.</div>'+
+    '<div class="section-divider">Ready to begin?</div>'+
+    '<button class="start-btn" onclick="window._app.startReview()">'+
+      '<div class="path-icon"><i class="fas fa-search"></i></div>'+
+      '<div class="path-title">Start Triage Review</div>'+
+      '<div class="path-desc">8-step review: report validation + complexity assessment with deep-dive guidance</div>'+
+    '</button>'+
+  '</div>';
+}
+
+function renderStep(step){
+  const check=triageChecks[step];
+  const total=triageChecks.length;
+  const answer=state.answers[check.id]||null;
+  const notes=state.notes[check.id]||'';
+  const flagged=answer?isFlagged(check,answer):false;
+  const yesS=answer==='yes'?'selected':'';
+  const noS=answer==='no'?'selected':'';
+
+  let irrelevantNote=check.irrelevant?'<div class="step-note irrelevant">ℹ️ Generally Irrelevant — document but typically not a blocker</div>':'';
+
+  let deepDiveBtn='';
+  if(check.hasDeepDive&&flagged){
+    const dd=deepDives[check.hasDeepDive];
+    const completed=state.deepDiveData[check.hasDeepDive+'_completed'];
+    const isMultiPass=dd.multiPass;
+    const passCount=state.deepDiveData[check.hasDeepDive+'_passCount']||0;
+    let ddLabel,ddStyle;
+    if(!completed){
+      ddLabel='<i class="fas fa-project-diagram"></i> Launch Deep Dive';
+      ddStyle='';
+    } else if(isMultiPass){
+      ddLabel='<i class="fas fa-check-circle"></i> '+passCount+' benefit(s) reviewed — Launch Again for Additional Benefits';
+      ddStyle='background:var(--green);';
+    } else {
+      ddLabel='<i class="fas fa-check-circle"></i> Deep Dive Complete — Review Again';
+      ddStyle='background:var(--green);';
+    }
+    deepDiveBtn='<div style="margin-bottom:12px"><button class="btn btn-deepdive" style="'+ddStyle+'" onclick="window._app.openDD(\''+check.hasDeepDive+'\')">'+ddLabel+'</button>';
+    if(dd.isWIP) deepDiveBtn+='<span style="background:#FEF3C7;color:#92400E;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-left:8px">WIP</span>';
+    deepDiveBtn+='</div>';
+  }
+
+  let buttonsHtml;
+  if(check.isGate){
+    buttonsHtml='<div class="action-buttons">'+
+      '<button class="btn btn-no '+yesS+'" onclick="window._app.answer(\''+check.id+'\',\'yes\')"><i class="fas fa-check"></i> Yes — Report has all three</button>'+
+      '<button class="btn btn-yes '+noS+'" onclick="window._app.answer(\''+check.id+'\',\'no\')"><i class="fas fa-exclamation-triangle"></i> No — Something is missing</button>'+
+    '</div>';
+  } else {
+    buttonsHtml='<div class="action-buttons">'+
+      '<button class="btn btn-yes '+yesS+'" onclick="window._app.answer(\''+check.id+'\',\'yes\')"><i class="fas fa-exclamation-triangle"></i> Yes</button>'+
+      '<button class="btn btn-no '+noS+'" onclick="window._app.answer(\''+check.id+'\',\'no\')"><i class="fas fa-check"></i> No</button>'+
+    '</div>';
+  }
+
+  let gateStopHtml='';
+  if(check.isGate&&flagged){
+    gateStopHtml='<div class="dd-result escalate" style="margin:16px 0"><strong><i class="fas fa-hand-paper"></i> STOP — Incorrect Report Type</strong></div>'+
+      '<div style="font-size:14px;line-height:1.6;margin-bottom:16px">'+
+        '<p>This report cannot be used for the PPH transfer. You will need to <strong>reach out to the employer</strong> and request a corrected report.</p>'+
+        '<br><strong>What to include in your outreach:</strong>'+
+        '<ul style="margin:8px 0 0 20px">'+
+          '<li>Explain that the report provided does not meet the requirements for a payroll history transfer</li>'+
+          '<li>Request a report that includes:<ul style="margin:4px 0 0 16px">'+
+            '<li><strong>Pay dates</strong> for each pay period</li>'+
+            '<li>Data <strong>separated by employee</strong></li>'+
+            '<li>Taxes and deductions <strong>broken out by type</strong> (Federal, State, SS, Med, etc.)</li>'+
+          '</ul></li>'+
+        '</ul>'+
+        '<br><strong>You will need to:</strong>'+
+        '<ol style="margin:8px 0 0 20px">'+
+          '<li>Add AA comment documenting that the original report was not usable</li>'+
+          '<li>Send outreach requesting the correct report type</li>'+
+          '<li>Once the correct report is received, start a new triage review</li>'+
+        '</ol>'+
+      '</div>'+
+      '<textarea class="notes-area visible" id="notes_'+check.id+'" placeholder="Add notes (e.g., what was missing from the report)..." oninput="window._app.updateNotes(\''+check.id+'\',this.value)">'+notes+'</textarea>';
+  }
+
+  let html='<div class="step-header"><div class="step-number">'+(step+1)+'</div><div class="step-title">'+check.name+'</div></div>'+
+    '<div class="step-question">'+check.question+'</div>'+
+    irrelevantNote+
+    buttonsHtml+
+    '<div class="flag-message '+(flagged&&!check.isGate?'visible':'')+'"><i class="fas fa-flag"></i> '+check.flagMsg+'</div>'+
+    gateStopHtml+
+    (check.isGate?'':deepDiveBtn)+
+    (check.isGate&&flagged?'':(function(){
+      var dd=check.hasDeepDive?deepDives[check.hasDeepDive]:null;
+      var hasMultiPassNotes=dd&&dd.multiPass&&state.deepDiveData[check.hasDeepDive+'_completed'];
+      if(hasMultiPassNotes){
+        return '<div class="notes-area visible" style="display:block;background:var(--gray-50);white-space:pre-wrap;font-size:13px;color:var(--gray-700);min-height:70px;border:1px solid var(--gray-300);border-radius:8px;padding:10px 14px;margin-bottom:12px"><strong style="color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:0.5px">📋 Accumulated Deep Dive Notes:</strong>\n'+notes.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>';
+      }
+      return '<textarea class="notes-area '+(flagged?'visible':'')+'" id="notes_'+check.id+'" placeholder="Add notes about what was found..." oninput="window._app.updateNotes(\''+check.id+'\',this.value)">'+notes+'</textarea>';
+    })());
+
+  const canBack=step>0;
+  const canNext=state.answers[check.id]!=null&&!(check.isGate&&flagged);
+  const isLast=step===total-1;
+  html+='<div class="nav-buttons">'+
+    '<button class="btn btn-secondary" '+(canBack?'':'disabled style="opacity:0.4"')+' onclick="window._app.prevStep()"><i class="fas fa-arrow-left"></i> Back</button>'+
+    '<button class="btn btn-primary" '+(canNext?'':'disabled style="opacity:0.4"')+' onclick="window._app.nextStep()">'+(isLast?'<i class="fas fa-clipboard-list"></i> View Summary':'Next <i class="fas fa-arrow-right"></i>')+'</button>'+
+  '</div>';
+  return '<div class="card">'+html+'</div>';
+}
+
+function renderSummary(){
+  let rows='',flaggedItems=[];
+  triageChecks.forEach(function(c){
+    const ans=state.answers[c.id];
+    const flagged=ans?isFlagged(c,ans):false;
+    const note=state.notes[c.id]||'';
+    const rc=flagged?'flagged':'';
+    let sb;
+    if(ans==null) sb='<span class="status-badge" style="background:#E2E8F0;color:#64748B">Skipped</span>';
+    else if(flagged) sb='<span class="status-badge flagged"><i class="fas fa-flag"></i> Flagged</span>';
+    else sb='<span class="status-badge clear"><i class="fas fa-check"></i> Clear</span>';
+    let ddBadge='';
+    if(c.hasDeepDive&&state.deepDiveData[c.hasDeepDive+'_completed']){
+      const ddFlow=deepDives[c.hasDeepDive];
+      const pc=state.deepDiveData[c.hasDeepDive+'_passCount']||0;
+      if(ddFlow&&ddFlow.multiPass&&pc>0){
+        ddBadge=' <span style="background:#7C3AED;color:white;padding:1px 6px;border-radius:4px;font-size:10px">Deep Dive ✓ ('+pc+' benefit'+(pc>1?'s':'')+' reviewed)</span>';
+      } else {
+        ddBadge=' <span style="background:#7C3AED;color:white;padding:1px 6px;border-radius:4px;font-size:10px">Deep Dive ✓</span>';
+      }
+    }
+    rows+='<tr class="'+rc+'"><td>'+c.name+ddBadge+'</td><td>'+sb+'</td><td>'+(note?note.replace(/\n/g,'<br>'):'—')+'</td></tr>';
+    if(flagged) flaggedItems.push({name:c.name,msg:c.flagMsg,note:note});
+  });
+
+  let outreach='';
+  if(flaggedItems.length>0){
+    outreach='<div class="checklist-section"><h3><i class="fas fa-phone" style="color:var(--red)"></i> Items to Include in Employer Outreach</h3><div class="outreach-list">';
+    flaggedItems.forEach(function(f){
+      outreach+='<div class="outreach-item"><i class="fas fa-exclamation-circle"></i><div><strong>'+f.name+'</strong>: '+f.msg+(f.note?'<br><em>Notes: '+f.note.replace(/\n/g,'<br>')+'</em>':'')+'</div></div>';
+    });
+    outreach+='</div></div>';
+  }
+
+  const closeoutItems=[
+    'Check Missing EEs and/or Duplicate EE Profiles',
+    'Add AA Labels (Main Labels + Supplemental Labels)',
+    'Leave AA comments for Entry',
+    'Batch case to Entry',
+    'Update tracker'
+  ];
+  let checklistHtml='';
+  closeoutItems.forEach(function(item,i){
+    const key='triage_closeout_'+i;
+    const checked=state.checklistState[key]||false;
+    checklistHtml+='<label class="checklist-item '+(checked?'checked':'')+'"><input type="checkbox" '+(checked?'checked':'')+' onchange="window._app.toggleChecklist(\''+key+'\',this.checked)"><span>'+item+'</span></label>';
+  });
+
+  return '<div class="card">'+
+    '<h2 style="margin-bottom:4px;color:var(--navy)"><i class="fas fa-clipboard-check" style="color:var(--teal)"></i> Triage Review Summary</h2>'+
+    '<p style="color:var(--gray-500);font-size:13px;margin-bottom:20px">'+flaggedItems.length+' item(s) flagged out of '+triageChecks.length+' checks</p>'+
+    '<table class="summary-table"><thead><tr><th>Check Item</th><th>Status</th><th>Notes</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    outreach+
+    '<div class="checklist-section"><h3><i class="fas fa-tasks" style="color:var(--teal)"></i> Close-Out Checklist</h3>'+checklistHtml+'</div>'+
+    '<div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">'+
+      '<button class="btn btn-primary" onclick="window._app.copySummary()"><i class="fas fa-copy"></i> Copy Summary</button>'+
+      '<button class="btn btn-outline" onclick="window._app.startNew()"><i class="fas fa-redo"></i> Start New Review</button>'+
+      '<button class="btn btn-secondary" onclick="window.print()"><i class="fas fa-print"></i> Print</button>'+
+    '</div>'+
+  '</div>';
+}
+
+// ===== ACTIONS =====
+function startReview(){state=defaults();state.started=true;render()}
+function answer(id,v){state.answers[id]=v;render()}
+function updateNotes(id,v){state.notes[id]=v;save()}
+function nextStep(){
+  if(state.currentStep<triageChecks.length-1)state.currentStep++;
+  else state.showSummary=true;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevStep(){
+  if(state.currentStep>0)state.currentStep--;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleChecklist(k,v){state.checklistState[k]=v;save();render()}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
+
+function copySummary(){
+  let text='=== PPH TRIAGE REVIEW SUMMARY ===\nGenerated: '+new Date().toLocaleString()+'\n\n';
+  triageChecks.forEach(function(c){
+    const ans=state.answers[c.id];
+    const flagged=ans?isFlagged(c,ans):false;
+    const note=state.notes[c.id]||'';
+    text+=(flagged?'🚩':'✅')+' '+c.name+': '+(ans?ans.toUpperCase():'SKIPPED')+(flagged?' [FLAGGED]':'')+(note?'\n   Notes: '+note:'')+'\n';
+    if(c.hasDeepDive&&state.deepDiveData[c.hasDeepDive+'_completed']){
+      text+='   Deep Dive: '+(state.deepDiveData[c.hasDeepDive+'_autoNote']||'Completed')+'\n';
+    }
+  });
+  const fl=triageChecks.filter(function(c){const a=state.answers[c.id];return a?isFlagged(c,a):false});
+  if(fl.length>0){
+    text+='\n--- ITEMS TO INCLUDE IN EMPLOYER OUTREACH ---\n';
+    fl.forEach(function(c){text+='• '+c.name+': '+c.flagMsg+'\n'});
+  }
+  try{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('✅ Summary copied!')}catch(e){showToast('❌ Copy failed')}
+}
+
+function startNew(){if(confirm('Start a new review? This will clear all progress.')){state=defaults();localStorage.removeItem(SK);render()}}
+
+window.goHome=function(){
+  if(state.started&&!state.showSummary){if(!confirm('Return home? Progress is auto-saved.'))return}
+  state.started=false;state.currentStep=0;state.showSummary=false;render();
+};
+
+window._app={startReview:startReview,answer:answer,updateNotes:updateNotes,nextStep:nextStep,prevStep:prevStep,toggleChecklist:toggleChecklist,copySummary:copySummary,startNew:startNew,openDD:openDeepDive,closeDD:closeDeepDive,ddSelect:ddSelect,ddNext:ddNext,ddComplete:ddComplete,_pendingAutoNote:''};
+
+render();
+})();
+</script>
+</body>
+</html>

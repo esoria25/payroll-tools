@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Square Payroll — Employer Tax Filing Forms by State</title>
+<style>
+  :root {
+    --sq-blue: #006aff;
+    --sq-dark: #1a1a2e;
+    --sq-gray: #f5f5f7;
+    --sq-border: #e0e0e0;
+    --sq-text: #2d2d2d;
+    --sq-muted: #6b6b6b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--sq-text);
+    background: #fff;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--sq-dark);
+    color: #fff;
+    padding: 2rem 2rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 1.5rem; font-weight: 600; }
+  header p { color: #aaa; font-size: 0.85rem; margin-top: 0.25rem; }
+  .search-bar {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    outline: none;
+  }
+  .search-bar input::placeholder { color: rgba(255,255,255,0.5); }
+  .search-bar input:focus { background: rgba(255,255,255,0.2); }
+  .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: var(--sq-gray);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .card h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sq-muted); margin-bottom: 0.5rem; }
+  .card .num { font-size: 2rem; font-weight: 700; color: var(--sq-blue); }
+  .card ul { list-style: none; margin-top: 0.5rem; font-size: 0.82rem; color: var(--sq-muted); }
+  .card ul li { padding: 0.15rem 0; }
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+  }
+  .toc a {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: var(--sq-gray);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: var(--sq-text);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .toc a:hover { background: #dde8ff; color: var(--sq-blue); }
+  .toc a.hidden { display: none; }
+  .state-section {
+    margin-bottom: 2rem;
+    border: 1px solid var(--sq-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .state-section.hidden { display: none; }
+  .state-header {
+    background: var(--sq-gray);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .state-header:hover { background: #eaeaef; }
+  .state-header h2 { font-size: 1.1rem; font-weight: 600; }
+  .state-header .badge {
+    font-size: 0.7rem;
+    background: var(--sq-blue);
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .state-header .chevron {
+    transition: transform 0.2s;
+    font-size: 1.2rem;
+    color: var(--sq-muted);
+  }
+  .state-header.open .chevron { transform: rotate(180deg); }
+  .state-body { display: none; padding: 1rem 1.25rem; }
+  .state-body.open { display: block; }
+  .state-note {
+    background: #fff8e1;
+    border-left: 3px solid #ffb300;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    border-radius: 0 6px 6px 0;
+    color: #6d5200;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
+  }
+  thead th {
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    background: var(--sq-gray);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--sq-muted);
+    border-bottom: 2px solid var(--sq-border);
+  }
+  tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--sq-border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #f8f9ff; }
+  .freq-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .freq-run { background: #e3f2fd; color: #1565c0; }
+  .freq-monthly { background: #e8f5e9; color: #2e7d32; }
+  .freq-quarterly { background: #fff3e0; color: #e65100; }
+  .freq-annually { background: #f3e5f5; color: #7b1fa2; }
+  .freq-asneeded { background: #fce4ec; color: #c62828; }
+  .local-tag {
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    background: #e0f7fa;
+    color: #00695c;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-right: 0.3rem;
+    vertical-align: middle;
+  }
+  .special-tag {
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    background: #fce4ec;
+    color: #ad1457;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-right: 0.3rem;
+    vertical-align: middle;
+  }
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--sq-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--sq-border);
+    margin-top: 2rem;
+  }
+  @media (max-width: 600px) {
+    header { padding: 1.25rem 1rem 1rem; }
+    .container { padding: 1rem; }
+    table { font-size: 0.8rem; }
+    thead th, tbody td { padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📋 Square Payroll — Employer Tax Filing Forms by State</h1>
+  <p>Comprehensive list of all employer tax filing forms submitted by Square Payroll • Last updated: April 2026</p>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by state, form name, or agency..." oninput="filterStates()">
+  </div>
+</header>
+
+<div class="container">
+
+<div class="summary-cards">
+  <div class="card">
+    <h3>Total Jurisdictions</h3>
+    <div class="num">51</div>
+    <ul><li>50 states + District of Columbia</li></ul>
+  </div>
+  <div class="card">
+    <h3>No Income Tax States</h3>
+    <div class="num">9</div>
+    <ul>
+      <li>AK, FL, NV, NH, SD, TN, TX, WA, WY</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Local Tax Filings</h3>
+    <div class="num">5</div>
+    <ul><li>CO, DE, MO, NY, OH</li></ul>
+  </div>
+  <div class="card">
+    <h3>Special Programs</h3>
+    <div class="num">8</div>
+    <ul><li>CA, DE, MA, NM, NY, OR, VT, WA</li></ul>
+  </div>
+</div>
+
+<h3 style="margin-bottom:0.75rem; font-size:0.85rem; color:var(--sq-muted); text-transform:uppercase; letter-spacing:0.05em;">Jump to State</h3>
+<div class="toc" id="toc"></div>
+
+<div id="federal-section" class="state-section">
+  <div class="state-header" onclick="toggleState(this)">
+    <h2>🇺🇸 Federal (All States)</h2>
+    <span class="chevron">▼</span>
+  </div>
+  <div class="state-body">
+    <table>
+      <thead><tr><th>Form</th><th>Frequency</th><th>Agency</th></tr></thead>
+      <tbody>
+        <tr><td>Federal Tax Deposits (Form 941 payment)</td><td><span class="freq-badge freq-run">Per pay run</span></td><td>IRS</td></tr>
+        <tr><td>Employer's Quarterly Federal Tax Return (Form 941)</td><td><span class="freq-badge freq-quarterly">Quarterly</span></td><td>IRS</td></tr>
+        <tr><td>Annual Federal Unemployment Tax Return (Form 940)</td><td><span class="freq-badge freq-annually">Annually</span></td><td>IRS</td></tr>
+        <tr><td>Wage and Tax Statement (W-2 / W-3)</td><td><span class="freq-badge freq-annually">Annually</span></td><td>IRS / SSA</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="statesContainer"></div>
+
+</div>
+
+<footer>
+  Source: Square Support Center state employer tax information pages • Generated by goose
+</footer>
+
+<script>
+const statesData = [
+  {
+    name: "Alabama",
+    abbr: "AL",
+    forms: [
+      { form: "Monthly Withholding Tax Filing (Form A-6)", freq: "Monthly", agency: "Alabama Department of Revenue" },
+      { form: "Quarterly Withholding Tax Return (Form A-1)", freq: "Quarterly", agency: "Alabama Department of Revenue" },
+      { form: "Reconciliation of Income Tax Withheld (Form A-3)", freq: "Annually", agency: "Alabama Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Alabama Department of Revenue" },
+      { form: "Quarterly Contribution Report (AL UC-CR4)", freq: "Quarterly", agency: "Alabama Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Alabama Department of Labor" }
+    ]
+  },
+  {
+    name: "Alaska",
+    abbr: "AK",
+    note: "Alaska has no state income tax — only unemployment insurance forms are filed.",
+    forms: [
+      { form: "Quarterly Contribution Report (TQ01C)", freq: "Quarterly", agency: "Dept of Labor and Workforce Development" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Labor and Workforce Development" }
+    ]
+  },
+  {
+    name: "Arizona",
+    abbr: "AZ",
+    forms: [
+      { form: "Payment of Arizona Income Tax Withheld (A1-WP)", freq: "Per pay run", agency: "Arizona Department of Revenue" },
+      { form: "Quarterly Withholding Tax Return (A1-QRT)", freq: "Quarterly", agency: "Arizona Department of Revenue" },
+      { form: "Withholding Reconciliation Return (A1-R)", freq: "Annually", agency: "Arizona Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Arizona Department of Revenue" },
+      { form: "Unemployment Tax and Wage Report (UC-018)", freq: "Quarterly", agency: "Arizona Dept of Economic Security" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Arizona Dept of Economic Security" },
+      { form: "New Hire Report", freq: "As needed", agency: "New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "Arkansas",
+    abbr: "AR",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Dept of Finance and Administration" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Dept of Finance and Administration" },
+      { form: "Employer's Quarterly Contribution and Wage Report", freq: "Quarterly", agency: "Division of Workforce Services" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Division of Workforce Services" },
+      { form: "New Hire Report", freq: "As needed", agency: "Arkansas New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "California",
+    abbr: "CA",
+    note: "California's EDD handles withholding (PIT), SDI, UI, and ETT all through the combined DE 9/DE 9C filing.",
+    forms: [
+      { form: "Payroll Tax Deposit Coupon (DE 88)", freq: "Per pay run", agency: "Employment Development Department (EDD)" },
+      { form: "Quarterly Contribution Return and Report of Wages (DE 9)", freq: "Quarterly", agency: "Employment Development Department (EDD)" },
+      { form: "Quarterly Contribution Return — Continuation (DE 9C)", freq: "Quarterly", agency: "Employment Development Department (EDD)" },
+      { form: "Report of New Employees (DE 34)", freq: "As needed", agency: "Employment Development Department (EDD)" }
+    ]
+  },
+  {
+    name: "Colorado",
+    abbr: "CO",
+    forms: [
+      { form: "Wage Withholding Tax Return (DR 1094)", freq: "Per pay run", agency: "Colorado Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Colorado Department of Revenue" },
+      { form: "Unemployment Insurance Payment", freq: "Quarterly", agency: "Dept of Labor and Employment" },
+      { form: "Quarterly Report of Wages Paid", freq: "Quarterly", agency: "Dept of Labor and Employment" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Labor and Employment" },
+      { form: '<span class="local-tag">LOCAL</span> Denver Occupational Privilege Tax Return', freq: "Monthly/Quarterly", agency: "Denver Dept of Finance" },
+      { form: '<span class="local-tag">LOCAL</span> Aurora Occupational Privilege Tax Return', freq: "Monthly", agency: "Aurora Tax & Licensing" },
+      { form: '<span class="local-tag">LOCAL</span> Glendale Occupational Privilege Tax Return', freq: "Monthly", agency: "Glendale Tax Dept" },
+      { form: '<span class="local-tag">LOCAL</span> Greenwood Village Occupational Privilege Tax', freq: "Monthly", agency: "City of Greenwood Village" }
+    ]
+  },
+  {
+    name: "Connecticut",
+    abbr: "CT",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Dept of Revenue Services" },
+      { form: "Quarterly Reconciliation of Withholding (CT-941)", freq: "Quarterly", agency: "Dept of Revenue Services" },
+      { form: "Annual Reconciliation of Withholding (CT-W3)", freq: "Annually", agency: "Dept of Revenue Services" },
+      { form: "Wage and Tax Statement (CT-W2)", freq: "Annually", agency: "Dept of Revenue Services" },
+      { form: "Employer Contribution Return (UC-5A / UC-2)", freq: "Quarterly", agency: "Connecticut Dept of Labor" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Connecticut Dept of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Connecticut Dept of Labor" }
+    ]
+  },
+  {
+    name: "Delaware",
+    abbr: "DE",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Delaware Division of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Delaware Division of Revenue" },
+      { form: "Employer's Contribution and Wage Report", freq: "Quarterly", agency: "Delaware Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "State Directory of New Hire Reporting" },
+      { form: '<span class="local-tag">LOCAL</span> Wilmington Quarterly Return of Tax Withheld', freq: "Monthly", agency: "Wilmington Earned Income Tax Dept" },
+      { form: '<span class="local-tag">LOCAL</span> Wilmington W-2', freq: "Annually", agency: "Wilmington Earned Income Tax Dept" },
+      { form: '<span class="special-tag">PFML</span> Paid Family and Medical Leave Contributions', freq: "Quarterly", agency: "Delaware Department of Labor" }
+    ]
+  },
+  {
+    name: "District of Columbia",
+    abbr: "DC",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "DC Office of Tax and Revenue" },
+      { form: "Quarterly Return Wage Reporting (FR900Q)", freq: "Quarterly", agency: "DC Office of Tax and Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "DC Office of Tax and Revenue" },
+      { form: "Employer's Quarterly Contribution and Wage Report (DC UC-30)", freq: "Quarterly", agency: "DC Dept of Employment Services" },
+      { form: "New Hire Report", freq: "As needed", agency: "DC Directory of New Hires" }
+    ]
+  },
+  {
+    name: "Florida",
+    abbr: "FL",
+    note: "Florida has no state income tax — only unemployment insurance forms are filed.",
+    forms: [
+      { form: "Employer's Quarterly Report (RT-6)", freq: "Quarterly", agency: "Florida Department of Revenue" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Florida Department of Revenue" },
+      { form: "New Hire Report", freq: "As needed", agency: "Florida Department of Revenue" }
+    ]
+  },
+  {
+    name: "Georgia",
+    abbr: "GA",
+    forms: [
+      { form: "Income Tax Withholding Payment (GA-V)", freq: "Per pay run", agency: "Georgia Department of Revenue" },
+      { form: "Withholding Tax Return (G-7)", freq: "Monthly/Quarterly", agency: "Georgia Department of Revenue" },
+      { form: "Annual Income Statement (G-1003)", freq: "Annually", agency: "Georgia Department of Revenue" },
+      { form: "Unemployment Tax and Wage Report (DOL-4N)", freq: "Quarterly", agency: "Georgia Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "Hawaii",
+    abbr: "HI",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Hawaii Department of Taxation" },
+      { form: "Withholding Tax Filing (HW-14)", freq: "Quarterly", agency: "Hawaii Department of Taxation" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Hawaii Department of Taxation" },
+      { form: "Quarterly Wage, Contribution and Employment Report (UC-B6)", freq: "Quarterly", agency: "Dept of Labor and Industrial Relations" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Labor and Industrial Relations" },
+      { form: "New Hire Report", freq: "As needed", agency: "Department of Health" }
+    ]
+  },
+  {
+    name: "Idaho",
+    abbr: "ID",
+    forms: [
+      { form: "Withholding Tax Payment (Form 910)", freq: "Per pay run", agency: "Idaho State Tax Commission" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Idaho State Tax Commission" },
+      { form: "Unemployment Insurance Tax Payment/Filing (TAX020/TAX026)", freq: "Quarterly", agency: "Idaho Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Idaho Department of Labor" }
+    ]
+  },
+  {
+    name: "Illinois",
+    abbr: "IL",
+    forms: [
+      { form: "Dept of Revenue Payment Coupon (IL-501)", freq: "Per pay run", agency: "Dept of Revenue (IDOR)" },
+      { form: "Withholding Income Tax Return (IL-941)", freq: "Quarterly", agency: "Dept of Revenue (IDOR)" },
+      { form: "Wage and Tax Statement (IL W-2)", freq: "Annually", agency: "Dept of Revenue (IDOR)" },
+      { form: "Monthly Wage Report", freq: "Monthly", agency: "Dept of Employment Security (IDES)" },
+      { form: "Employer's Contribution and Wage Report (UI-3/40)", freq: "Quarterly", agency: "Dept of Employment Security (IDES)" },
+      { form: "Unemployment Insurance Payment", freq: "Quarterly", agency: "Dept of Employment Security (IDES)" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Employment Security (IDES)" }
+    ]
+  },
+  {
+    name: "Indiana",
+    abbr: "IN",
+    forms: [
+      { form: "Withholding Tax Payment / Filing (WH-1)", freq: "Monthly", agency: "Indiana Department of Revenue" },
+      { form: "Annual Withholding Tax Filing (WH-3)", freq: "Annually", agency: "Indiana Department of Revenue" },
+      { form: "State W-2 Reporting", freq: "Annually", agency: "Indiana Department of Revenue" },
+      { form: "Unemployment Insurance Wage/Payroll Report (UC-5)", freq: "Quarterly", agency: "Dept of Workforce Development" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Workforce Development" },
+      { form: "New Hire Report", freq: "As needed", agency: "Indiana New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "Iowa",
+    abbr: "IA",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Iowa Department of Revenue" },
+      { form: "Withholding Tax Payment Voucher", freq: "Monthly", agency: "Iowa Department of Revenue" },
+      { form: "Withholding Quarterly Tax Return", freq: "Quarterly", agency: "Iowa Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Iowa Department of Revenue" },
+      { form: "Employer's Contribution & Payroll Report (IA 65-5300)", freq: "Quarterly", agency: "Iowa Workforce Development" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Iowa Workforce Development" }
+    ]
+  },
+  {
+    name: "Kansas",
+    abbr: "KS",
+    forms: [
+      { form: "Withholding Tax Payment (Form KW-5)", freq: "Per pay run", agency: "Kansas Department of Revenue" },
+      { form: "Annual Withholding Tax Return (Form KW-3)", freq: "Annually", agency: "Kansas Department of Revenue" },
+      { form: "W-2 Reporting", freq: "Annually", agency: "Kansas Department of Revenue" },
+      { form: "Unemployment Insurance Filing (Form K-CNS 100/101)", freq: "Quarterly", agency: "Kansas Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Kansas Department of Labor" }
+    ]
+  },
+  {
+    name: "Kentucky",
+    abbr: "KY",
+    forms: [
+      { form: "Withholding Tax Filing", freq: "Per pay run", agency: "Kentucky Department of Revenue" },
+      { form: "Employer's Return of Income Tax Withheld (K-1)", freq: "Monthly/Quarterly", agency: "Kentucky Department of Revenue" },
+      { form: "Employer's Annual Return of Income Tax Withheld (K-3)", freq: "Annually", agency: "Kentucky Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Kentucky Department of Revenue" },
+      { form: "Employer's Quarterly Unemployment Wage and Tax Report (UI-3)", freq: "Quarterly", agency: "Division of Unemployment Insurance" },
+      { form: "New Hire Report", freq: "As needed", agency: "Kentucky New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "Louisiana",
+    abbr: "LA",
+    forms: [
+      { form: "Withholding Payment Voucher (L1-V)", freq: "Per pay run", agency: "Louisiana Department of Revenue" },
+      { form: "Employer's Return of State Income Tax Withheld (L-1)", freq: "Quarterly", agency: "Louisiana Department of Revenue" },
+      { form: "Transmittal of Withholding Tax Statements (L-3)", freq: "Annually", agency: "Louisiana Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Louisiana Department of Revenue" },
+      { form: "Employer's Wage and Tax Report (LWC ES-4)", freq: "Quarterly", agency: "Louisiana Workforce Commission" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Children and Family Services" }
+    ]
+  },
+  {
+    name: "Maine",
+    abbr: "ME",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Maine Revenue Services" },
+      { form: "Quarterly Withholding Tax Return (941ME)", freq: "Quarterly", agency: "Maine Revenue Services" },
+      { form: "Reconciliation of Income Tax Withheld (W-3 ME)", freq: "Annually", agency: "Maine Revenue Services" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Maine Revenue Services" },
+      { form: "Quarterly Return of Unemployment Contributions (ME UC-1)", freq: "Quarterly", agency: "Maine Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Health and Human Services" }
+    ]
+  },
+  {
+    name: "Maryland",
+    abbr: "MD",
+    forms: [
+      { form: "Withholding Tax Payment (Form MW506)", freq: "Per pay run", agency: "Comptroller of Maryland" },
+      { form: "Annual Employer Withholding Reconciliation (MW508)", freq: "Annually", agency: "Comptroller of Maryland" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Comptroller of Maryland" },
+      { form: "UI Quarterly Contribution Report Payment", freq: "Quarterly", agency: "Division of Unemployment Insurance" },
+      { form: "UI Quarterly Wage and Contribution Report (DLLR/DUI 15/16)", freq: "Quarterly", agency: "Division of Unemployment Insurance" },
+      { form: "New Hire Registry Report", freq: "As needed", agency: "State Directory of New Hires" }
+    ]
+  },
+  {
+    name: "Massachusetts",
+    abbr: "MA",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Dept of Revenue (DOR)" },
+      { form: "Employer's Return of Income Taxes Withheld (M-941)", freq: "Quarterly", agency: "Dept of Revenue (DOR)" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Dept of Revenue (DOR)" },
+      { form: "Employment and Wage Detail Report", freq: "Quarterly", agency: "Dept of Unemployment Assistance" },
+      { form: "Unemployment Insurance Payment", freq: "Quarterly", agency: "Dept of Unemployment Assistance" },
+      { form: '<span class="special-tag">PFML</span> Paid Family & Medical Leave Return', freq: "Quarterly", agency: "Dept of Family and Medical Leave" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Revenue (DOR)" }
+    ]
+  },
+  {
+    name: "Michigan",
+    abbr: "MI",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Michigan Department of Treasury" },
+      { form: "Sales, Use and Withholding Taxes Return (Form 5080)", freq: "Monthly/Quarterly", agency: "Michigan Department of Treasury" },
+      { form: "Sales, Use and Withholding Taxes Annual Return (Form 5081)", freq: "Annually", agency: "Michigan Department of Treasury" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Michigan Department of Treasury" },
+      { form: "Employer's Quarterly Wage/Tax Report (UIA 1028)", freq: "Quarterly", agency: "Unemployment Insurance Agency" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Human Services" }
+    ]
+  },
+  {
+    name: "Minnesota",
+    abbr: "MN",
+    forms: [
+      { form: "Withholding Tax Payment (MW5)", freq: "Per pay run", agency: "Minnesota Department of Revenue" },
+      { form: "Withholding Reconciliation (Form MW1)", freq: "Quarterly", agency: "Minnesota Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Minnesota Department of Revenue" },
+      { form: "Unemployment Insurance Filing (Form MDES-1)", freq: "Quarterly", agency: "Unemployment Insurance Minnesota" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Human Services" }
+    ]
+  },
+  {
+    name: "Mississippi",
+    abbr: "MS",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Mississippi Department of Revenue" },
+      { form: "Employer's Withholding Tax Return (89-105)", freq: "Monthly/Quarterly", agency: "Mississippi Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Mississippi Department of Revenue" },
+      { form: "Employer's Quarterly Wage Report (UI-2/3)", freq: "Quarterly", agency: "Dept of Employment Security" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Employment Security" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Human Services" }
+    ]
+  },
+  {
+    name: "Missouri",
+    abbr: "MO",
+    forms: [
+      { form: "Withholding Payment", freq: "Per pay run", agency: "Missouri Department of Revenue" },
+      { form: "Withholding Filing (Form MO-941)", freq: "Monthly", agency: "Missouri Department of Revenue" },
+      { form: "State W-3 Reconciliation", freq: "Annually", agency: "Missouri Department of Revenue" },
+      { form: "W-2 Reporting", freq: "Annually", agency: "Missouri Department of Revenue" },
+      { form: "Unemployment Insurance Payment", freq: "Quarterly", agency: "Dept of Labor and Industrial Relations" },
+      { form: "Unemployment Insurance Filing", freq: "Quarterly", agency: "Dept of Labor and Industrial Relations" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Social Services" },
+      { form: '<span class="local-tag">LOCAL</span> St. Louis Withholding and Payroll Expense Tax (W-10/P-10)', freq: "Quarterly", agency: "St. Louis Collector of Revenue" },
+      { form: '<span class="local-tag">LOCAL</span> St. Louis W-2 / Annual Reconciliation', freq: "Annually", agency: "St. Louis Collector of Revenue" },
+      { form: '<span class="local-tag">LOCAL</span> Kansas City Withholding Tax Payment (RD-130)', freq: "Per pay run", agency: "Kansas City Revenue Division" },
+      { form: '<span class="local-tag">LOCAL</span> Kansas City Withholding Filing (RD-110)', freq: "Quarterly", agency: "Kansas City Revenue Division" },
+      { form: '<span class="local-tag">LOCAL</span> Kansas City Annual Filing (RD-113) / W-2', freq: "Annually", agency: "Kansas City Revenue Division" }
+    ]
+  },
+  {
+    name: "Montana",
+    abbr: "MT",
+    forms: [
+      { form: "Withholding Tax Payment Voucher (MW-1)", freq: "Per pay run", agency: "Department of Revenue" },
+      { form: "Annual Withholding Tax Reconciliation (MW-3)", freq: "Annually", agency: "Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Department of Revenue" },
+      { form: "Employer's UI Quarterly Wage Report (UI-5)", freq: "Quarterly", agency: "Dept of Labor and Industry" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Public Health and Human Services" }
+    ]
+  },
+  {
+    name: "Nebraska",
+    abbr: "NE",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Nebraska Department of Revenue" },
+      { form: "Income Tax Withholding Return (Form 941N)", freq: "Quarterly", agency: "Nebraska Department of Revenue" },
+      { form: "Reconciliation of Income Tax Withheld (W-3N)", freq: "Annually", agency: "Nebraska Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Nebraska Department of Revenue" },
+      { form: "Quarterly Combined Tax (UI11T) and Wage (UI11W) Report", freq: "Quarterly", agency: "Nebraska Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "State Directory of New Hires" }
+    ]
+  },
+  {
+    name: "Nevada",
+    abbr: "NV",
+    note: "Nevada has no state income tax — only unemployment insurance and Modified Business Tax forms are filed.",
+    forms: [
+      { form: "Employer's Quarterly Contribution and Wage Report (NUCS 4072)", freq: "Quarterly", agency: "DETR" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "DETR" },
+      { form: "Modified Business Tax (TXR-020.04)", freq: "Quarterly", agency: "Department of Taxation" },
+      { form: "Modified Business Tax Payment", freq: "Quarterly", agency: "Department of Taxation" },
+      { form: "New Hire Report", freq: "As needed", agency: "DETR" }
+    ]
+  },
+  {
+    name: "New Hampshire",
+    abbr: "NH",
+    note: "New Hampshire has no state income tax on wages — only unemployment insurance forms are filed.",
+    forms: [
+      { form: "Employer Quarterly Tax Report", freq: "Quarterly", agency: "NH Employment Security (NHES)" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "NH Employment Security (NHES)" },
+      { form: "New Hire Report (NHES 0085)", freq: "As needed", agency: "NH Employment Security (NHES)" }
+    ]
+  },
+  {
+    name: "New Jersey",
+    abbr: "NJ",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "NJ Division of Revenue" },
+      { form: "Employer's Quarterly Report (NJ-927)", freq: "Quarterly", agency: "NJ Dept of Labor and Workforce Development" },
+      { form: "Employer's Quarterly Report (NJ-927W)", freq: "Quarterly", agency: "NJ Dept of Labor and Workforce Development" },
+      { form: "Employer Report of Wages Paid (NJ WR-30)", freq: "Quarterly", agency: "NJ Dept of Labor and Workforce Development" },
+      { form: "Gross Income Tax Reconciliation (NJ-W-3)", freq: "Annually", agency: "NJ Division of Revenue" },
+      { form: "Income Tax Employer Reconciliation (NJ-EFW2)", freq: "Annually", agency: "NJ Division of Revenue" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "NJ Dept of Labor and Workforce Development" },
+      { form: "New Hire Report", freq: "As needed", agency: "New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "New Mexico",
+    abbr: "NM",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Taxation and Revenue Department" },
+      { form: "Withholding Tax Filing", freq: "Monthly/Quarterly", agency: "Taxation and Revenue Department" },
+      { form: '<span class="special-tag">WC</span> Workers\' Compensation Fee Form (WC-1)', freq: "Quarterly", agency: "Workers' Compensation Administration" },
+      { form: "Employer's Quarterly Wage and Contribution Report (ES-903A)", freq: "Quarterly", agency: "Dept of Workforce Solutions" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Workforce Solutions" },
+      { form: "New Hire Report", freq: "As needed", agency: "New Hires Directory" }
+    ]
+  },
+  {
+    name: "New York",
+    abbr: "NY",
+    note: "Square Payroll also supports NY SDI withholding, Paid Family Leave (PFL) deductions, and NYC/Yonkers local taxes.",
+    forms: [
+      { form: "Return of Tax Withheld (NYS-1)", freq: "Per pay run", agency: "Dept of Taxation and Finance" },
+      { form: "Quarterly Combined Withholding, Wage Reporting, and UI Return (NYS-45)", freq: "Quarterly", agency: "Dept of Taxation and Finance / Dept of Labor" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Taxation and Finance" },
+      { form: '<span class="special-tag">MCTMT</span> Metropolitan Commuter Transportation Mobility Tax (MTA-305)', freq: "Per pay run", agency: "Dept of Taxation and Finance" }
+    ]
+  },
+  {
+    name: "North Carolina",
+    abbr: "NC",
+    forms: [
+      { form: "Withholding Payment Voucher (NC-5P)", freq: "Per pay run", agency: "NC Department of Revenue" },
+      { form: "Withholding Return (NC-5)", freq: "Monthly/Quarterly", agency: "NC Department of Revenue" },
+      { form: "Quarterly Income Tax Withholding Return (NC-5Q)", freq: "Quarterly", agency: "NC Department of Revenue" },
+      { form: "Annual Withholding Reconciliation (NC-3)", freq: "Annually", agency: "NC Department of Revenue" },
+      { form: "Wage and Tax Statement (NC-W2)", freq: "Annually", agency: "NC Department of Revenue" },
+      { form: "Employer's Quarterly Tax and Wage Report (NCUI 101)", freq: "Quarterly", agency: "Division of Employment Security" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Division of Employment Security" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Health and Human Services" }
+    ]
+  },
+  {
+    name: "North Dakota",
+    abbr: "ND",
+    forms: [
+      { form: "Withholding Tax Return (Form 306)", freq: "Monthly/Quarterly", agency: "Office of State Tax Commissioner" },
+      { form: "Withholding Tax Payment", freq: "Monthly/Quarterly", agency: "Office of State Tax Commissioner" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Office of State Tax Commissioner" },
+      { form: "Employer's Contribution and Wage Report (SFN 41263)", freq: "Quarterly", agency: "Job Service North Dakota" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Human Services" }
+    ]
+  },
+  {
+    name: "Ohio",
+    abbr: "OH",
+    forms: [
+      { form: "Employer's Payment of Ohio Tax Withheld (IT-501)", freq: "Per pay run", agency: "Ohio Department of Taxation" },
+      { form: '<span class="local-tag">LOCAL</span> School District Income Tax Withheld (SD-101)', freq: "Monthly", agency: "Ohio Department of Taxation" },
+      { form: "Employer's Annual Reconciliation (IT-941)", freq: "Annually", agency: "Ohio Department of Taxation" },
+      { form: '<span class="local-tag">LOCAL</span> School District Annual Reconciliation (SD-141)', freq: "Annually", agency: "Ohio Department of Taxation" },
+      { form: "Transmittal of Wage and Tax Statements (IT-3)", freq: "Annually", agency: "Ohio Department of Taxation" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Ohio Department of Taxation" },
+      { form: "Unemployment Compensation Quarterly Tax Return (JFS-20125)", freq: "Quarterly", agency: "Dept of Job and Family Services" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Job and Family Services" }
+    ]
+  },
+  {
+    name: "Oklahoma",
+    abbr: "OK",
+    forms: [
+      { form: "Withholding Payment Coupon (WTH 10004)", freq: "Per pay run", agency: "Oklahoma Tax Commission" },
+      { form: "Wage Withholding Tax Return (WTH 10001)", freq: "Quarterly", agency: "Oklahoma Tax Commission" },
+      { form: "Transmittal of Wage and Tax Statements (OK W-3)", freq: "Annually", agency: "Oklahoma Tax Commission" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Oklahoma Tax Commission" },
+      { form: "Employer's Quarterly Contribution Report (OES-3)", freq: "Quarterly", agency: "Employment Security Commission" },
+      { form: "New Hire Report", freq: "As needed", agency: "Employment Security Commission" }
+    ]
+  },
+  {
+    name: "Oregon",
+    abbr: "OR",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "Oregon Department of Revenue" },
+      { form: "Annual Withholding Tax Reconciliation Report (Form WR)", freq: "Annually", agency: "Oregon Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Oregon Department of Revenue" },
+      { form: "Combined Payroll Tax Report (Form OQ)", freq: "Quarterly", agency: "Oregon Employment Department" },
+      { form: "Quarterly UI Wage Detail Reporting (Form 132)", freq: "Quarterly", agency: "Oregon Employment Department" },
+      { form: "Quarterly Withholding Filing (Schedule B)", freq: "Quarterly", agency: "Oregon Employment Department" },
+      { form: '<span class="special-tag">TRANSIT</span> State Transit Tax Payment', freq: "Quarterly", agency: "Oregon Department of Revenue" },
+      { form: '<span class="special-tag">WBF</span> Worker\'s Benefit Fund Assessment Payment', freq: "Quarterly", agency: "Oregon Department of Revenue" },
+      { form: "New Hire Report", freq: "As needed", agency: "Oregon Department of Justice" }
+    ]
+  },
+  {
+    name: "Pennsylvania",
+    abbr: "PA",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "PA Department of Revenue" },
+      { form: "Employer Quarterly Return of Withholding Tax (PA-W3)", freq: "Quarterly", agency: "PA Department of Revenue" },
+      { form: "W-2 Transmittal Annual Reconciliation (REV-1667)", freq: "Annually", agency: "PA Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "PA Department of Revenue" },
+      { form: "Employer's Quarterly Wage and Tax Information", freq: "Quarterly", agency: "Dept of Labor and Industry" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Labor and Industry" }
+    ]
+  },
+  {
+    name: "Rhode Island",
+    abbr: "RI",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "RI Department of Revenue" },
+      { form: "Employer's Quarterly Tax Return (RI-941)", freq: "Quarterly", agency: "RI Department of Revenue" },
+      { form: "Reconciliation of Personal Income Tax Withheld (RI W-3)", freq: "Annually", agency: "RI Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "RI Department of Revenue" },
+      { form: "Quarterly Tax and Wage Report (TX-17)", freq: "Quarterly", agency: "RI Division of Taxation" },
+      { form: "New Hire Report", freq: "As needed", agency: "State Directory of New Hires" }
+    ]
+  },
+  {
+    name: "South Carolina",
+    abbr: "SC",
+    forms: [
+      { form: "Withholding Tax Payment", freq: "Per pay run", agency: "SC Department of Revenue" },
+      { form: "Withholding Tax Quarterly Return", freq: "Quarterly", agency: "SC Department of Revenue" },
+      { form: "Annual Withholding Tax Report", freq: "Annually", agency: "SC Department of Revenue" },
+      { form: "W-2 Reporting", freq: "Annually", agency: "SC Department of Revenue" },
+      { form: "Quarterly UI Contribution Report", freq: "Quarterly", agency: "Dept of Employment and Workforce" },
+      { form: "Quarterly UI Wage Report", freq: "Quarterly", agency: "Dept of Employment and Workforce" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Social Services" }
+    ]
+  },
+  {
+    name: "South Dakota",
+    abbr: "SD",
+    note: "South Dakota has no state income tax — only unemployment insurance forms are filed.",
+    forms: [
+      { form: "Employer's Quarterly Contribution, Investment Fee, and Wage Report (Form 21)", freq: "Quarterly", agency: "Dept of Labor and Regulation" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Labor and Regulation" },
+      { form: "New Hire Report (SD EForm 0778)", freq: "As needed", agency: "Dept of Labor and Regulation" }
+    ]
+  },
+  {
+    name: "Tennessee",
+    abbr: "TN",
+    note: "Tennessee has no state income tax on wages — only unemployment insurance forms are filed.",
+    forms: [
+      { form: "Premium Report (LB-0456)", freq: "Quarterly", agency: "Dept of Labor & Workforce Development" },
+      { form: "Wage Report (LB-0851)", freq: "Quarterly", agency: "Dept of Labor & Workforce Development" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Labor & Workforce Development" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Labor & Workforce Development" }
+    ]
+  },
+  {
+    name: "Texas",
+    abbr: "TX",
+    note: "Texas has no state income tax — only unemployment insurance forms are filed.",
+    forms: [
+      { form: "Employer's Quarterly Report (C-3)", freq: "Quarterly", agency: "Texas Workforce Commission" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Texas Workforce Commission" },
+      { form: "New Hire Report", freq: "As needed", agency: "Child Support Division" }
+    ]
+  },
+  {
+    name: "Utah",
+    abbr: "UT",
+    forms: [
+      { form: "Withholding Tax Payment (TC-941PC)", freq: "Per pay run", agency: "Utah State Tax Commission" },
+      { form: "Withholding Tax Filing (TC-941)", freq: "Quarterly", agency: "Utah State Tax Commission" },
+      { form: "State W-2 Reporting", freq: "Annually", agency: "Utah State Tax Commission" },
+      { form: "UI Quarterly Wage List and Contribution Report", freq: "Quarterly", agency: "Dept of Workforce Services" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Workforce Services" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Workforce Services" }
+    ]
+  },
+  {
+    name: "Vermont",
+    abbr: "VT",
+    forms: [
+      { form: "Withholding Tax Payment (VT WHT-430)", freq: "Per pay run", agency: "Vermont Department of Taxes" },
+      { form: "Quarterly Withholding Reconciliation (VT WHT-436)", freq: "Quarterly", agency: "Vermont Department of Taxes" },
+      { form: '<span class="special-tag">HCC</span> Health Care Contribution Tax Payment (VT WHT-430)', freq: "Quarterly", agency: "Vermont Department of Taxes" },
+      { form: "Annual Withholding Reconciliation (VT WHT-434)", freq: "Annually", agency: "Vermont Department of Taxes" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Vermont Department of Taxes" },
+      { form: "Quarterly Wage and Contribution Report (VT C-101)", freq: "Quarterly", agency: "Vermont Department of Labor" },
+      { form: "New Hire Report", freq: "As needed", agency: "Vermont Department of Labor" }
+    ]
+  },
+  {
+    name: "Virginia",
+    abbr: "VA",
+    forms: [
+      { form: "Employer's Semi-Weekly Payment Voucher (VA-15)", freq: "Per pay run", agency: "Department of Taxation" },
+      { form: "Employer's Return of Income Tax Withheld (VA-5)", freq: "Monthly/Quarterly", agency: "Department of Taxation" },
+      { form: "Employer's Quarterly Reconciliation (VA-16)", freq: "Quarterly", agency: "Department of Taxation" },
+      { form: "Employer's Annual Summary (VA-6)", freq: "Annually", agency: "Department of Taxation" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Department of Taxation" },
+      { form: "Employer's Quarterly Tax Report (VEC FC-20)", freq: "Quarterly", agency: "Employment Commission (VEC)" },
+      { form: "Employer's Quarterly Payroll Report (VEC FC-21)", freq: "Quarterly", agency: "Employment Commission (VEC)" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Employment Commission (VEC)" },
+      { form: "New Hire Report", freq: "As needed", agency: "New Hire Reporting Commission" }
+    ]
+  },
+  {
+    name: "Washington",
+    abbr: "WA",
+    note: "Washington has no state income tax. Square Payroll files UI, Paid Family & Medical Leave, and Workers' Comp.",
+    forms: [
+      { form: "UI Tax and Wage Report (5208A & 5208B)", freq: "Quarterly", agency: "Employment Security Department (ESD)" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Employment Security Department (ESD)" },
+      { form: '<span class="special-tag">PFML</span> Paid Family and Medical Leave', freq: "Quarterly", agency: "Employment Security Department (ESD)" },
+      { form: '<span class="special-tag">WC</span> Workers\' Comp Employer\'s Quarterly Report (F212-055-000)', freq: "Quarterly", agency: "Dept of Labor & Industries (L&I)" },
+      { form: '<span class="special-tag">WC</span> Workers\' Compensation Premium Payment', freq: "Quarterly", agency: "Dept of Labor & Industries (L&I)" },
+      { form: "New Hire Report", freq: "As needed", agency: "Dept of Social and Health Services" }
+    ]
+  },
+  {
+    name: "West Virginia",
+    abbr: "WV",
+    forms: [
+      { form: "Employer's Income Tax Withheld (IT-101V)", freq: "Per pay run", agency: "WV State Tax Department" },
+      { form: "Withholding Year End Reconciliation (IT-103)", freq: "Annually", agency: "WV State Tax Department" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "WV State Tax Department" },
+      { form: "Quarterly Wage and Contribution Report (WVUC-A-154)", freq: "Quarterly", agency: "WorkForce West Virginia" },
+      { form: "New Hire Report", freq: "As needed", agency: "WV New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "Wisconsin",
+    abbr: "WI",
+    forms: [
+      { form: "Withholding Tax Deposit Report (WT-6)", freq: "Per pay run", agency: "Department of Revenue" },
+      { form: "Employer's Annual Reconciliation (WT-7)", freq: "Annually", agency: "Department of Revenue" },
+      { form: "Wage and Tax Statement (W-2)", freq: "Annually", agency: "Department of Revenue" },
+      { form: "Quarterly Contribution Report (UCT-101)", freq: "Quarterly", agency: "Dept of Workforce Development" },
+      { form: "Quarterly Wage Report (UC-7823)", freq: "Quarterly", agency: "Dept of Workforce Development" },
+      { form: "Unemployment Insurance Tax Payment", freq: "Quarterly", agency: "Dept of Workforce Development" },
+      { form: "New Hire Report (WT-4)", freq: "As needed", agency: "New Hire Reporting Center" }
+    ]
+  },
+  {
+    name: "Wyoming",
+    abbr: "WY",
+    note: "Wyoming has no state income tax — only unemployment insurance and workers' comp forms are filed.",
+    forms: [
+      { form: "Quarterly UI/WC Summary Report & Employee Wage Listing", freq: "Quarterly", agency: "Dept of Workforce Services" },
+      { form: "New Hire Report", freq: "As needed", agency: "Wyoming New Hire Reporting Center" }
+    ]
+  }
+];
+
+function getFreqClass(freq) {
+  const f = freq.toLowerCase();
+  if (f.includes('pay run') || f.includes('semi-weekly')) return 'freq-run';
+  if (f.includes('monthly') && !f.includes('quarterly')) return 'freq-monthly';
+  if (f.includes('quarterly') || f.includes('monthly/quarterly')) return 'freq-quarterly';
+  if (f.includes('annual')) return 'freq-annually';
+  return 'freq-asneeded';
+}
+
+function renderStates() {
+  const toc = document.getElementById('toc');
+  const container = document.getElementById('statesContainer');
+
+  statesData.forEach((state, idx) => {
+    // TOC link
+    const a = document.createElement('a');
+    a.href = '#state-' + idx;
+    a.textContent = state.abbr;
+    a.title = state.name;
+    a.dataset.state = state.name.toLowerCase();
+    toc.appendChild(a);
+
+    // State section
+    const section = document.createElement('div');
+    section.className = 'state-section';
+    section.id = 'state-' + idx;
+    section.dataset.state = state.name.toLowerCase();
+    section.dataset.search = (state.name + ' ' + state.abbr + ' ' + state.forms.map(f => f.form + ' ' + f.agency).join(' ')).toLowerCase();
+
+    let html = `<div class="state-header" onclick="toggleState(this)">
+      <h2>${state.name} <span style="color:var(--sq-muted);font-size:0.85rem;font-weight:400">(${state.abbr})</span></h2>
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="badge">${state.forms.length} form${state.forms.length > 1 ? 's' : ''}</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="state-body">`;
+
+    if (state.note) {
+      html += `<div class="state-note">ℹ️ ${state.note}</div>`;
+    }
+
+    html += `<table><thead><tr><th style="width:45%">Form</th><th style="width:20%">Frequency</th><th style="width:35%">Agency</th></tr></thead><tbody>`;
+    state.forms.forEach(f => {
+      html += `<tr><td>${f.form}</td><td><span class="freq-badge ${getFreqClass(f.freq)}">${f.freq}</span></td><td>${f.agency}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+
+    section.innerHTML = html;
+    container.appendChild(section);
+  });
+}
+
+function toggleState(header) {
+  header.classList.toggle('open');
+  header.nextElementSibling.classList.toggle('open');
+}
+
+function filterStates() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const sections = document.querySelectorAll('.state-section[data-search]');
+  const tocLinks = document.querySelectorAll('.toc a');
+
+  sections.forEach((section, idx) => {
+    const match = !query || section.dataset.search.includes(query);
+    section.classList.toggle('hidden', !match);
+    if (tocLinks[idx]) tocLinks[idx].classList.toggle('hidden', !match);
+    // Auto-expand if searching
+    if (match && query) {
+      section.querySelector('.state-header').classList.add('open');
+      section.querySelector('.state-body').classList.add('open');
+    } else if (!query) {
+      section.querySelector('.state-header').classList.remove('open');
+      section.querySelector('.state-body').classList.remove('open');
+    }
+  });
+}
+
+renderStates();
+</script>
+</body>
+</html>

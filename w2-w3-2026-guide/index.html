@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 W-2 & W-3 Interactive Guide</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent: #ed8936;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; position: relative; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; position: relative; }
+        .hero .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.75rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .tab-btn {
+            padding: 0.7rem 1.2rem;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover { background: #edf2f7; color: var(--text); }
+        .tab-btn.active { background: var(--secondary); color: white; }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .card p { color: var(--text-light); font-size: 0.95rem; }
+
+        .card.highlight { border-left-color: var(--accent); }
+        .card.success { border-left-color: var(--success); }
+        .card.warning { border-left-color: var(--warning); }
+        .card.danger { border-left-color: var(--danger); }
+
+        /* Key Dates Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 1.2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+
+        .timeline-item .date { font-weight: 700; color: var(--secondary); font-size: 0.9rem; }
+        .timeline-item .desc { color: var(--text); margin-top: 0.3rem; }
+
+        /* Box 12 Codes Grid */
+        .codes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .code-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .code-card:hover { border-color: var(--secondary); transform: scale(1.02); }
+        .code-card .code-label {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .code-card .code-label.new-code { background: var(--accent); }
+        .code-card .code-desc { font-size: 0.9rem; color: var(--text-light); }
+
+        /* Penalty Calculator */
+        .calculator {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .calc-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .calc-row label { font-weight: 600; min-width: 200px; }
+
+        .calc-row input, .calc-row select {
+            padding: 0.6rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .calc-row input:focus, .calc-row select:focus { border-color: var(--secondary); outline: none; }
+
+        .calc-result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #ebf8ff, #e6fffa);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .calc-result .amount { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .calc-result .label { color: var(--text-light); font-size: 0.9rem; }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover { background: var(--primary); }
+
+        /* Quiz */
+        .quiz-question {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .quiz-question h4 { margin-bottom: 1rem; color: var(--primary); }
+
+        .quiz-option {
+            display: block;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover { border-color: var(--secondary); background: #ebf8ff; }
+        .quiz-option.correct { border-color: var(--success); background: #f0fff4; }
+        .quiz-option.incorrect { border-color: var(--danger); background: #fff5f5; }
+
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct { background: #f0fff4; color: #276749; }
+        .quiz-feedback.incorrect { background: #fff5f5; color: #9b2c2c; }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus { border-color: var(--secondary); outline: none; }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .stat-card .stat-number { font-size: 2rem; font-weight: 700; color: var(--secondary); }
+        .stat-card .stat-label { color: var(--text-light); font-size: 0.85rem; margin-top: 0.3rem; }
+
+        /* Accordion */
+        .accordion-item { margin-bottom: 0.5rem; }
+
+        .accordion-header {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover { background: #edf2f7; }
+        .accordion-header .arrow { transition: transform 0.3s; }
+        .accordion-header.open .arrow { transform: rotate(180deg); }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: white;
+            border-radius: 0 0 8px 8px;
+            padding: 0 1.5rem;
+        }
+
+        .accordion-body.open { max-height: 1000px; padding: 1rem 1.5rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .container { padding: 1rem; }
+            .tab-nav { gap: 0.3rem; }
+            .tab-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.3rem;
+        }
+
+        .tag-new { background: #fed7aa; color: #9c4221; }
+        .tag-important { background: #feebc8; color: #744210; }
+        .tag-deadline { background: #c6f6d5; color: #276749; }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>📋 2026 W-2 & W-3 Interactive Guide</h1>
+        <p>General Instructions for Forms W-2 and W-3 (Including W-2AS, W-2CM, W-2GU, W-2VI, W-3SS, W-2c, and W-3c)</p>
+        <span class="badge">🆕 Updated Jan 29, 2026 • P.L. 119-21 Changes</span>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">$2,000</div>
+                <div class="stat-label">New Wage Reporting Threshold (up from $600)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">Feb 1, 2027</div>
+                <div class="stat-label">Filing Deadline with SSA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$25,000</div>
+                <div class="stat-label">Max Qualified Tips Deduction</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">$3,400</div>
+                <div class="stat-label">Health FSA Salary Reduction Limit</div>
+            </div>
+        </div>
+
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="whats-new">🆕 What's New</button>
+            <button class="tab-btn" data-tab="deadlines">📅 Key Dates</button>
+            <button class="tab-btn" data-tab="box12">📦 Box 12 Codes</button>
+            <button class="tab-btn" data-tab="penalties">⚠️ Penalties</button>
+            <button class="tab-btn" data-tab="checklist">✅ Checklist</button>
+            <button class="tab-btn" data-tab="special">📌 Special Situations</button>
+            <button class="tab-btn" data-tab="quiz">🧠 Quiz</button>
+            <button class="tab-btn" data-tab="sample-forms">📄 Sample Forms</button>
+        </div>
+
+        <!-- WHAT'S NEW TAB -->
+        <div class="tab-content active" id="whats-new">
+            <h2 style="margin-bottom: 1.5rem;">What's New for 2026</h2>
+
+            <div class="card highlight">
+                <h3><span class="tag tag-new">NEW</span> Wage Reporting Threshold Increased</h3>
+                <p>P.L. 119-21 increases the wage reporting threshold from <strong>$600 to $2,000</strong> if no federal income, social security, or Medicare tax was withheld. This threshold will be adjusted for inflation each calendar year after 2026.</p>
+            </div>
+
+            <div class="card highlight">
+                <h3><span class="tag tag-new">NEW</span> Deduction for Qualified Tips</h3>
+                <p>For tax years 2025–2028, employees can deduct up to <strong>$25,000</strong> of qualified tips received in customary tipping occupations. New Box 12 Code <strong>TP</strong> reports total cash tips. New <strong>Box 14b</strong> reports Treasury Tipped Occupation Code(s).</p>
+            </div>
+
+            <div class="card highlight">
+                <h3><span class="tag tag-new">NEW</span> Deduction for Qualified Overtime</h3>
+                <p>Employees can deduct up to <strong>$12,500</strong> ($25,000 if MFJ) in qualified overtime compensation. New Box 12 Code <strong>TT</strong> reports total qualified overtime compensation. Applies to overtime required under FLSA Section 7.</p>
+            </div>
+
+            <div class="card highlight">
+                <h3><span class="tag tag-new">NEW</span> Employer Contributions to Trump Accounts</h3>
+                <p>Beginning July 4, 2026, employers may contribute up to <strong>$2,500/year</strong> to a Trump account (new type of traditional IRA for children under 18). Annual contribution limit is $5,000. New Box 12 Code <strong>TA</strong> for reporting.</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="tag tag-important">REVISED</span> Box 14 Split into 14a and 14b</h3>
+                <p>Box 14 has been split: <strong>Box 14a</strong> (formerly "Other") and new <strong>Box 14b</strong> for Treasury Tipped Occupation Code(s). Box 9 was reduced in size to accommodate additional entries in Box 14a.</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="tag tag-important">UPDATED</span> State PFML Act Reporting</h3>
+                <p>The Paid Family and Medical Leave Act provides wage replacement for workers taking time off for nonoccupational injuries/illnesses. Employee contributions and employer voluntary payments must be included as wages on Form W-2. See Rev. Rul. 2025-4 and Notice 2026-6.</p>
+            </div>
+
+            <div class="card warning">
+                <h3><span class="tag tag-important">INCREASED</span> Penalties</h3>
+                <p>Failure to file and failure to furnish penalties have increased due to inflation adjustments. Higher amounts apply to returns required to be filed after December 31, 2026.</p>
+            </div>
+        </div>
+
+        <!-- KEY DATES TAB -->
+        <div class="tab-content" id="deadlines">
+            <h2 style="margin-bottom: 1.5rem;">Key Dates & Deadlines</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="date">December 31, 2026</div>
+                    <div class="desc">End of tax year 2026. Last day for wage payments to be included in 2026 Forms W-2.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">February 1, 2027</div>
+                    <div class="desc"><strong>Filing Deadline:</strong> File Forms W-2, W-2AS, W-2CM, W-2GU, W-2VI, W-3, and W-3SS with the SSA (paper or electronic).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">February 1, 2027</div>
+                    <div class="desc"><strong>Furnish to Employees:</strong> Provide Copies B, C, and 2 of Form W-2 to employees.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">45 Days Before Due Date</div>
+                    <div class="desc">Submit Form 8508 (Waiver from E-Filing) if needed — at least 45 days before the filing due date.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">30-Day Extension</div>
+                    <div class="desc">Only ONE 30-day extension available via Form 8809. Granted only for extraordinary circumstances or catastrophe.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">15-Day Extension (Furnishing)</div>
+                    <div class="desc">Extension to furnish W-2 to employees via Form 15397. Generally no more than 15 days (up to 30 if clearly shown).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="date">July 4, 2026</div>
+                    <div class="desc"><strong>Trump Account Contributions Begin:</strong> Employers may start contributing to Trump accounts for employees/dependents.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOX 12 CODES TAB -->
+        <div class="tab-content" id="box12">
+            <h2 style="margin-bottom: 1rem;">Box 12 Codes Reference</h2>
+            <div class="search-box">
+                <input type="text" id="code-search" placeholder="Search codes (e.g., 'Roth', 'HSA', 'tips')..." oninput="filterCodes()">
+            </div>
+            <div class="codes-grid" id="codes-container">
+                <div class="code-card" data-keywords="tips cash new">
+                    <span class="code-label new-code">TP 🆕</span>
+                    <div class="code-desc">Total amount of cash tips reported to the employer</div>
+                </div>
+                <div class="code-card" data-keywords="overtime new qualified">
+                    <span class="code-label new-code">TT 🆕</span>
+                    <div class="code-desc">Total amount of qualified overtime compensation</div>
+                </div>
+                <div class="code-card" data-keywords="trump account employer contribution new">
+                    <span class="code-label new-code">TA 🆕</span>
+                    <div class="code-desc">Employer contributions under a section 128 Trump account contribution program</div>
+                </div>
+                <div class="code-card" data-keywords="uncollected social security gtl group term life">
+                    <span class="code-label">A</span>
+                    <div class="code-desc">Uncollected social security or RRTA tax on tips</div>
+                </div>
+                <div class="code-card" data-keywords="uncollected medicare gtl group term life">
+                    <span class="code-label">B</span>
+                    <div class="code-desc">Uncollected Medicare tax on tips</div>
+                </div>
+                <div class="code-card" data-keywords="group term life insurance">
+                    <span class="code-label">C</span>
+                    <div class="code-desc">Taxable cost of group-term life insurance over $50,000</div>
+                </div>
+                <div class="code-card" data-keywords="401k elective deferral">
+                    <span class="code-label">D</span>
+                    <div class="code-desc">Elective deferrals under a section 401(k) plan</div>
+                </div>
+                <div class="code-card" data-keywords="403b salary reduction">
+                    <span class="code-label">E</span>
+                    <div class="code-desc">Elective deferrals under a section 403(b) plan</div>
+                </div>
+                <div class="code-card" data-keywords="408k sep">
+                    <span class="code-label">F</span>
+                    <div class="code-desc">Elective deferrals under a section 408(k)(6) SEP plan</div>
+                </div>
+                <div class="code-card" data-keywords="457b deferred compensation">
+                    <span class="code-label">G</span>
+                    <div class="code-desc">Elective deferrals and employer contributions to section 457(b) plan</div>
+                </div>
+                <div class="code-card" data-keywords="501c18 trust">
+                    <span class="code-label">H</span>
+                    <div class="code-desc">Elective deferrals under section 501(c)(18)(D) plan</div>
+                </div>
+                <div class="code-card" data-keywords="medicaid waiver">
+                    <span class="code-label">II</span>
+                    <div class="code-desc">Medicaid waiver payments excluded from gross income</div>
+                </div>
+                <div class="code-card" data-keywords="sick pay third party">
+                    <span class="code-label">J</span>
+                    <div class="code-desc">Nontaxable sick pay</div>
+                </div>
+                <div class="code-card" data-keywords="golden parachute excise">
+                    <span class="code-label">K</span>
+                    <div class="code-desc">20% excise tax on excess golden parachute payments</div>
+                </div>
+                <div class="code-card" data-keywords="business expense reimbursement substantiated">
+                    <span class="code-label">L</span>
+                    <div class="code-desc">Substantiated employee business expense reimbursements</div>
+                </div>
+                <div class="code-card" data-keywords="uncollected social security group term life former">
+                    <span class="code-label">M</span>
+                    <div class="code-desc">Uncollected social security or RRTA tax on group-term life insurance</div>
+                </div>
+                <div class="code-card" data-keywords="uncollected medicare group term life former">
+                    <span class="code-label">N</span>
+                    <div class="code-desc">Uncollected Medicare tax on group-term life insurance</div>
+                </div>
+                <div class="code-card" data-keywords="moving expenses military">
+                    <span class="code-label">P</span>
+                    <div class="code-desc">Excludable moving expense reimbursements (military only)</div>
+                </div>
+                <div class="code-card" data-keywords="archer msa">
+                    <span class="code-label">R</span>
+                    <div class="code-desc">Employer contributions to Archer MSA</div>
+                </div>
+                <div class="code-card" data-keywords="408p simple">
+                    <span class="code-label">S</span>
+                    <div class="code-desc">Employee salary reduction contributions under section 408(p) SIMPLE</div>
+                </div>
+                <div class="code-card" data-keywords="adoption benefits">
+                    <span class="code-label">T</span>
+                    <div class="code-desc">Adoption benefits</div>
+                </div>
+                <div class="code-card" data-keywords="hsa health savings account">
+                    <span class="code-label">W</span>
+                    <div class="code-desc">Employer contributions to HSA (Health Savings Account)</div>
+                </div>
+                <div class="code-card" data-keywords="409a nonqualified deferred compensation deferrals">
+                    <span class="code-label">Y</span>
+                    <div class="code-desc">Deferrals under section 409A NQDC plan</div>
+                </div>
+                <div class="code-card" data-keywords="409a income includible">
+                    <span class="code-label">Z</span>
+                    <div class="code-desc">Income under section 409A on NQDC plan (failure to comply)</div>
+                </div>
+                <div class="code-card" data-keywords="roth 401k designated">
+                    <span class="code-label">AA</span>
+                    <div class="code-desc">Designated Roth contributions under section 401(k)</div>
+                </div>
+                <div class="code-card" data-keywords="roth 403b designated">
+                    <span class="code-label">BB</span>
+                    <div class="code-desc">Designated Roth contributions under section 403(b)</div>
+                </div>
+                <div class="code-card" data-keywords="health coverage cost employer sponsored">
+                    <span class="code-label">DD</span>
+                    <div class="code-desc">Cost of employer-sponsored health coverage</div>
+                </div>
+                <div class="code-card" data-keywords="roth 457b governmental designated">
+                    <span class="code-label">EE</span>
+                    <div class="code-desc">Designated Roth contributions under governmental 457(b)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PENALTIES TAB -->
+        <div class="tab-content" id="penalties">
+            <h2 style="margin-bottom: 1.5rem;">Penalty Calculator & Info</h2>
+            <div class="card danger">
+                <h3>⚠️ Penalties Have Increased for 2026</h3>
+                <p>Higher penalty amounts apply to returns required to be filed after December 31, 2026, due to inflation adjustments. Penalties apply for failure to file correct information returns and failure to furnish correct payee statements.</p>
+            </div>
+
+            <div class="calculator">
+                <h3 style="margin-bottom: 1rem;">💰 Estimate Your Potential Penalty</h3>
+                <div class="calc-row">
+                    <label>Number of late/incorrect W-2s:</label>
+                    <input type="number" id="num-forms" value="1" min="1" max="10000">
+                </div>
+                <div class="calc-row">
+                    <label>How late was the filing?</label>
+                    <select id="late-period">
+                        <option value="60">Within 30 days of due date ($60/form)</option>
+                        <option value="130">More than 30 days late, by Aug 1 ($130/form)</option>
+                        <option value="330">After Aug 1 or not filed ($330/form)</option>
+                        <option value="660">Intentional disregard ($660/form)</option>
+                    </select>
+                </div>
+                <div class="calc-row">
+                    <label>Business size:</label>
+                    <select id="biz-size">
+                        <option value="small">Small (≤$5M gross receipts)</option>
+                        <option value="large">Large (>$5M gross receipts)</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="calculatePenalty()">Calculate Penalty</button>
+                <div class="calc-result" id="penalty-result" style="display:none;">
+                    <div class="label">Estimated Total Penalty</div>
+                    <div class="amount" id="penalty-amount">$0</div>
+                    <div class="label" id="penalty-note" style="margin-top:0.5rem;"></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 1.5rem;">
+                <h3>Maximum Penalty Caps (Small Business ≤$5M)</h3>
+                <p>• Within 30 days: <strong>$232,500 max</strong><br>
+                • By August 1: <strong>$582,500 max</strong><br>
+                • After August 1: <strong>$1,261,000 max</strong><br>
+                • Intentional disregard: <strong>No cap</strong></p>
+            </div>
+        </div>
+
+        <!-- CHECKLIST TAB -->
+        <div class="tab-content" id="checklist">
+            <h2 style="margin-bottom: 1rem;">W-2 Filing Checklist</h2>
+            <p style="color: var(--text-light); margin-bottom: 1rem;">Track your progress for filing 2026 Forms W-2 and W-3.</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="progress-text" style="text-align: center; font-size: 0.9rem; color: var(--text-light); margin-bottom: 1.5rem;">0 of 12 completed</p>
+
+            <div id="checklist-container">
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Verify all employee SSNs are correct (use SSA's verification service)</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Confirm employer EIN matches Form 941/943/944</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Reconcile total wages with quarterly returns (Forms 941)</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Report new Box 12 codes: TP (tips), TT (overtime), TA (Trump accounts) if applicable</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Split Box 14 into 14a (Other) and 14b (Treasury Tipped Occupation Codes)</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Include cost of employer-sponsored health coverage (Code DD) in Box 12</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Verify $2,000 wage reporting threshold (previously $600)</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Check Box 13 Retirement Plan checkbox using decision chart</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Determine e-filing requirement (10+ total information returns = must e-file)</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Register/update BSO credentials (allow 2+ weeks for new registration)</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>File Copy A with SSA by February 1, 2027</span></div>
+                <div class="checklist-item"><input type="checkbox" onchange="updateProgress()"><span>Furnish Copies B, C, and 2 to employees by February 1, 2027</span></div>
+            </div>
+        </div>
+
+        <!-- SPECIAL SITUATIONS TAB -->
+        <div class="tab-content" id="special">
+            <h2 style="margin-bottom: 1.5rem;">Special Reporting Situations</h2>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    👶 Adoption Benefits <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Amounts paid for qualified adoption expenses under an adoption assistance program are <strong>not subject to federal income tax withholding</strong> and not reportable in Box 1. However, they ARE subject to social security, Medicare, and railroad retirement taxes — report in Boxes 3 and 5. Report total amount (including amounts over $17,670 exclusion) in Box 12 with <strong>Code T</strong>.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    ⛪ Clergy and Religious Workers <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>For certain members of clergy not subject to social security/Medicare as employees, leave Boxes 3 and 5 <strong>blank</strong>. You may include a minister's parsonage and/or utilities allowance in Box 14a. See Pub. 517 for details.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    💀 Deceased Employee's Wages <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p><strong>Payment in year of death:</strong> Withhold SS/Medicare taxes. Report in Boxes 3, 4, 5, 6 (NOT Box 1). Also file Form 1099-MISC to the estate/beneficiary.<br><br><strong>Payment after year of death:</strong> Do NOT report on W-2. No SS/Medicare withholding. File Form 1099-MISC only.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    🎖️ Military Differential Pay <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p><strong>Active duty >30 days:</strong> Subject to income tax withholding only. Report in Box 1 and Box 2. NOT subject to SS, Medicare, or unemployment taxes.<br><br><strong>Active duty ≤30 days:</strong> Subject to all taxes. Report in Boxes 1, 3, and 5.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    🏥 Health Savings Account (HSA) <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Employer contributions (including employee contributions through cafeteria plan) to an HSA are reported in Box 12 with <strong>Code W</strong>. If excludable from income, they are NOT subject to income tax withholding, SS, Medicare, or FUTA. If NOT excludable, also report in Boxes 1, 3, and 5.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    🏠 Group-Term Life Insurance <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Include in Boxes 1, 3, and 5 the cost of group-term life insurance <strong>over $50,000</strong> coverage, reduced by employee payments. Report in Box 12 with <strong>Code C</strong>. Withhold SS/Medicare but NOT federal income tax. For former employees, report uncollected SS tax with Code M and uncollected Medicare with Code N.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    🗳️ Election Workers <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Report on Form W-2 payments of <strong>$2,000 or more</strong> to election workers for services in state, county, and municipal elections. File W-2 for payments under $2,000 only if SS/Medicare taxes were withheld under a section 218 agreement. Do NOT use Form 1099-MISC for election worker payments.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    🌾 Foreign Agricultural Workers (H-2A) <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Report compensation of <strong>$2,000+</strong> to H-2A visa workers on Form W-2 (if valid TIN provided) or Form 1099-MISC (if no valid TIN). Leave Boxes 3 and 5 blank. Generally no federal income tax withholding unless worker and employer agree (requires W-4).</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    🏠 Roth Contributions (401k/403b/457b) <span class="arrow">▼</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Designated Roth contributions are subject to federal income tax withholding and SS/Medicare. Report in Boxes 1, 3, and 5. Use Box 12 codes:<br>• <strong>Code AA</strong> — 401(k) Roth<br>• <strong>Code BB</strong> — 403(b) Roth<br>• <strong>Code EE</strong> — Governmental 457(b) Roth</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div class="tab-content" id="quiz">
+            <h2 style="margin-bottom: 1rem;">🧠 Test Your W-2 Knowledge</h2>
+            <p style="color: var(--text-light); margin-bottom: 0.5rem;">See how well you know the 2026 W-2 & W-3 instructions! 15 questions covering key changes and rules.</p>
+            <div style="background: white; border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <span style="font-weight: 700; color: var(--primary);">Score:</span>
+                <span id="quiz-score" style="font-size: 1.3rem; font-weight: 700; color: var(--secondary);">0 / 15</span>
+                <div class="progress-bar" style="flex: 1; min-width: 150px; margin: 0;">
+                    <div class="progress-fill" id="quiz-progress" style="width: 0%;"></div>
+                </div>
+                <button class="btn" onclick="resetQuiz()" style="padding: 0.5rem 1rem; font-size: 0.85rem;">🔄 Reset</button>
+            </div>
+
+            <div class="quiz-question" id="q1">
+                <h4>1. What is the new wage reporting threshold for 2026?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q1', false)">A) $600</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q1', true)">B) $2,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q1', false)">C) $1,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q1', false)">D) $5,000</div>
+                <div class="quiz-feedback correct" id="q1-correct">✅ Correct! P.L. 119-21 increased the threshold from $600 to $2,000 for wages paid after calendar year 2025.</div>
+                <div class="quiz-feedback incorrect" id="q1-incorrect">❌ Incorrect. The new threshold is $2,000 (increased from $600 by P.L. 119-21).</div>
+            </div>
+
+            <div class="quiz-question" id="q2">
+                <h4>2. What new Box 12 code reports qualified overtime compensation?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q2', false)">A) Code TP</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q2', false)">B) Code TA</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q2', true)">C) Code TT</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q2', false)">D) Code OT</div>
+                <div class="quiz-feedback correct" id="q2-correct">✅ Correct! Code TT reports total qualified overtime compensation.</div>
+                <div class="quiz-feedback incorrect" id="q2-incorrect">❌ Incorrect. Code TT is used for qualified overtime. Code TP is for tips, and Code TA is for Trump account contributions.</div>
+            </div>
+
+            <div class="quiz-question" id="q3">
+                <h4>3. What is the deadline for filing 2026 Forms W-2 with the SSA?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q3', true)">A) February 1, 2027</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q3', false)">B) January 31, 2027</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q3', false)">C) March 31, 2027</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q3', false)">D) April 15, 2027</div>
+                <div class="quiz-feedback correct" id="q3-correct">✅ Correct! The due date is February 1, 2027, whether filing on paper or electronically.</div>
+                <div class="quiz-feedback incorrect" id="q3-incorrect">❌ Incorrect. The filing deadline is February 1, 2027.</div>
+            </div>
+
+            <div class="quiz-question" id="q4">
+                <h4>4. How many total information returns trigger the e-filing requirement?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q4', false)">A) 250</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q4', false)">B) 50</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q4', true)">C) 10</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q4', false)">D) 100</div>
+                <div class="quiz-feedback correct" id="q4-correct">✅ Correct! If you must file at least 10 information returns (all types combined), you must e-file them all.</div>
+                <div class="quiz-feedback incorrect" id="q4-incorrect">❌ Incorrect. The threshold is 10 total information returns (combining all types).</div>
+            </div>
+
+            <div class="quiz-question" id="q5">
+                <h4>5. What is the maximum qualified tips deduction for an employee?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q5', false)">A) $12,500</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q5', true)">B) $25,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q5', false)">C) $50,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q5', false)">D) $10,000</div>
+                <div class="quiz-feedback correct" id="q5-correct">✅ Correct! Employees can deduct up to $25,000 of qualified tips.</div>
+                <div class="quiz-feedback incorrect" id="q5-incorrect">❌ Incorrect. The max deduction for qualified tips is $25,000. ($12,500 is the overtime deduction limit.)</div>
+            </div>
+
+            <div class="quiz-question" id="q6">
+                <h4>6. What is the 2026 Health FSA salary reduction contribution limit?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q6', false)">A) $3,050</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q6', false)">B) $3,200</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q6', true)">C) $3,400</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q6', false)">D) $2,850</div>
+                <div class="quiz-feedback correct" id="q6-correct">✅ Correct! For plan year 2026, the health FSA limit is $3,400 (not including carryover up to $680).</div>
+                <div class="quiz-feedback incorrect" id="q6-incorrect">❌ Incorrect. The 2026 limit is $3,400.</div>
+            </div>
+
+            <div class="quiz-question" id="q7">
+                <h4>7. What is the 2026 maximum social security wage base?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q7', false)">A) $160,200</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q7', false)">B) $168,600</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q7', true)">C) $184,500</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q7', false)">D) $176,100</div>
+                <div class="quiz-feedback correct" id="q7-correct">✅ Correct! The 2026 social security wage base is $184,500. The total of boxes 3 and 7 cannot exceed this amount.</div>
+                <div class="quiz-feedback incorrect" id="q7-incorrect">❌ Incorrect. The 2026 maximum social security wage base is $184,500.</div>
+            </div>
+
+            <div class="quiz-question" id="q8">
+                <h4>8. At what income threshold must employers begin withholding Additional Medicare Tax?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q8', false)">A) $125,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q8', true)">B) $200,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q8', false)">C) $250,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q8', false)">D) $150,000</div>
+                <div class="quiz-feedback correct" id="q8-correct">✅ Correct! Employers must begin withholding the 0.9% Additional Medicare Tax when wages exceed $200,000 in a calendar year.</div>
+                <div class="quiz-feedback incorrect" id="q8-incorrect">❌ Incorrect. The withholding threshold is $200,000 (regardless of filing status).</div>
+            </div>
+
+            <div class="quiz-question" id="q9">
+                <h4>9. What is the penalty per Form W-2 for intentional disregard of filing requirements?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q9', false)">A) $330 per form</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q9', false)">B) $500 per form</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q9', true)">C) At least $690 per form, no maximum</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q9', false)">D) $1,000 per form, capped at $3M</div>
+                <div class="quiz-feedback correct" id="q9-correct">✅ Correct! Intentional disregard carries a penalty of at least $690 per Form W-2 with NO maximum cap.</div>
+                <div class="quiz-feedback incorrect" id="q9-incorrect">❌ Incorrect. For intentional disregard, the penalty is at least $690 per form with no maximum penalty.</div>
+            </div>
+
+            <div class="quiz-question" id="q10">
+                <h4>10. Which Box 12 code reports employer contributions to an HSA?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q10', false)">A) Code R</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q10', true)">B) Code W</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q10', false)">C) Code DD</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q10', false)">D) Code H</div>
+                <div class="quiz-feedback correct" id="q10-correct">✅ Correct! Code W is used for employer contributions (including employee contributions through a cafeteria plan) to an HSA.</div>
+                <div class="quiz-feedback incorrect" id="q10-incorrect">❌ Incorrect. Code W is for HSA contributions. Code R is for Archer MSA, Code DD is for health coverage cost.</div>
+            </div>
+
+            <div class="quiz-question" id="q11">
+                <h4>11. When an employee dies and payment is made in the same year of death, how is the accrued pay reported?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q11', false)">A) Report in Box 1 only</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q11', true)">B) Report in Boxes 3 and 5 (NOT Box 1), plus Form 1099-MISC</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q11', false)">C) Report only on Form 1099-MISC</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q11', false)">D) Do not report anywhere until the following year</div>
+                <div class="quiz-feedback correct" id="q11-correct">✅ Correct! Payment made in the year of death goes in Boxes 3, 4, 5, and 6 (NOT Box 1) on the W-2, plus a Form 1099-MISC to the estate/beneficiary.</div>
+                <div class="quiz-feedback incorrect" id="q11-incorrect">❌ Incorrect. Accrued wages paid in the year of death are reported in Boxes 3 and 5 (for SS/Medicare) but NOT in Box 1. Also file Form 1099-MISC.</div>
+            </div>
+
+            <div class="quiz-question" id="q12">
+                <h4>12. How much can employers contribute annually to a Trump account starting July 4, 2026?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q12', false)">A) $1,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q12', true)">B) $2,500</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q12', false)">C) $5,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q12', false)">D) $3,500</div>
+                <div class="quiz-feedback correct" id="q12-correct">✅ Correct! Employers may contribute up to $2,500/year to a Trump account. The total annual contribution limit (including all sources) is $5,000.</div>
+                <div class="quiz-feedback incorrect" id="q12-incorrect">❌ Incorrect. The employer contribution limit is $2,500/year. The total annual limit from all sources is $5,000.</div>
+            </div>
+
+            <div class="quiz-question" id="q13">
+                <h4>13. What is the maximum social security tax that can be withheld from an employee in 2026?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q13', false)">A) $9,932.40</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q13', false)">B) $10,453.20</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q13', true)">C) $11,439.00</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q13', false)">D) $12,090.00</div>
+                <div class="quiz-feedback correct" id="q13-correct">✅ Correct! $184,500 × 6.2% = $11,439. This is the maximum employee social security tax for 2026.</div>
+                <div class="quiz-feedback incorrect" id="q13-incorrect">❌ Incorrect. The max is $11,439 ($184,500 wage base × 6.2% tax rate).</div>
+            </div>
+
+            <div class="quiz-question" id="q14">
+                <h4>14. Which code reports designated Roth contributions under a 403(b) plan?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q14', false)">A) Code AA</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q14', true)">B) Code BB</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q14', false)">C) Code EE</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q14', false)">D) Code E</div>
+                <div class="quiz-feedback correct" id="q14-correct">✅ Correct! Code BB is for designated Roth contributions under a 403(b) plan. Code AA is for 401(k) Roth, Code EE is for governmental 457(b) Roth, and Code E is for regular 403(b) elective deferrals.</div>
+                <div class="quiz-feedback incorrect" id="q14-incorrect">❌ Incorrect. Code BB = 403(b) Roth. Code AA = 401(k) Roth. Code EE = 457(b) Roth. Code E = regular 403(b) deferrals.</div>
+            </div>
+
+            <div class="quiz-question" id="q15">
+                <h4>15. What is the maximum qualified overtime deduction for a married filing jointly taxpayer?</h4>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q15', false)">A) $12,500</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q15', true)">B) $25,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q15', false)">C) $50,000</div>
+                <div class="quiz-option" onclick="checkAnswer(this, 'q15', false)">D) $37,500</div>
+                <div class="quiz-feedback correct" id="q15-correct">✅ Correct! The qualified overtime deduction limit is $12,500 for most filers, but doubles to $25,000 for married filing jointly.</div>
+                <div class="quiz-feedback incorrect" id="q15-incorrect">❌ Incorrect. MFJ taxpayers can deduct up to $25,000 in qualified overtime ($12,500 for other filers).</div>
+            </div>
+
+            <div id="quiz-final" style="display:none; background: linear-gradient(135deg, #ebf8ff, #e6fffa); border-radius: 12px; padding: 2rem; text-align: center; margin-top: 1.5rem;">
+                <h3 id="quiz-final-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></h3>
+                <p id="quiz-final-msg" style="color: var(--text-light); font-size: 1.1rem;"></p>
+            </div>
+        </div>
+    </div>
+
+        <!-- SAMPLE FORMS TAB -->
+        <div class="tab-content" id="sample-forms">
+            <h2 style="margin-bottom: 1.5rem;">📄 Sample Forms</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Click on any form to view it full-size. These are sample forms showing how the 2026 versions look with the new fields highlighted.</p>
+
+            <div class="card highlight" style="margin-bottom: 2rem;">
+                <h3>🆕 What's Different on the 2026 Forms</h3>
+                <p>• <strong>Box 14</strong> is now split into <strong>14a</strong> (Other) and <strong>14b</strong> (Treasury Tipped Occupation Codes)<br>
+                • <strong>Box 9</strong> has been reduced in size<br>
+                • New Box 12 codes: <strong>TP</strong> (tips), <strong>TT</strong> (overtime), <strong>TA</strong> (Trump accounts)<br>
+                • New OMB Number: <strong>1545-0029</strong></p>
+            </div>
+
+            <div style="margin-bottom: 2.5rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Form W-2 — Wage and Tax Statement (2026)</h3>
+                <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;" onclick="openFullscreen('w2-sample.svg')" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='scale(1)'">
+                    <img src="w2-sample.svg" alt="Sample Form W-2 (2026)" style="width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                </div>
+                <p style="text-align: center; color: var(--text-light); font-size: 0.85rem; margin-top: 0.75rem;">👆 Click to view full-size • Copy B — To Be Filed With Employee's Federal Tax Return</p>
+            </div>
+
+            <div style="margin-bottom: 2.5rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">Form W-3 — Transmittal of Wage and Tax Statements (2026)</h3>
+                <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;" onclick="openFullscreen('w3-sample.svg')" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='scale(1)'">
+                    <img src="w3-sample.svg" alt="Sample Form W-3 (2026)" style="width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px;">
+                </div>
+                <p style="text-align: center; color: var(--text-light); font-size: 0.85rem; margin-top: 0.75rem;">👆 Click to view full-size • Transmittal sent with Copy A of all W-2s to the SSA</p>
+            </div>
+
+            <div class="card success">
+                <h3>📋 Form Copies & Their Purposes</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #e2e8f0;">
+                            <th style="text-align: left; padding: 0.5rem; font-size: 0.9rem;">Copy</th>
+                            <th style="text-align: left; padding: 0.5rem; font-size: 0.9rem;">Recipient</th>
+                            <th style="text-align: left; padding: 0.5rem; font-size: 0.9rem;">Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody style="font-size: 0.9rem;">
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 0.5rem; font-weight: 600;">Copy A</td>
+                            <td style="padding: 0.5rem;">SSA</td>
+                            <td style="padding: 0.5rem;">Filed with Social Security Administration (with W-3)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 0.5rem; font-weight: 600;">Copy B</td>
+                            <td style="padding: 0.5rem;">Employee</td>
+                            <td style="padding: 0.5rem;">Filed with employee's federal tax return</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 0.5rem; font-weight: 600;">Copy C</td>
+                            <td style="padding: 0.5rem;">Employee</td>
+                            <td style="padding: 0.5rem;">For employee's records</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 0.5rem; font-weight: 600;">Copy D</td>
+                            <td style="padding: 0.5rem;">Employer</td>
+                            <td style="padding: 0.5rem;">For employer's records</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 0.5rem; font-weight: 600;">Copy 1</td>
+                            <td style="padding: 0.5rem;">State/Local</td>
+                            <td style="padding: 0.5rem;">Filed with state, city, or local tax department</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.5rem; font-weight: 600;">Copy 2</td>
+                            <td style="padding: 0.5rem;">Employee</td>
+                            <td style="padding: 0.5rem;">Filed with employee's state, city, or local tax return</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Fullscreen Modal for Forms -->
+    <div id="form-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; cursor:pointer; overflow:auto;" onclick="closeFullscreen()">
+        <div style="position:absolute; top:15px; right:25px; color:white; font-size:2rem; font-weight:bold; cursor:pointer; z-index:10000;">✕</div>
+        <div style="display:flex; align-items:center; justify-content:center; min-height:100%; padding:2rem;">
+            <img id="modal-img" src="" style="max-width:95%; max-height:90vh; border-radius:8px; box-shadow: 0 10px 40px rgba(0,0,0,0.5);">
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-light); font-size: 0.85rem; border-top: 1px solid #e2e8f0; margin-top: 2rem;">
+        <p>Based on IRS Publication: General Instructions for Forms W-2 and W-3 (2026) • Catalog Number 25979S</p>
+        <p style="margin-top: 0.5rem;">Department of the Treasury • Internal Revenue Service • <a href="https://www.irs.gov/FormW2" style="color: var(--secondary);">IRS.gov/FormW2</a></p>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Search Box 12 Codes
+        function filterCodes() {
+            const query = document.getElementById('code-search').value.toLowerCase();
+            document.querySelectorAll('.code-card').forEach(card => {
+                const keywords = card.dataset.keywords + ' ' + card.textContent.toLowerCase();
+                card.style.display = keywords.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        // Penalty Calculator
+        function calculatePenalty() {
+            const numForms = parseInt(document.getElementById('num-forms').value) || 0;
+            const perForm = parseInt(document.getElementById('late-period').value);
+            const bizSize = document.getElementById('biz-size').value;
+
+            let total = numForms * perForm;
+            let maxCap = '';
+
+            if (bizSize === 'small') {
+                const caps = { 60: 232500, 130: 582500, 330: 1261000, 660: Infinity };
+                const cap = caps[perForm];
+                if (total > cap && cap !== Infinity) {
+                    total = cap;
+                    maxCap = `(Capped at small business maximum)`;
+                }
+            } else {
+                const caps = { 60: 664500, 130: 1993500, 330: 3987000, 660: Infinity };
+                const cap = caps[perForm];
+                if (total > cap && cap !== Infinity) {
+                    total = cap;
+                    maxCap = `(Capped at maximum)`;
+                }
+            }
+
+            if (perForm === 660) maxCap = '⚠️ No maximum cap for intentional disregard!';
+
+            document.getElementById('penalty-result').style.display = 'block';
+            document.getElementById('penalty-amount').textContent = '$' + total.toLocaleString();
+            document.getElementById('penalty-note').textContent = maxCap;
+        }
+
+        // Quiz
+        let quizScore = 0;
+        let quizAnswered = 0;
+        const totalQuestions = 15;
+
+        function checkAnswer(el, qId, isCorrect) {
+            const question = document.getElementById(qId);
+            if (question.dataset.answered) return;
+            question.dataset.answered = 'true';
+            quizAnswered++;
+
+            if (isCorrect) {
+                quizScore++;
+                el.classList.add('correct');
+                el.innerHTML = '✅ ' + el.textContent;
+                document.getElementById(qId + '-correct').classList.add('show');
+            } else {
+                el.classList.add('incorrect');
+                el.innerHTML = '❌ ' + el.textContent;
+                document.getElementById(qId + '-incorrect').classList.add('show');
+            }
+
+            // Update score display
+            document.getElementById('quiz-score').textContent = quizScore + ' / ' + totalQuestions;
+            document.getElementById('quiz-progress').style.width = Math.round((quizAnswered / totalQuestions) * 100) + '%';
+
+            // Check if quiz is complete
+            if (quizAnswered === totalQuestions) {
+                const finalDiv = document.getElementById('quiz-final');
+                finalDiv.style.display = 'block';
+                const pct = Math.round((quizScore / totalQuestions) * 100);
+                let title, msg;
+                if (pct >= 90) { title = '🏆 Outstanding!'; msg = `You scored ${quizScore}/${totalQuestions} (${pct}%). You're a W-2 expert!`; }
+                else if (pct >= 70) { title = '🌟 Great Job!'; msg = `You scored ${quizScore}/${totalQuestions} (${pct}%). Solid knowledge of the 2026 instructions!`; }
+                else if (pct >= 50) { title = '📚 Good Effort!'; msg = `You scored ${quizScore}/${totalQuestions} (${pct}%). Review the guide tabs for areas to improve.`; }
+                else { title = '💪 Keep Learning!'; msg = `You scored ${quizScore}/${totalQuestions} (${pct}%). Check out the other tabs for a refresher!`; }
+                document.getElementById('quiz-final-title').textContent = title;
+                document.getElementById('quiz-final-msg').textContent = msg;
+                finalDiv.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetQuiz() {
+            quizScore = 0;
+            quizAnswered = 0;
+            document.getElementById('quiz-score').textContent = '0 / 15';
+            document.getElementById('quiz-progress').style.width = '0%';
+            document.getElementById('quiz-final').style.display = 'none';
+            for (let i = 1; i <= totalQuestions; i++) {
+                const q = document.getElementById('q' + i);
+                if (q) {
+                    q.removeAttribute('data-answered');
+                    q.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('correct', 'incorrect');
+                        opt.innerHTML = opt.textContent.replace('✅ ', '').replace('❌ ', '');
+                    });
+                    q.querySelectorAll('.quiz-feedback').forEach(fb => fb.classList.remove('show'));
+                }
+            }
+            document.getElementById('q1').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Checklist Progress
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('#checklist-container input[type="checkbox"]');
+            const checked = document.querySelectorAll('#checklist-container input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const pct = Math.round((checked / total) * 100);
+            document.getElementById('progress-fill').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = `${checked} of ${total} completed (${pct}%)`;
+        }
+
+        // Accordion
+        function toggleAccordion(header) {
+            header.classList.toggle('open');
+            const body = header.nextElementSibling;
+            body.classList.toggle('open');
+        }
+
+        // Fullscreen form viewer
+        function openFullscreen(src) {
+            document.getElementById('modal-img').src = src;
+            document.getElementById('form-modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFullscreen() {
+            document.getElementById('form-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeFullscreen();
+        });
+    </script>
+</body>
+</html>

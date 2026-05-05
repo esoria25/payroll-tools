@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clergy and Ministers — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #7b61ff15; color: #7b61ff">Tax & Structure</span>
+      <h1>Clergy and Ministers</h1>
+      <p class="article-subtitle-page">Dual Tax Status, Housing Allowance, and SE Tax</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll fully support payroll for clergy and ministers?</h2>
+        <p><strong>Partially.</strong> Square Payroll supports per-employee exemptions from Social Security and Medicare (FICA) taxes, which can be used for ministers who are exempt from FICA. However, Square Payroll does not support the housing/parsonage allowance exclusion, clergy-specific W-2 reporting, or the unique dual tax status that treats ministers as self-employed for FICA purposes.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Ministers, priests, rabbis, and other members of the clergy have a unique tax status under IRS rules. They are generally treated as common-law employees of their church or religious organization for federal income tax withholding purposes, but as self-employed individuals for Social Security and Medicare tax purposes. This means: employers should withhold federal income tax (if the minister requests it via W-4) but should NOT withhold FICA taxes; ministers pay self-employment tax (SE tax) on their ministerial income instead; a housing/parsonage allowance can be excluded from federal income tax (but not SE tax); and the minister may apply for FICA exemption using Form 4361 if they are conscientiously opposed to public insurance.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>✅ FICA exemption IS supported.</strong> Square Payroll does support per-employee exemptions from both Social Security tax and Medicare tax. These can be enabled in the employee's tax settings (when the federal exemptions feature is available for the employer). This allows churches to correctly suppress FICA withholding for ministers who qualify. This is the most critical piece for clergy payroll.</li>
+<li><strong>No housing/parsonage allowance.</strong> Ministers can exclude a housing or parsonage allowance from federal income tax (but not SE tax). Square Payroll has no mechanism to designate a portion of compensation as a housing allowance with this split tax treatment. The housing allowance should be excluded from W-2 Box 1 but included in Box 14 — Square Payroll cannot do this.</li>
+<li><strong>No self-employment tax handling.</strong> Ministers who are exempt from FICA pay self-employment tax instead. Square Payroll does not calculate, report, or inform the minister about their SE tax obligations. The minister must handle this on their personal tax return.</li>
+<li><strong>W-2 reporting gaps.</strong> Clergy W-2s require specific handling: the housing allowance should be excluded from Box 1 but reported in Box 14; Boxes 3-6 (Social Security and Medicare) should be zero when FICA is exempt. While the FICA exemption will correctly zero out Boxes 3-6, the housing allowance reporting is not supported.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Enable FICA exemptions for the minister.</strong> Use the per-employee Social Security and Medicare tax exemption settings to suppress FICA withholding. This is the correct treatment for ministers who are treated as self-employed for FICA purposes.</li>
+<li><strong>Handle the housing allowance outside of Square Payroll.</strong> The church should designate the housing allowance amount in a written resolution before the start of the year. Since Square Payroll cannot exclude the housing allowance from Box 1 or report it in Box 14, the church will need to work with their accountant to issue corrected W-2s (W-2c) at year-end.</li>
+<li><strong>Inform the minister about SE tax obligations.</strong> Since FICA is not withheld, the minister is responsible for paying self-employment tax through quarterly estimated tax payments (Form 1040-ES). The church should make the minister aware of this obligation.</li>
+<li><strong>Consult a tax advisor experienced with clergy taxes.</strong> Clergy taxation is one of the most complex areas of individual tax law. Both the church and the minister should work with a knowledgeable tax professional.</li>
+<li><strong>Consider a clergy-specific payroll service for full support.</strong> If the church needs full clergy payroll support (including housing allowance reporting and clergy-specific W-2s), services like Clergy Financial Resources, PayrollForChurches.com, or GuideStone may be more appropriate.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> While Square Payroll can correctly exempt ministers from FICA, it cannot handle the housing/parsonage allowance exclusion. If the church provides a housing allowance, the W-2 will need to be manually corrected at year-end. Churches should not include the housing allowance as regular wages in Square Payroll, as it will be incorrectly subjected to federal income tax withholding.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What clergy-related features does Square Payroll support?</summary>
+        <ul class="check-list"><li>Per-employee Social Security tax exemption</li><li>Per-employee Medicare tax exemption</li><li>Federal income tax withholding (when minister submits W-4)</li><li>501(c)(3) business type with automatic FUTA exemption</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

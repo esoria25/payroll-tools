@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allocated Tips — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>Allocated Tips</h1>
+      <p class="article-subtitle-page">W-2 Box 8</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support allocated tips?</h2>
+        <p><strong>No.</strong> Square Payroll does not calculate or report allocated tips. W-2 Box 8 (Allocated Tips) always defaults to zero.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Large food or beverage establishments (those with more than 10 employees who worked more than 80 hours) are required by the IRS to allocate tips to employees if the total tips reported by employees fall below 8% of the establishment's gross receipts. Allocated tips are reported in W-2 Box 8 and represent the difference between the employee's reported tips and their share of 8% of gross receipts. Allocated tips are not subject to withholding but must be reported.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No tip allocation calculation.</strong> Square Payroll does not calculate whether total reported tips fall below the 8% threshold or allocate the shortfall among employees.</li>
+<li><strong>W-2 Box 8 defaults to zero.</strong> The allocated tips field in the W-2 filing format always defaults to zero.</li>
+<li><strong>No Form 8027 support.</strong> Large food/beverage establishments must file Form 8027 (Employer's Annual Information Return of Tip Income and Allocated Tips). Square Payroll does not generate this form.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Determine if tip allocation applies.</strong> Only large food/beverage establishments with 10+ tipped employees are subject to tip allocation rules. Most small businesses are exempt.</li>
+<li><strong>Calculate allocations externally.</strong> If tip allocation is required, the employer must calculate the amounts using IRS rules and work with their accountant for W-2 corrections.</li>
+<li><strong>File Form 8027 separately.</strong> The employer must file Form 8027 with the IRS independently of Square Payroll.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Tip allocation requirements apply only to large food and beverage establishments. Most Square Payroll customers will not need this feature. However, growing restaurant businesses should be aware of the threshold.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What tip features does Square Payroll support?</summary>
+        <ul class="check-list"><li>Cash tips reporting</li><li>Paycheck tips (charged tips)</li><li>Social Security tips (W-2 Box 7)</li><li>Tip income included in gross wages for tax withholding</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QSEHRA — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #006aff15; color: #006aff">Benefits & Health</span>
+      <h1>QSEHRA</h1>
+      <p class="article-subtitle-page">Qualified Small Employer Health Reimbursement Arrangement</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support QSEHRA?</h2>
+        <p><strong>No.</strong> At this time, Square Payroll does not support Qualified Small Employer Health Reimbursement Arrangements (QSEHRAs).</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>A QSEHRA is a health benefit option that allows eligible small employers — those with fewer than 50 full-time employees who do not offer a group health plan — to reimburse employees tax-free for qualified medical expenses, including individual health insurance premiums. QSEHRAs are subject to annual contribution limits set by the IRS and have specific requirements for employer eligibility, employee notice, and tax reporting.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>Dedicated benefit type and tax treatment.</strong> QSEHRA reimbursements have unique tax rules that differ from standard pre-tax benefits and general reimbursements. QSEHRA amounts are excluded from employees' gross income (when the employee has minimum essential coverage) and are exempt from federal income tax, Social Security, and Medicare taxes. Square Payroll's current reimbursement feature does not apply these QSEHRA-specific tax exclusions.</li>
+<li><strong>W-2 reporting (Box 12, Code FF).</strong> Employers offering a QSEHRA are required by the IRS to report the total permitted benefit amount on each employee's W-2 using Box 12, Code FF. Square Payroll does not currently calculate or populate Code FF on W-2 forms.</li>
+<li><strong>Annual contribution limit enforcement.</strong> QSEHRAs are subject to IRS-set annual maximums that vary based on whether the employee has self-only or family coverage. Square Payroll does not currently track or enforce these limits.</li>
+<li><strong>Employer eligibility verification.</strong> To offer a QSEHRA, an employer must meet specific criteria — including having fewer than 50 full-time employees and not offering a group health insurance plan. Square Payroll does not currently validate these eligibility requirements.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Work with a QSEHRA administrator.</strong> Third-party QSEHRA administration platforms (such as PeopleKeep, Take Command, or similar services) can help manage plan setup, employee notices, reimbursement claims, and compliance requirements.</li>
+<li><strong>Track reimbursements outside of Square Payroll.</strong> Since Square Payroll cannot apply the correct QSEHRA tax treatment, do not process QSEHRA reimbursements as standard payroll reimbursements — doing so may result in incorrect tax withholding.</li>
+<li><strong>Coordinate with a tax advisor for W-2 reporting.</strong> Because Square Payroll does not populate W-2 Box 12, Code FF, the customer will need to work with their accountant or tax professional to ensure QSEHRA amounts are correctly reported at year-end. Corrected W-2s (W-2c) may be necessary.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Do not advise customers to use Square Payroll's standard Reimbursement feature to process QSEHRA payments. The standard reimbursement does not apply the required QSEHRA tax exclusions, which could result in incorrect tax withholding and reporting.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What health-related benefits does Square Payroll support?</summary>
+        <ul class="check-list"><li>Health Insurance (Section 125 Cafeteria Plan)</li><li>Health Savings Account (HSA)</li><li>Flexible Spending Account (FSA)</li><li>Dependent Care Flexible Spending Account (FSA)</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

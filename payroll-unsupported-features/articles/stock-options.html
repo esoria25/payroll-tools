@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Options & Equity Compensation — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #00a85a15; color: #00a85a">Compensation</span>
+      <h1>Stock Options & Equity Compensation</h1>
+      <p class="article-subtitle-page">W-2 Box 12, Code V</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support stock options or equity compensation?</h2>
+        <p><strong>No.</strong> Square Payroll does not support any form of equity compensation, including nonstatutory stock options (NQSOs), incentive stock options (ISOs), restricted stock units (RSUs), or employee stock purchase plans (ESPPs).</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Equity compensation allows employees to receive ownership stakes in the company as part of their total compensation. When nonstatutory stock options are exercised, the spread (difference between exercise price and fair market value) is treated as ordinary income subject to all employment taxes and must be reported on the W-2 in Box 12 using Code V. Different types of equity have different tax treatment and reporting requirements.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No equity compensation models.</strong> Square Payroll has no mechanism to track stock option grants, vesting schedules, exercise events, or equity award values.</li>
+<li><strong>W-2 reporting (Box 12, Code V).</strong> Code V (Income from Exercise of Nonstatutory Stock Options) is explicitly listed as unsupported. Square Payroll will not populate this code.</li>
+<li><strong>No spread calculation.</strong> When NQSOs are exercised, the taxable spread must be calculated and added to wages. Square Payroll does not perform this calculation.</li>
+<li><strong>Complex tax treatment varies by equity type.</strong> ISOs, NQSOs, RSUs, and ESPPs each have different tax withholding, reporting, and timing rules that Square Payroll cannot accommodate.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Use a dedicated equity management platform.</strong> Services like Carta, Shareworks, or Pulley specialize in equity compensation administration.</li>
+<li><strong>Add taxable income via Additional Pay with caution.</strong> For NQSO exercises, the taxable spread can be added as Additional Pay to trigger withholding. However, this won't generate Code V reporting on the W-2.</li>
+<li><strong>Coordinate with a tax advisor.</strong> Equity compensation has complex tax implications. The customer should work with their accountant for proper reporting.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Equity compensation has strict IRS reporting requirements. Using Additional Pay as a workaround will not generate the required W-2 Box 12 Code V reporting. Corrected W-2s may be needed.</div>
+      </div>
+      
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

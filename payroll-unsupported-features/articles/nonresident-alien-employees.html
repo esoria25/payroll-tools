@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nonresident Alien Employees — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #7b61ff15; color: #7b61ff">Tax & Structure</span>
+      <h1>Nonresident Alien Employees</h1>
+      <p class="article-subtitle-page">NRA Withholding Adjustments and Tax Treaty Exemptions</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support the special withholding rules for nonresident alien employees?</h2>
+        <p><strong>No.</strong> While Square Payroll includes a "Non-Resident Alien" filing status in its federal tax information model, it is explicitly marked as "currently unused" in the codebase. Square Payroll does not apply the required NRA withholding adjustments, does not support tax treaty exemptions, and does not generate Form 1042-S.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Nonresident alien (NRA) employees are subject to special federal income tax withholding rules under IRS Publication 15 and Publication 15-T. Employers must add a specific dollar amount to the NRA employee's wages before calculating withholding (the amount varies by pay period and is published annually by the IRS). NRA employees cannot claim the standard deduction on Form W-4, and certain tax treaty provisions may exempt all or part of their wages from federal income tax. Employers must also report compensation paid to NRAs on Form 1042-S (Foreign Person's U.S. Source Income Subject to Withholding) in addition to or instead of Form W-2, depending on the circumstances.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>NRA filing status is unused.</strong> The codebase includes NON_RESIDENT_ALIEN in the filing status enum but explicitly comments it as "currently unused." Selecting this status has no effect on withholding calculations.</li>
+<li><strong>No NRA wage adjustment.</strong> IRS rules require adding a specific amount to NRA wages before applying withholding tables (e.g., $14,600 annually for 2025). Square Payroll does not perform this adjustment.</li>
+<li><strong>No tax treaty support.</strong> Many countries have tax treaties with the U.S. that exempt certain types of income from withholding. Square Payroll has no mechanism to apply treaty-based exemptions or track treaty positions.</li>
+<li><strong>No Form 1042-S.</strong> Employers must file Form 1042-S to report income paid to NRAs that is subject to withholding under Chapter 3 or 4 of the Internal Revenue Code. Square Payroll does not generate this form.</li>
+<li><strong>No Form 8233 processing.</strong> NRA employees claiming tax treaty benefits must submit Form 8233 (Exemption From Withholding on Compensation for Independent Personal Services of a Nonresident Alien Individual). Square Payroll does not process or track this form.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Consult an international tax specialist.</strong> NRA payroll taxation is complex and errors can result in significant penalties. The employer should work with a tax professional experienced in international employment.</li>
+<li><strong>Consider a payroll provider with NRA support.</strong> If the employer regularly hires nonresident aliens, they may need a payroll provider that supports NRA withholding adjustments and Form 1042-S filing.</li>
+<li><strong>Do not use standard withholding for NRA employees.</strong> Standard withholding calculations will likely result in under-withholding for NRA employees because the NRA wage adjustment is not applied.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Processing payroll for nonresident alien employees using standard withholding rules will result in incorrect tax calculations. The employer may be liable for the under-withheld amounts plus penalties. NRA employees should not be added to Square Payroll without consulting a tax professional.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What employee types does Square Payroll support?</summary>
+        <ul class="check-list"><li>U.S. citizen employees (W-2)</li><li>U.S. resident alien employees (W-2)</li><li>Independent contractors (1099-NEC)</li><li>Worker relationship classifications (corporate officer, child/spouse/parent of owner, board member, J1/F1/M1 visa holder for SUI purposes)</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

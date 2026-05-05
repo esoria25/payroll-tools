@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PX Errors P-Scoring Dashboard | Q2 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+            padding: 24px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; }
+        .header p { opacity: 0.8; font-size: 14px; }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #e63946;
+        }
+        .stat-card .number.blue { color: #457b9d; }
+        .stat-card .number.green { color: #2a9d8f; }
+        .stat-card .number.orange { color: #e76f51; }
+        .stat-card .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .chart-card h3 {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        .data-table {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+        .data-table h3 {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e9ecef;
+            white-space: nowrap;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+        }
+        tr:hover td { background: #f8f9fa; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-p0 { background: #fde8e8; color: #c62828; }
+        .badge-p0p { background: #fff3e0; color: #e65100; }
+        .badge-theme { background: #e8f5e9; color: #2e7d32; }
+        .badge-entry { background: #e3f2fd; color: #1565c0; }
+        .badge-phone { background: #f3e5f5; color: #6a1b9a; }
+        .badge-triage { background: #fff8e1; color: #f57f17; }
+        .description-cell {
+            max-width: 300px;
+            white-space: pre-wrap;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .severity-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .severity-legend .item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        .severity-legend .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 PX Errors P-Scoring Dashboard</h1>
+        <p>Period: 4/1/26 – 5/4/26 | Quarter: Q2 2026 | Generated: May 4, 2026</p>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="number">5</div>
+            <div class="label">Total Errors</div>
+        </div>
+        <div class="stat-card">
+            <div class="number blue">5</div>
+            <div class="label">Team Members w/ Errors</div>
+        </div>
+        <div class="stat-card">
+            <div class="number orange">2</div>
+            <div class="label">P0 Critical</div>
+        </div>
+        <div class="stat-card">
+            <div class="number green">2</div>
+            <div class="label">P0P Phone</div>
+        </div>
+    </div>
+
+    <div class="severity-legend">
+        <div class="item"><div class="dot" style="background:#c62828"></div> P0 – Critical (Immediate Action)</div>
+        <div class="item"><div class="dot" style="background:#e65100"></div> P0P – Phone Protocol Violation</div>
+        <div class="item"><div class="dot" style="background:#2e7d32"></div> P0, Theme – Recurring Pattern</div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>Errors by P-Score Category</h3>
+            <div class="chart-container">
+                <canvas id="pscoreChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h3>Errors by Type (Entry / Phone / Triage)</h3>
+            <div class="chart-container">
+                <canvas id="typeChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h3>Errors by Team Member</h3>
+            <div class="chart-container">
+                <canvas id="agentChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h3>Error Timeline (April 2026)</h3>
+            <div class="chart-container">
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-table">
+        <h3>Detailed Error Log</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Team Member</th>
+                    <th>Type</th>
+                    <th>P-Score</th>
+                    <th>Description</th>
+                    <th>Auditor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2026-04-17</td>
+                    <td>Francis Jay Dorado</td>
+                    <td><span class="badge badge-entry">Entry</span></td>
+                    <td><span class="badge badge-p0">P0</span></td>
+                    <td class="description-cell">Triage task page notes indicate to use TMJnyWw8UckYQHF- for an employee. PPH was transferred incorrectly to another employee profile and we completed outreach with a wrong assumption.
+
+*Reminder – always review triage notes prior to outreach</td>
+                    <td>Esther Soria</td>
+                </tr>
+                <tr>
+                    <td>2026-04-21</td>
+                    <td>Rebecca Gary</td>
+                    <td><span class="badge badge-phone">Phone</span></td>
+                    <td><span class="badge badge-p0p">P0P</span></td>
+                    <td class="description-cell">No phone consent provided
+
+https://assets.aircall.io/calls/3698764393/recording/insights</td>
+                    <td>Angelica Grace Mangapit</td>
+                </tr>
+                <tr>
+                    <td>2026-04-21</td>
+                    <td>Jonas Ivor Gomez</td>
+                    <td><span class="badge badge-entry">Entry</span></td>
+                    <td><span class="badge badge-theme">P0, Theme</span></td>
+                    <td class="description-cell">Theme: Totals – Agent did not check YTD totals on the report.
+
+Tips on 2/27 should be 0 for Daniel G, Tips for Trevor H need reviewed, IRA contributions for Amanda O – needs outreach if the ER cont are to a ROTH or a Simple since EE contributions say ROTH Simple, Tristan R – Need to review tips</td>
+                    <td>Rebecca Gary</td>
+                </tr>
+                <tr>
+                    <td>2026-04-23</td>
+                    <td>Angelica Grace Mangapit</td>
+                    <td><span class="badge badge-triage">Triage</span></td>
+                    <td><span class="badge badge-p0">P0</span></td>
+                    <td class="description-cell">PPH had conflicting benefit on PPH – no Triage Outreach – SIMPLE IRA – ER MATCH and EE contributed to a ROTH SIMPLE IRA – This requires outreach.
+
+Missed Post-tax medical benefit outreach.</td>
+                    <td>Rebecca Gary</td>
+                </tr>
+                <tr>
+                    <td>2026-04-28</td>
+                    <td>Jazie Jean Bajes</td>
+                    <td><span class="badge badge-phone">Phone</span></td>
+                    <td><span class="badge badge-p0p">P0P</span></td>
+                    <td class="description-cell">Triage is not clear during the call. The ER already said they were the business owner and provide their name, but was still asked for their surname, which caused confusion. Because of this, consent was not obtained.
+
+https://assets.aircall.io/calls/3720343678/recording/notes</td>
+                    <td>Angelica Grace Mangapit</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>PX Errors P-Scoring Report | Period: 4/1/26 – 5/4/26 | Block Payroll Operations</p>
+    </div>
+
+    <script>
+        // P-Score Distribution (Doughnut)
+        new Chart(document.getElementById('pscoreChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['P0 (Critical)', 'P0P (Phone)', 'P0, Theme'],
+                datasets: [{
+                    data: [2, 2, 1],
+                    backgroundColor: ['#c62828', '#e65100', '#2e7d32'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Error Type Distribution (Bar)
+        new Chart(document.getElementById('typeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Entry', 'Phone', 'Triage'],
+                datasets: [{
+                    label: 'Error Count',
+                    data: [2, 2, 1],
+                    backgroundColor: ['#1565c0', '#6a1b9a', '#f57f17'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+
+        // Errors by Team Member (Horizontal Bar)
+        new Chart(document.getElementById('agentChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Francis Jay Dorado', 'Rebecca Gary', 'Jonas Ivor Gomez', 'Angelica Grace Mangapit', 'Jazie Jean Bajes'],
+                datasets: [{
+                    label: 'Errors',
+                    data: [1, 1, 1, 1, 1],
+                    backgroundColor: ['#457b9d', '#e63946', '#2a9d8f', '#e76f51', '#6a1b9a'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, ticks: { stepSize: 1 } }
+                }
+            }
+        });
+
+        // Timeline (Line with cumulative)
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'line',
+            data: {
+                labels: ['Apr 17', 'Apr 21', 'Apr 21', 'Apr 23', 'Apr 28'],
+                datasets: [{
+                    label: 'Cumulative Errors',
+                    data: [1, 2, 3, 4, 5],
+                    borderColor: '#e63946',
+                    backgroundColor: 'rgba(230, 57, 70, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6,
+                    pointBackgroundColor: ['#c62828', '#e65100', '#2e7d32', '#c62828', '#e65100']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 },
+                        title: { display: true, text: 'Cumulative Errors' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

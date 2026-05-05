@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1099 Contractor Benefit Deductions — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>1099 Contractor Benefit Deductions</h1>
+      <p class="article-subtitle-page">Benefits and Garnishments for Contractors</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support benefit deductions for 1099 contractors?</h2>
+        <p><strong>No.</strong> Contractors are not eligible for benefits and garnishments in Square Payroll. No pre-tax benefit deductions, post-tax deductions (garnishments), employer contributions, or reimbursements can be applied to contractor payments.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>In some situations, businesses may want to deduct amounts from contractor payments — for example, to recover the cost of equipment or supplies provided to the contractor, to withhold amounts pursuant to a court-ordered garnishment, or because the contractor participates in a benefit program offered by the hiring company (though this is uncommon and can raise worker classification concerns). Unlike W-2 employees, independent contractors are generally not eligible for employer-sponsored benefits like health insurance, retirement plans, or FSAs. However, garnishment orders (such as child support or tax levies) can legally apply to contractor payments, and some businesses have contractual arrangements to deduct certain costs.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>Contractors are explicitly excluded from benefits.</strong> Square Payroll's benefits and garnishments system is designed exclusively for W-2 employees. The system documentation states: "Contractors are not eligible for Benefits and Garnishments in Square Payroll." Benefit enrollment (AdjustmentSettings) is tied to employee facets that are on payroll, not contractor-only workers.</li>
+<li><strong>Contractor stubs do not process deductions.</strong> When calculating contractor pay, the system creates only a flat "contractor_pay" line item. The deduction processing step that applies benefit deductions and post-tax deductions is entirely skipped for contractor stubs.</li>
+<li><strong>No pre-tax benefit types for contractors.</strong> Pre-tax benefits (401k, health insurance, HSA, FSA, etc.) are fundamentally tied to the employer-employee relationship and the tax withholding system. Since contractors bypass the tax engine, pre-tax deductions have no mechanism to function.</li>
+<li><strong>No garnishment processing for contractors.</strong> While garnishment orders can legally apply to contractor payments, Square Payroll's post-tax deduction system does not apply to contractor payment runs. There is no way to set up a recurring deduction from a contractor's pay.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Adjust the contractor's payment amount manually.</strong> If the business needs to deduct an amount from a contractor's payment (for equipment, supplies, or other contractual obligations), simply reduce the payment amount entered in Square Payroll by the deduction amount and track the deduction separately.</li>
+<li><strong>Handle garnishments outside of Square Payroll.</strong> If the business receives a garnishment order for a contractor, they must manually calculate the garnishment amount, reduce the contractor's payment accordingly, and remit the garnished amount to the appropriate agency. Keep detailed records of all garnishment calculations.</li>
+<li><strong>Do not offer employer-sponsored benefits to contractors.</strong> Providing employer-sponsored benefits (health insurance, retirement plans, PTO) to independent contractors can be a strong indicator of an employment relationship and may lead to worker misclassification issues. If the business wants to offer benefits, they should consult an employment attorney.</li>
+<li><strong>Contractors can obtain their own benefits.</strong> Independent contractors can purchase their own health insurance (potentially through the ACA marketplace), set up their own retirement accounts (SEP IRA, Solo 401k), and deduct these expenses on their personal tax returns.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Offering employer-sponsored benefits to 1099 contractors (such as health insurance or retirement plan participation) is a significant factor in IRS worker classification analysis. If a business provides benefits typically associated with employment, the IRS may reclassify the contractor as an employee, resulting in back taxes, penalties, and interest. Advise customers to consult an employment attorney before offering any benefits to contractors.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What does Square Payroll support for contractors?</summary>
+        <ul class="check-list"><li>Flat-amount contractor payments (no deductions applied)</li><li>1099-NEC filing for contractors paid $600 or more</li><li>Contractor payment via direct deposit or check</li><li>Tracking contractor payment history</li><li>Reimbursements for W-2 employees (not contractors)</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

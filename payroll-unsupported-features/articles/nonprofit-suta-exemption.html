@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nonprofit / 501(c)(3) State Unemployment Tax Exemption — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #7b61ff15; color: #7b61ff">Tax & Structure</span>
+      <h1>Nonprofit / 501(c)(3) State Unemployment Tax Exemption</h1>
+      <p class="article-subtitle-page">SUTA Exemption for Charitable and Nonprofit Employers</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll fully support state unemployment tax (SUTA) exemptions for nonprofit and 501(c)(3) employers?</h2>
+        <p><strong>Partially.</strong> Square Payroll supports federal unemployment tax (FUTA) exemption for 501(c)(3) charitable organizations, and it supports per-employee state unemployment insurance (SUI) exemptions in select states. However, it does not support the employer-level SUTA exemption that allows qualifying nonprofits to elect "reimbursing employer" status in lieu of paying standard SUTA contributions — and the per-employee SUI exemption is only available in a limited number of states.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Under federal and state law, 501(c)(3) charitable organizations and certain other nonprofits are exempt from paying federal unemployment tax (FUTA). At the state level, these organizations typically have the option to elect "reimbursing employer" status instead of paying regular state unemployment tax (SUTA) contributions. As a reimbursing employer, the organization does not pay quarterly SUTA taxes based on a tax rate; instead, it reimburses the state dollar-for-dollar for any unemployment benefits actually paid to its former employees. This can result in significant savings for nonprofits with low employee turnover. The election between contributory (standard SUTA) and reimbursing status varies by state and typically requires filing specific forms with the state workforce agency.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No employer-level SUTA exemption or reimbursing employer model.</strong> Square Payroll does not have a mechanism to designate an employer as a "reimbursing employer" for SUTA purposes. The system calculates and files SUTA taxes using the standard contributory method (employer tax rate × taxable wages) for all employers. There is no option to switch to the reimbursement method, track reimbursable unemployment claims, or file as a reimbursing employer.</li>
+<li><strong>Per-employee SUI exemption is limited to select states.</strong> Square Payroll supports marking individual employees as SUI-exempt, but only in the following states: Alaska, District of Columbia, Maine, Maryland, Massachusetts, Minnesota, New Jersey, New Mexico, Pennsylvania, South Carolina, Washington, and Wyoming. For employers in other states, there is no way to exempt employees from state unemployment tax — even if the employer qualifies as an exempt nonprofit.</li>
+<li><strong>No state-specific nonprofit election tracking.</strong> Each state has its own process for nonprofits to elect reimbursing vs. contributory status (e.g., filing Form UC-155 in Pennsylvania or Form DE 1HW in California). Square Payroll does not track these elections or adjust tax calculations accordingly.</li>
+<li><strong>SUTA surcharges may still be calculated.</strong> Even in states where per-employee SUI exemption is supported, related surcharges and supplemental unemployment taxes may not be properly exempted, as the surcharge exemption logic depends on both SUI exemption status and worker relationship classifications that may not be fully configured.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>FUTA exemption is automatic for 501(c)(3).</strong> If the employer's business type is set to "501(c)(3) Charitable Organization" in Square Payroll, FUTA exemption is automatically applied. No additional action is needed for the federal unemployment tax exemption.</li>
+<li><strong>Use per-employee SUI exemption where available.</strong> In the supported states (AK, DC, ME, MD, MA, MN, NJ, NM, PA, SC, WA, WY), the employer can mark individual employees as SUI-exempt in their employee tax settings. This will prevent SUTA from being calculated on those employees' wages.</li>
+<li><strong>For unsupported states, consult a tax advisor.</strong> If the nonprofit operates in a state not on the supported list, Square Payroll will calculate and file SUTA taxes using the standard contributory method. The employer should work with their accountant to determine if they are overpaying SUTA and whether they need to file for a refund or switch to a payroll provider that supports reimbursing employer status.</li>
+<li><strong>Contact the state workforce agency.</strong> Nonprofits that have elected reimbursing employer status with their state should be aware that Square Payroll will still calculate SUTA as if they are a contributory employer. They may need to manually adjust their state unemployment filings or work with their state agency to reconcile.</li>
+<li><strong>Consider the financial impact.</strong> For nonprofits with low turnover, the difference between contributory and reimbursing status can be substantial. If the employer is paying significant SUTA taxes that could be avoided with reimbursing status, this may be a reason to consider a payroll provider that supports this feature.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> If a nonprofit employer has already elected reimbursing employer status with their state but is using Square Payroll, the system will still calculate and potentially remit SUTA taxes as a contributory employer. This could result in double payments or incorrect filings. The employer should verify their state unemployment account status and work with their state agency and tax advisor to resolve any discrepancies.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What unemployment tax features does Square Payroll support?</summary>
+        <ul class="check-list"><li>Automatic FUTA exemption for 501(c)(3) charitable organizations</li><li>Per-employee SUI exemption in: AK, DC, ME, MD, MA, MN, NJ, NM, PA, SC, WA, WY</li><li>Washington corporate officer SUI exemption (with employer-level election)</li><li>Standard SUTA calculation and filing for all supported states</li><li>SUTA rate management based on employer's assigned state tax rate</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

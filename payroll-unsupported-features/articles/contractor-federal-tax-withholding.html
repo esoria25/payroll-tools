@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1099 Contractor Federal Tax Withholding — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>1099 Contractor Federal Tax Withholding</h1>
+      <p class="article-subtitle-page">Federal Income Tax Withholding for Contractors</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support federal income tax withholding for 1099 contractors?</h2>
+        <p><strong>No.</strong> Square Payroll does not withhold federal income tax (or any other tax) from 1099 contractor payments. Contractor pay is processed as a flat payment with no tax calculations applied.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>In certain situations, an employer may need to withhold federal income tax from payments to independent contractors. The most common scenario is <strong>backup withholding</strong>, which the IRS requires when a contractor fails to provide a valid Taxpayer Identification Number (TIN) or when the IRS notifies the payer that backup withholding is required ("B notice"). The current backup withholding rate is 24% of the payment amount. Additionally, some contractors may voluntarily request federal income tax withholding to avoid owing a large tax bill at year-end, similar to how an employee has taxes withheld from their paycheck.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>Contractor stubs bypass the tax engine.</strong> When Square Payroll processes a contractor payment, the system explicitly skips all tax calculations. The code path for contractor stubs creates only a single "contractor_pay" line item — no federal income tax, Social Security, Medicare, or state tax line items are generated.</li>
+<li><strong>No backup withholding mechanism.</strong> Square Payroll does not support IRS-mandated backup withholding (24% rate) for contractors who fail to provide a valid TIN or who are subject to a B notice from the IRS.</li>
+<li><strong>No voluntary withholding option.</strong> There is no mechanism for a contractor to elect voluntary federal income tax withholding on their payments, even if they submit a W-4 requesting it.</li>
+<li><strong>1099-NEC reporting only.</strong> Square Payroll reports contractor payments on Form 1099-NEC, which reports gross payments with no tax withholding fields populated. If backup withholding were applied, it would need to be reported in Box 4 of the 1099-NEC — a field Square Payroll does not populate.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Contractors are responsible for their own taxes.</strong> By definition, independent contractors are responsible for paying their own federal income tax and self-employment tax (Social Security and Medicare) through quarterly estimated tax payments (Form 1040-ES).</li>
+<li><strong>Backup withholding must be handled outside Square Payroll.</strong> If the IRS requires backup withholding on a contractor (B notice), the employer must calculate the 24% withholding, reduce the contractor's payment accordingly, and remit the withheld amount to the IRS using Form 945. This must all be done outside of Square Payroll.</li>
+<li><strong>Do not reclassify the contractor as a W-2 employee.</strong> Do not advise the customer to add the contractor as a W-2 employee solely to enable tax withholding. Misclassifying a worker has serious legal and tax consequences.</li>
+<li><strong>Advise the contractor to make estimated payments.</strong> Contractors who want to avoid a large year-end tax bill should make quarterly estimated tax payments directly to the IRS and their state tax authority.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> If an employer receives a B notice from the IRS requiring backup withholding on a contractor, they are legally obligated to comply. Since Square Payroll cannot perform backup withholding, the employer must handle this manually or use a service that supports it. Failure to comply with backup withholding requirements can result in penalties.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What contractor payment features does Square Payroll support?</summary>
+        <ul class="check-list"><li>Flat-amount contractor payments (hourly rate × hours or fixed amount)</li><li>1099-NEC filing for contractors paid $600 or more</li><li>Contractor payment via direct deposit or check</li><li>Multiple contractor payments per pay period</li><li>Contractor payment history and reporting</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Insurance — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #006aff15; color: #006aff">Benefits & Health</span>
+      <h1>Life Insurance</h1>
+      <p class="article-subtitle-page">Group Term Life Insurance</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support group term life insurance?</h2>
+        <p><strong>No.</strong> At this time, Square Payroll does not support group term life insurance as a benefit type. This includes the inability to track life insurance premiums, calculate imputed income for coverage exceeding $50,000, or report employer-paid life insurance costs on employee W-2 forms.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Group term life insurance (GTLI) is a common employer-provided benefit. Under IRS rules, the cost of employer-provided coverage up to $50,000 is excluded from an employee's taxable income. However, the cost of coverage exceeding $50,000 — known as "imputed income" — must be included in the employee's gross income and is subject to Social Security and Medicare taxes (though not federal income tax withholding). Employers must calculate imputed income using the IRS Premium Table based on the employee's age, include it in FICA wages, and report it in W-2 Box 12 using Code C.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No life insurance benefit type.</strong> Square Payroll's benefit system supports 14 pre-tax benefit types (such as 401k, health insurance, HSA, and FSA). Life insurance is not among the available benefit types.</li>
+<li><strong>No imputed income calculation.</strong> When employer-paid GTLI coverage exceeds $50,000, the excess cost must be calculated based on the employee's age and the IRS premium table, then added to taxable wages for FICA purposes. Square Payroll does not perform this calculation.</li>
+<li><strong>W-2 reporting (Box 12, Code C).</strong> The IRS requires employers to report the taxable cost of group term life insurance over $50,000 in W-2 Box 12 using Code C. Square Payroll does not calculate or populate Code C on W-2 forms.</li>
+<li><strong>Split tax treatment.</strong> Imputed income from GTLI must be added to Social Security and Medicare wages but is generally not subject to federal income tax withholding. This split tax treatment requires special handling that the current system does not support.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Calculate imputed income externally.</strong> Work with the insurance provider to determine the cost of coverage exceeding $50,000 for each employee, using the IRS Premium Table based on employee age brackets.</li>
+<li><strong>Consider workarounds with caution.</strong> The "Additional Pay" field in Square Payroll can add imputed income to an employee's gross wages. However, this will subject the amount to federal income tax withholding in addition to FICA taxes, which is not the correct treatment. Advise the customer to consult their tax advisor.</li>
+<li><strong>Coordinate W-2 reporting with a tax advisor.</strong> Because Square Payroll does not populate W-2 Box 12, Code C, the customer will need to work with their accountant to ensure correct year-end reporting. Corrected W-2s (W-2c) may be necessary.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Adding imputed income through the Additional Pay field will result in federal income tax being withheld on that amount, which is not the standard IRS treatment for GTLI imputed income. Customers should consult a tax professional before using this workaround.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What benefits does Square Payroll support?</summary>
+        <ul class="check-list"><li>Health Insurance (Section 125 Cafeteria Plan)</li><li>HSA</li><li>FSA & Dependent Care FSA</li><li>401(k) and Roth 401(k)</li><li>403(b) and Roth 403(b)</li><li>457(b) and Roth 457(b)</li><li>SIMPLE IRA & Roth IRA</li><li>Qualified Parking</li><li>Vanpool and Transit Passes</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

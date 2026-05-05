@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R&D Payroll Tax Credit — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #7b61ff15; color: #7b61ff">Tax & Structure</span>
+      <h1>R&D Payroll Tax Credit</h1>
+      <p class="article-subtitle-page">Qualified Small Business Payroll Tax Credit for Research Activities</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support the R&D payroll tax credit for qualified small businesses?</h2>
+        <p><strong>No.</strong> Square Payroll does not support the qualified small business payroll tax credit for increasing research activities (R&D credit applied against payroll taxes). The payroll tax credit field on Form 944 is hardcoded to zero, and there is no mechanism to file Form 8974 or reduce payroll tax deposits.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Under IRC Section 41, qualified small businesses (those with gross receipts under $5 million and no more than 5 years of gross receipts) can elect to apply up to $500,000 of their research tax credit against their employer share of Social Security tax (FICA) instead of their income tax liability. This is particularly valuable for startups that have little or no income tax liability. The employer must file Form 6765 (Credit for Increasing Research Activities) with their income tax return and then file Form 8974 (Qualified Small Business Payroll Tax Credit for Increasing Research Activities) to notify the IRS of the elected credit amount. The credit is then applied to reduce the employer's payroll tax deposits.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No Form 8974 processing.</strong> Square Payroll does not generate or process Form 8974, which is required to claim the R&D payroll tax credit.</li>
+<li><strong>No credit application against payroll taxes.</strong> The system does not reduce payroll tax deposits by the R&D credit amount. The payroll tax credit field on Form 944 is hardcoded to zero.</li>
+<li><strong>No qualified research expense tracking.</strong> Square Payroll does not track qualified research expenses or wages paid to employees performing qualified research activities.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Work with a tax advisor to claim the credit.</strong> The R&D credit calculation is complex and typically requires a tax professional. The credit is first claimed on the income tax return (Form 6765).</li>
+<li><strong>File Form 8974 separately.</strong> After claiming the credit on their income tax return, the employer files Form 8974 with the IRS to elect the payroll tax credit.</li>
+<li><strong>Square Payroll cannot reduce payroll tax deposits for this credit.</strong> Square Payroll handles payroll tax deposits automatically and does not support reducing deposits to account for the R&D payroll tax credit. Employers who have been approved for this credit may need to use a payroll provider that supports payroll tax credit offsets, or work with their tax advisor to claim the credit as a refund on their quarterly or annual employment tax return.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> The R&D payroll tax credit is valuable for qualifying startups but has strict eligibility requirements and complex calculations. Employers should not attempt to reduce their payroll tax deposits without first filing Form 8974 and receiving IRS acknowledgment.</div>
+      </div>
+      
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

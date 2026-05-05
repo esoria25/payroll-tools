@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Non-Section 125 Healthcare Plans — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #006aff15; color: #006aff">Benefits & Health</span>
+      <h1>Non-Section 125 Healthcare Plans</h1>
+      <p class="article-subtitle-page">Post-Tax Health Insurance</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll support health insurance plans outside of a Section 125 cafeteria plan?</h2>
+        <p><strong>No.</strong> Square Payroll only supports health insurance deductions administered through a Section 125 cafeteria plan (pre-tax). It does not support post-tax or non-Section 125 health insurance deductions as a distinct benefit type.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>A Section 125 cafeteria plan allows employees to pay their share of health insurance premiums with pre-tax dollars — reducing taxable income and employer FICA liability. If an employer has NOT established a Section 125 plan, employee premium contributions must be deducted on a post-tax basis. Common reasons include: no formal plan document, benefits offered to owners ineligible for Section 125, or the employer is a sole proprietor or partner.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>Single health insurance type.</strong> The only health insurance benefit type available is "Health Insurance (Section 125 Plan)." Employee premium contributions are automatically treated as pre-tax deductions.</li>
+<li><strong>No post-tax health insurance option.</strong> There is no separate health insurance benefit type that applies post-tax treatment to premium deductions.</li>
+<li><strong>W-2 reporting is tied to Section 125.</strong> Square Payroll reports health insurance contributions in W-2 Box 12, Code DD. This reporting is tied to the Section 125 benefit type.</li>
+<li><strong>Tax engine configuration.</strong> The tax engine is configured to apply pre-tax treatment to health insurance deductions. There is no toggle to switch to post-tax treatment.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Consider establishing a Section 125 plan.</strong> The most straightforward solution is to establish a Section 125 cafeteria plan. Many insurance brokers and third-party administrators can help.</li>
+<li><strong>Use Post-Tax Deduction as a workaround (with limitations).</strong> The "Post-Tax Deduction" feature can create a custom deduction. However, it will not be labeled as health insurance, will not be reported in W-2 Box 12 Code DD, and will not be tracked as a health benefit.</li>
+<li><strong>Consult a benefits advisor.</strong> Work with an accountant or benefits advisor to determine whether the health plan qualifies for Section 125 treatment.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Do not set up a non-Section 125 health plan using Square Payroll's Health Insurance (Section 125) benefit type. Doing so would incorrectly apply pre-tax treatment, resulting in under-withholding of federal income tax, Social Security, and Medicare taxes.</div>
+      </div>
+      
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

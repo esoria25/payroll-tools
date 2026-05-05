@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial, sans-serif">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#fff" stroke="#000" stroke-width="2"/>
+  
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="50" fill="#e8f0f8" stroke="#000" stroke-width="1"/>
+  <text x="15" y="18" font-size="8" fill="#333">Form</text>
+  <text x="15" y="38" font-size="18" font-weight="bold" fill="#000">W-3</text>
+  <text x="70" y="20" font-size="10" fill="#333">Transmittal of Wage and Tax Statements</text>
+  <text x="70" y="35" font-size="8" fill="#666">Department of the Treasury—Internal Revenue Service</text>
+  <text x="70" y="46" font-size="7" fill="#666">Send this entire page with the entire Copy A page of Form(s) W-2 to the Social Security Administration (SSA).</text>
+  <text x="720" y="38" font-size="16" font-weight="bold" fill="#000">2026</text>
+  
+  <!-- Row 1: Control number and Kind of Payer -->
+  <rect x="10" y="55" width="250" height="40" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="67" font-size="7" fill="#666">a Control number</text>
+  <text x="30" y="85" font-size="10" fill="#999">33333</text>
+  
+  <rect x="260" y="55" width="530" height="40" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="265" y="67" font-size="7" fill="#666">b Kind of Payer (Check one)</text>
+  <rect x="270" y="73" width="9" height="9" fill="#1a365d" stroke="#000" stroke-width="0.5"/>
+  <text x="273" y="80" font-size="6" fill="#fff">✓</text>
+  <text x="283" y="81" font-size="8" fill="#333">941</text>
+  <rect x="320" y="73" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="333" y="81" font-size="8" fill="#333">Military</text>
+  <rect x="380" y="73" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="393" y="81" font-size="8" fill="#333">943</text>
+  <rect x="425" y="73" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="438" y="81" font-size="8" fill="#333">944</text>
+  <rect x="470" y="73" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="483" y="81" font-size="8" fill="#333">CT-1</text>
+  <rect x="520" y="73" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="533" y="81" font-size="8" fill="#333">Hshld. emp.</text>
+  <rect x="600" y="73" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="613" y="81" font-size="8" fill="#333">Medicare govt. emp.</text>
+  
+  <!-- Kind of Employer -->
+  <rect x="10" y="95" width="780" height="35" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="107" font-size="7" fill="#666">c Kind of Employer (Check one)</text>
+  <rect x="20" y="113" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="33" y="121" font-size="8" fill="#333">None apply</text>
+  <rect x="110" y="113" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="123" y="121" font-size="8" fill="#333">501c non-govt.</text>
+  <rect x="220" y="113" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="233" y="121" font-size="8" fill="#333">State/local non-501c</text>
+  <rect x="360" y="113" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="373" y="121" font-size="8" fill="#333">State/local 501c</text>
+  <rect x="480" y="113" width="9" height="9" fill="#1a365d" stroke="#000" stroke-width="0.5"/>
+  <text x="483" y="120" font-size="6" fill="#fff">✓</text>
+  <text x="493" y="121" font-size="8" fill="#333">Federal govt.</text>
+  <rect x="580" y="113" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  <text x="593" y="121" font-size="8" fill="#333">Indian tribal govts.</text>
+  
+  <!-- Row 2: Number of W-2s and Establishment number -->
+  <rect x="10" y="130" width="250" height="35" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="142" font-size="7" fill="#666">d Number of Forms W-2</text>
+  <text x="30" y="158" font-size="12" fill="#1a365d" font-weight="bold">47</text>
+  
+  <rect x="260" y="130" width="250" height="35" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="265" y="142" font-size="7" fill="#666">Establishment number</text>
+  
+  <rect x="510" y="130" width="280" height="35" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="515" y="142" font-size="7" fill="#666">h Third-party sick pay</text>
+  <rect x="520" y="148" width="9" height="9" fill="none" stroke="#000" stroke-width="0.5"/>
+  
+  <!-- Employer info -->
+  <rect x="10" y="165" width="500" height="35" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="177" font-size="7" fill="#666">e Employer identification number (EIN)</text>
+  <text x="30" y="193" font-size="12" fill="#1a365d" font-weight="bold">12-3456789</text>
+  
+  <rect x="510" y="165" width="280" height="35" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="515" y="177" font-size="7" fill="#666">f Employer's name</text>
+  <text x="525" y="193" font-size="11" fill="#1a365d" font-weight="bold">ACME CORPORATION</text>
+  
+  <!-- Address -->
+  <rect x="10" y="200" width="500" height="50" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="212" font-size="7" fill="#666">g Employer's address and ZIP code</text>
+  <text x="30" y="228" font-size="10" fill="#1a365d">123 Business Ave, Suite 400</text>
+  <text x="30" y="242" font-size="10" fill="#1a365d">San Francisco, CA 94102</text>
+  
+  <!-- Contact -->
+  <rect x="510" y="200" width="280" height="50" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="515" y="212" font-size="7" fill="#666">Contact person | Telephone number | Fax number | Email</text>
+  <text x="525" y="228" font-size="9" fill="#1a365d">John Doe</text>
+  <text x="525" y="242" font-size="9" fill="#1a365d">(415) 555-0123</text>
+  
+  <!-- Totals Section Header -->
+  <rect x="10" y="255" width="780" height="20" fill="#e8f0f8" stroke="#000" stroke-width="1"/>
+  <text x="400" y="269" font-size="9" fill="#1a365d" font-weight="bold" text-anchor="middle">TOTALS REPORTED ON ATTACHED FORMS W-2</text>
+  
+  <!-- Box 1 -->
+  <rect x="10" y="275" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="287" font-size="7" fill="#666">1 Wages, tips, other compensation</text>
+  <text x="105" y="308" font-size="13" fill="#1a365d" font-weight="bold" text-anchor="middle">$3,995,000.00</text>
+  
+  <!-- Box 2 -->
+  <rect x="205" y="275" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="210" y="287" font-size="7" fill="#666">2 Federal income tax withheld</text>
+  <text x="300" y="308" font-size="13" fill="#1a365d" font-weight="bold" text-anchor="middle">$671,160.00</text>
+  
+  <!-- Box 3 -->
+  <rect x="400" y="275" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="405" y="287" font-size="7" fill="#666">3 Social security wages</text>
+  <text x="500" y="308" font-size="13" fill="#1a365d" font-weight="bold" text-anchor="middle">$3,995,000.00</text>
+  
+  <!-- Box 4 -->
+  <rect x="595" y="275" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="600" y="287" font-size="7" fill="#666">4 Social security tax withheld</text>
+  <text x="690" y="308" font-size="13" fill="#1a365d" font-weight="bold" text-anchor="middle">$247,690.00</text>
+  
+  <!-- Box 5 -->
+  <rect x="10" y="320" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="332" font-size="7" fill="#666">5 Medicare wages and tips</text>
+  <text x="105" y="353" font-size="13" fill="#1a365d" font-weight="bold" text-anchor="middle">$3,995,000.00</text>
+  
+  <!-- Box 6 -->
+  <rect x="205" y="320" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="210" y="332" font-size="7" fill="#666">6 Medicare tax withheld</text>
+  <text x="300" y="353" font-size="13" fill="#1a365d" font-weight="bold" text-anchor="middle">$57,927.50</text>
+  
+  <!-- Box 7 -->
+  <rect x="400" y="320" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="405" y="332" font-size="7" fill="#666">7 Social security tips</text>
+  <text x="500" y="353" font-size="11" fill="#999" text-anchor="middle">—</text>
+  
+  <!-- Box 8 -->
+  <rect x="595" y="320" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="600" y="332" font-size="7" fill="#666">8 Allocated tips</text>
+  <text x="690" y="353" font-size="11" fill="#999" text-anchor="middle">—</text>
+  
+  <!-- Box 9 -->
+  <rect x="10" y="365" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="377" font-size="7" fill="#666">9</text>
+  
+  <!-- Box 10 -->
+  <rect x="205" y="365" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="210" y="377" font-size="7" fill="#666">10 Dependent care benefits</text>
+  <text x="300" y="398" font-size="11" fill="#999" text-anchor="middle">—</text>
+  
+  <!-- Box 11 -->
+  <rect x="400" y="365" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="405" y="377" font-size="7" fill="#666">11 Nonqualified plans</text>
+  <text x="500" y="398" font-size="11" fill="#999" text-anchor="middle">—</text>
+  
+  <!-- Box 12a -->
+  <rect x="595" y="365" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="600" y="377" font-size="7" fill="#666">12a Deferred compensation</text>
+  <text x="690" y="398" font-size="12" fill="#1a365d" font-weight="bold" text-anchor="middle">$305,500.00</text>
+  
+  <!-- Box 13 -->
+  <rect x="10" y="410" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="422" font-size="7" fill="#666">13 For third-party sick pay use only</text>
+  
+  <!-- Box 14 -->
+  <rect x="205" y="410" width="195" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="210" y="422" font-size="7" fill="#666">14 Income tax withheld by payer of third-party sick pay</text>
+  
+  <!-- Boxes 15-19 State/Local -->
+  <rect x="400" y="410" width="390" height="45" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="405" y="422" font-size="7" fill="#666">15 State | Employer's state ID no.</text>
+  <text x="550" y="422" font-size="7" fill="#666">16 State wages, tips, etc.</text>
+  <text x="700" y="422" font-size="7" fill="#666">17 State income tax</text>
+  <text x="415" y="442" font-size="10" fill="#1a365d" font-weight="bold">CA</text>
+  <text x="450" y="442" font-size="9" fill="#1a365d">123-4567-8</text>
+  <text x="560" y="442" font-size="10" fill="#1a365d">$3,995,000.00</text>
+  <text x="710" y="442" font-size="10" fill="#1a365d">$199,750.00</text>
+  
+  <!-- Boxes 18-19 -->
+  <rect x="10" y="455" width="390" height="40" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="15" y="467" font-size="7" fill="#666">18 Local wages, tips, etc.</text>
+  <text x="200" y="467" font-size="7" fill="#666">19 Local income tax</text>
+  
+  <rect x="400" y="455" width="390" height="40" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="405" y="467" font-size="7" fill="#666">Employer's contact person</text>
+  <text x="415" y="484" font-size="9" fill="#1a365d">John Doe | john.doe@acme.com</text>
+  
+  <!-- Signature Section -->
+  <rect x="10" y="500" width="780" height="50" fill="#f8f8f8" stroke="#000" stroke-width="1"/>
+  <text x="15" y="515" font-size="7" fill="#666">Under penalties of perjury, I declare that I have examined this return and accompanying documents, and, to the best of my knowledge and belief, they are true, correct, and complete.</text>
+  <text x="15" y="535" font-size="7" fill="#666">Signature ▶</text>
+  <text x="80" y="535" font-size="10" fill="#1a365d" font-style="italic">John Doe, CFO</text>
+  <text x="300" y="535" font-size="7" fill="#666">Title ▶</text>
+  <text x="330" y="535" font-size="10" fill="#1a365d">Chief Financial Officer</text>
+  <text x="550" y="535" font-size="7" fill="#666">Date ▶</text>
+  <text x="580" y="535" font-size="10" fill="#1a365d">01/28/2027</text>
+  
+  <!-- Footer -->
+  <rect x="0" y="555" width="800" height="45" fill="#e8f0f8" stroke="#000" stroke-width="1"/>
+  <text x="15" y="572" font-size="8" fill="#333">Form W-3 Transmittal of Wage and Tax Statements 2026</text>
+  <text x="15" y="586" font-size="7" fill="#666">Department of the Treasury—Internal Revenue Service</text>
+  <text x="600" y="572" font-size="7" fill="#666">Cat. No. 10159Y</text>
+  <text x="600" y="586" font-size="7" fill="#666">OMB No. 1545-0029</text>
+  
+  <!-- SAMPLE watermark -->
+  <text x="400" y="320" font-size="70" fill="rgba(43,108,176,0.08)" text-anchor="middle" transform="rotate(-25 400 320)" font-weight="bold">SAMPLE</text>
+</svg>

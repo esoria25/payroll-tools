@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garnishment Compliance — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>Garnishment Compliance</h1>
+      <p class="article-subtitle-page">Child Support, Tax Levies, and Wage Attachments</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll provide full garnishment compliance features?</h2>
+        <p><strong>Limited.</strong> Square Payroll can deduct a flat dollar amount as a post-tax deduction for garnishments, but it does not provide the compliance features needed to fully administer court-ordered wage garnishments, child support orders, tax levies, or creditor garnishments.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Garnishment compliance involves properly administering court-ordered or government-mandated wage withholding. This includes: classifying garnishment types (child support, federal tax levy, creditor garnishment, student loan, bankruptcy), applying the correct disposable income limits (25% for creditor garnishments, 50-65% for child support), prioritizing multiple garnishments in the legally required order, calculating disposable income correctly, and generating garnishment-specific reports and remittance documentation.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No garnishment type classification.</strong> All garnishments are stored as generic "Post-Tax Deduction" — the name is the only differentiating value. There is no distinction between child support, tax levies, creditor garnishments, or student loan garnishments.</li>
+<li><strong>No priority ordering.</strong> When an employee has multiple garnishments, federal and state law dictate a specific priority order (e.g., child support before creditor garnishments). Square Payroll does not enforce priority ordering.</li>
+<li><strong>No disposable income limit calculations.</strong> Federal law limits garnishment amounts based on disposable income (e.g., 25% of disposable earnings for creditor garnishments under the Consumer Credit Protection Act). Square Payroll does not calculate or enforce these limits.</li>
+<li><strong>No garnishment-specific reporting.</strong> Square Payroll does not generate garnishment answer forms, remittance reports, or other documentation required by courts or agencies.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Set up garnishments as Post-Tax Deductions.</strong> The employer can create a Post-Tax Deduction with the court-ordered amount. They must manually calculate the correct amount based on disposable income limits.</li>
+<li><strong>Calculate limits externally.</strong> The employer or their accountant must calculate disposable income and apply the appropriate garnishment percentage limits before entering the deduction amount.</li>
+<li><strong>Track priority manually.</strong> If an employee has multiple garnishments, the employer must determine the legal priority and ensure deductions are set up in the correct order and amounts.</li>
+<li><strong>Consider a garnishment service.</strong> Third-party garnishment processing services (like ADP SmartCompliance or Paycom) can handle the compliance complexity.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Failure to properly administer garnishments can result in legal liability for the employer. If a customer receives a garnishment order, advise them to consult with legal counsel about their obligations, as Square Payroll cannot automate compliance.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What garnishment features does Square Payroll provide?</summary>
+        <ul class="check-list"><li>Post-tax deductions with a fixed dollar amount per pay period</li><li>Multiple post-tax deductions per employee</li><li>Default garnishment, cash advance, and other deduction categories</li><li>Custom-named post-tax deductions</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>

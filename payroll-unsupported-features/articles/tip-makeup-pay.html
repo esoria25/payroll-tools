@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Makeup Pay — Square Payroll Support Reference</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23006aff'/><rect x='25' y='25' width='50' height='50' rx='8' fill='white'/></svg>">
+  <link rel="stylesheet" href="../styles.css">
+  
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-area">
+      <svg class="sq-logo" viewBox="0 0 44 44" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="currentColor"/>
+        <rect x="12" y="12" width="20" height="20" rx="4" fill="white"/>
+      </svg>
+      <span class="logo-text">Square Payroll</span>
+      <span class="logo-divider">|</span>
+      <span class="logo-sub">Support Reference</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html" class="nav-link nav-back">← Back to All Articles</a>
+    </nav>
+  </div>
+</header>
+
+<section class="article-page">
+  <div class="article-page-inner">
+    <div class="article-header-page">
+      <span class="article-category" style="background: #e07c0015; color: #e07c00">Payroll Operations</span>
+      <h1>Tip Makeup Pay</h1>
+      <p class="article-subtitle-page">Minimum Wage Shortfall for Tipped Employees</p>
+    </div>
+
+    <div class="article-body-page">
+      <div class="qa-block">
+        <h2>Does Square Payroll calculate tip makeup pay?</h2>
+        <p><strong>No.</strong> Square Payroll does not calculate, track, or automatically add tip makeup pay (also known as tip credit shortfall or minimum wage makeup). When a tipped employee's direct hourly wages plus reported tips do not equal or exceed the applicable federal or state minimum wage, the employer is legally required to make up the difference — but Square Payroll does not perform this calculation or alert the employer.</p>
+      </div>
+
+      <div class="qa-block">
+        <h2>What is this?</h2>
+        <p>Under the Fair Labor Standards Act (FLSA), employers may pay tipped employees a direct cash wage below the standard minimum wage (the federal tipped minimum wage is $2.13/hour) and take a "tip credit" for the difference, as long as the employee's tips bring their total hourly compensation up to at least the full minimum wage ($7.25/hour federal). If tips do not make up the difference in any workweek, the employer must pay the shortfall — this additional payment is called "tip makeup pay." Many states have their own tipped minimum wage rates and tip credit rules, and some states require tip makeup calculations at rates higher than the federal minimum wage. The following states require tip makeup pay when hourly wages plus tips fall below the state minimum wage: <strong>Arizona, Colorado, Connecticut, Delaware, Florida, Hawaii, Illinois, Maryland, Massachusetts, Michigan, New Jersey, New York, Ohio, Pennsylvania, Texas, and Virginia.</strong></p>
+      </div>
+
+      <div class="qa-block">
+        <h2>Why isn't this supported?</h2>
+        <ul class="reason-list"><li><strong>No minimum wage reconciliation.</strong> Square Payroll does not compare an employee's effective hourly rate (direct wages + tips ÷ hours worked) against the applicable minimum wage. There is no calculation to determine whether a shortfall exists.</li>
+<li><strong>No tip credit tracking.</strong> The system does not track the tip credit amount (the difference between the tipped minimum wage and the full minimum wage) or verify that the employee's tips are sufficient to cover the credit.</li>
+<li><strong>No automatic makeup pay.</strong> When a shortfall exists, Square Payroll does not automatically add a makeup payment to the employee's paycheck to bring their total compensation up to the minimum wage.</li>
+<li><strong>No tipped employee designation.</strong> There is no way to designate an employee as a "tipped employee" with a sub-minimum direct wage rate. Square Payroll's pay rate is simply the hourly rate entered by the employer — the system does not distinguish between tipped and non-tipped minimum wage rates.</li>
+<li><strong>No state-specific tipped wage rules.</strong> Each state has different tipped minimum wage rates, tip credit allowances, and calculation rules. Some states (like California, Oregon, Washington, Montana, Minnesota, Nevada, and Alaska) do not allow a tip credit at all — employers must pay the full state minimum wage regardless of tips. Square Payroll does not enforce any of these state-specific rules.</li>
+</ul>
+      </div>
+
+      <div class="qa-block">
+        <h2>What should I recommend to the customer?</h2>
+        <ul class="recommend-list"><li><strong>Employers must calculate tip makeup manually.</strong> For each pay period, the employer should compare each tipped employee's total compensation (direct wages + reported tips) against the applicable minimum wage multiplied by hours worked. If there is a shortfall, the employer must add the difference.</li>
+<li><strong>Use the Additional Pay field for makeup payments.</strong> When a tip makeup payment is needed, the employer can add the shortfall amount using the "Additional Pay" field in Square Payroll. This will include the makeup amount in the employee's gross wages with standard tax withholding.</li>
+<li><strong>Keep detailed records.</strong> The employer should maintain records of the tip makeup calculation for each pay period, including: hours worked, direct wages paid, tips reported, applicable minimum wage rate, and any makeup amount paid. These records are essential for DOL audits.</li>
+<li><strong>Know your state's rules.</strong> The following states require tip makeup when wages plus tips fall below the state minimum wage: Arizona, Colorado, Connecticut, Delaware, Florida, Hawaii, Illinois, Maryland, Massachusetts, Michigan, New Jersey, New York, Ohio, Pennsylvania, Texas, and Virginia. Some states have higher minimum wages than the federal rate, which increases the likelihood of a shortfall.</li>
+<li><strong>States with no tip credit.</strong> In states that do not allow a tip credit (California, Oregon, Washington, Montana, Minnesota, Nevada, and Alaska), the employer must pay the full state minimum wage as the direct cash wage — tips are entirely on top. Tip makeup is not applicable in these states because the full minimum wage is already being paid.</li>
+</ul>
+      </div>
+
+      
+      <div class="callout callout-warning">
+        <span class="callout-icon">⚠️</span>
+        <div><strong>Important:</strong> Failure to pay tip makeup when required is a violation of the FLSA and applicable state wage laws. Employers can face back pay claims, liquidated damages (double the amount owed), and Department of Labor penalties. This is one of the most common wage-and-hour violations in the restaurant and hospitality industry.</div>
+      </div>
+      
+      <details class="supported-section">
+        <summary>What tip features does Square Payroll support?</summary>
+        <ul class="check-list"><li>Cash tips reporting (employee-reported)</li><li>Paycheck tips / charged tips</li><li>Tips included in gross wages for tax withholding</li><li>Social Security tips (W-2 Box 7)</li><li>Additional Pay field (can be used manually for tip makeup)</li></ul>
+      </details>
+    </div>
+
+    <div class="article-nav-bottom">
+      <a href="../index.html" class="btn-back">← Back to All Articles</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Square Payroll — Internal Support Reference</p>
+    <p class="footer-sub">This site is for internal use by Square support team members. Content reflects the current state of the Square Payroll codebase as of April 2026.</p>
+    <p class="footer-sub">If a customer requests any of these features, encourage them to submit feedback through <strong>Settings &gt; Feedback</strong> in their Square Payroll account.</p>
+  </div>
+</footer>
+</body>
+</html>
